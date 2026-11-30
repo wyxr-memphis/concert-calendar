@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-11-29T22:57:12.420278+00:00",
+  "run_timestamp": "2026-11-30T16:40:53.191155+00:00",
   "date_range": {
-    "start": "2026-11-29",
-    "end": "2026-12-06"
+    "start": "2026-11-30",
+    "end": "2026-12-07"
   },
-  "total_events_db": 4500,
-  "total_active_display": 76,
+  "total_events_db": 4503,
+  "total_active_display": 69,
   "data_store": "postgresql",
   "sources": [
     {
@@ -25,19 +25,27 @@
       "error": "No artifacts/ folder found"
     },
     {
-      "name": "Venue: Lafayette's Music Room",
-      "success": true,
-      "events_found": 323,
-      "events_after_filter": 8,
-      "events_filtered": 315,
-      "error": null
-    },
-    {
       "name": "Venue: Minglewood Hall",
       "success": true,
       "events_found": 34,
       "events_after_filter": 34,
       "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Overton Park Shell",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Lafayette's Music Room",
+      "success": true,
+      "events_found": 323,
+      "events_after_filter": 6,
+      "events_filtered": 317,
       "error": null
     },
     {
@@ -57,20 +65,12 @@
       "error": null
     },
     {
-      "name": "Venue: Overton Park Shell",
+      "name": "Venue: Grind City Amphitheater",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
+      "events_found": 0,
+      "events_after_filter": 0,
       "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Cannon Center for the Performing Arts",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
-      "events_filtered": 0,
-      "error": null
+      "error": "0 events from Ticketmaster for this venue"
     },
     {
       "name": "Venue: Radians Amphitheater",
@@ -81,10 +81,10 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Satellite Music Hall",
+      "name": "Venue: Cannon Center for the Performing Arts",
       "success": true,
-      "events_found": 21,
-      "events_after_filter": 21,
+      "events_found": 2,
+      "events_after_filter": 2,
       "events_filtered": 0,
       "error": null
     },
@@ -105,19 +105,11 @@
       "error": null
     },
     {
-      "name": "Venue: Grind City Amphitheater",
+      "name": "Venue: Satellite Music Hall",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
+      "events_found": 21,
+      "events_after_filter": 21,
       "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
-      "name": "Venue: Museum of Science & History (MoSH)",
-      "success": true,
-      "events_found": 8,
-      "events_after_filter": 2,
-      "events_filtered": 6,
       "error": null
     },
     {
@@ -129,43 +121,11 @@
       "error": null
     },
     {
-      "name": "Venue: Hotel Pontotoc",
+      "name": "Venue: Museum of Science & History (MoSH)",
       "success": true,
-      "events_found": 5,
-      "events_after_filter": 4,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
-      "name": "Venue: Nashoba",
-      "success": true,
-      "events_found": 290,
-      "events_after_filter": 12,
-      "events_filtered": 278,
-      "error": null
-    },
-    {
-      "name": "Venue: Memphis Listening Lab",
-      "success": true,
-      "events_found": 4,
-      "events_after_filter": 4,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Flyway Brewing",
-      "success": true,
-      "events_found": 15,
-      "events_after_filter": 5,
-      "events_filtered": 10,
-      "error": null
-    },
-    {
-      "name": "Venue: South Main Sounds",
-      "success": true,
-      "events_found": 1,
-      "events_after_filter": 1,
-      "events_filtered": 0,
+      "events_found": 8,
+      "events_after_filter": 2,
+      "events_filtered": 6,
       "error": null
     },
     {
@@ -177,26 +137,26 @@
       "error": null
     },
     {
-      "name": "Venue: Society Memphis Skatepark and Coffee",
+      "name": "Venue: Nashoba",
       "success": true,
-      "events_found": 19,
-      "events_after_filter": 0,
-      "events_filtered": 19,
+      "events_found": 290,
+      "events_after_filter": 12,
+      "events_filtered": 278,
       "error": null
     },
     {
-      "name": "Venue: Huey's",
+      "name": "Venue: South Main Sounds",
       "success": true,
-      "events_found": 22,
-      "events_after_filter": 22,
+      "events_found": 1,
+      "events_after_filter": 1,
       "events_filtered": 0,
       "error": null
     },
     {
-      "name": "Venue: Memphis Symphony Orchestra",
+      "name": "Venue: Memphis Listening Lab",
       "success": true,
-      "events_found": 17,
-      "events_after_filter": 17,
+      "events_found": 4,
+      "events_after_filter": 4,
       "events_filtered": 0,
       "error": null
     },
@@ -209,6 +169,30 @@
       "error": null
     },
     {
+      "name": "Venue: Flyway Brewing",
+      "success": true,
+      "events_found": 15,
+      "events_after_filter": 5,
+      "events_filtered": 10,
+      "error": null
+    },
+    {
+      "name": "Venue: Huey's",
+      "success": true,
+      "events_found": 19,
+      "events_after_filter": 19,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Hotel Pontotoc",
+      "success": true,
+      "events_found": 4,
+      "events_after_filter": 3,
+      "events_filtered": 1,
+      "error": null
+    },
+    {
       "name": "Venue: Hi Tone",
       "success": true,
       "events_found": 30,
@@ -217,26 +201,18 @@
       "error": null
     },
     {
-      "name": "Venue: Blues City Cafe",
-      "success": true,
-      "events_found": 40,
-      "events_after_filter": 14,
-      "events_filtered": 26,
-      "error": null
-    },
-    {
-      "name": "Venue: Hernando's Hideaway",
+      "name": "Venue: Society Memphis Skatepark and Coffee",
       "success": true,
       "events_found": 22,
-      "events_after_filter": 20,
-      "events_filtered": 2,
+      "events_after_filter": 3,
+      "events_filtered": 19,
       "error": null
     },
     {
-      "name": "Venue: Growlers",
+      "name": "Venue: Memphis Symphony Orchestra",
       "success": true,
-      "events_found": 20,
-      "events_after_filter": 20,
+      "events_found": 17,
+      "events_after_filter": 17,
       "events_filtered": 0,
       "error": null
     },
@@ -249,85 +225,39 @@
       "error": null
     },
     {
+      "name": "Venue: Blues City Cafe",
+      "success": true,
+      "events_found": 40,
+      "events_after_filter": 13,
+      "events_filtered": 27,
+      "error": null
+    },
+    {
+      "name": "Venue: Growlers",
+      "success": true,
+      "events_found": 19,
+      "events_after_filter": 19,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Hernando's Hideaway",
+      "success": true,
+      "events_found": 22,
+      "events_after_filter": 20,
+      "events_filtered": 2,
+      "error": null
+    },
+    {
       "name": "Database",
       "success": true,
-      "events_found": 76,
-      "events_after_filter": 76,
+      "events_found": 69,
+      "events_after_filter": 69,
       "events_filtered": 0,
       "error": null
     }
   ],
   "events": [
-    {
-      "artist": "Memphis Reggae 901",
-      "venue": "B-Side Memphis",
-      "date": "2026-11-29",
-      "time": "7:30 PM",
-      "source": "artifact"
-    },
-    {
-      "artist": "FreeWorld",
-      "venue": "Blues City Cafe",
-      "date": "2026-11-29",
-      "time": "8:00 pm",
-      "source": "scraper:blues_city_cafe"
-    },
-    {
-      "artist": "Phonk Night",
-      "venue": "Growlers",
-      "date": "2026-11-29",
-      "time": "9 PM",
-      "source": "scraper:growlers"
-    },
-    {
-      "artist": "Shaun Simmonds",
-      "venue": "Hotel Pontotoc",
-      "date": "2026-11-29",
-      "time": "4:30 PM",
-      "source": "scraper:hotel_pontotoc"
-    },
-    {
-      "artist": "Memphis Rhythm Review",
-      "venue": "Huey's (Midtown)",
-      "date": "2026-11-29",
-      "time": "3 PM",
-      "source": "scraper:huey_s"
-    },
-    {
-      "artist": "Medium Walter",
-      "venue": "Huey's (Olive Branch)",
-      "date": "2026-11-29",
-      "time": "3 PM",
-      "source": "scraper:huey_s"
-    },
-    {
-      "artist": "The Settlers",
-      "venue": "Huey's (Poplar)",
-      "date": "2026-11-29",
-      "time": "3 PM",
-      "source": "scraper:huey_s"
-    },
-    {
-      "artist": "Comedy Show",
-      "venue": "Lafayette's Music Room",
-      "date": "2026-11-29",
-      "time": "5 PM",
-      "source": "scraper:lafayette_s_music_room"
-    },
-    {
-      "artist": "Duane Cleveland Acoustic",
-      "venue": "Lafayette's Music Room",
-      "date": "2026-11-29",
-      "time": "12 PM",
-      "source": "scraper:lafayette_s_music_room"
-    },
-    {
-      "artist": "Kerwin Claiborne And Friends - Comedy Show",
-      "venue": "Lafayette's Music Room",
-      "date": "2026-11-29",
-      "time": "6 PM",
-      "source": "scraper:lafayette_s_music_room"
-    },
     {
       "artist": "JD Westmoreland Band",
       "venue": "B-Side Memphis",
@@ -434,6 +364,13 @@
       "source": "scraper:lafayette_s_music_room"
     },
     {
+      "artist": "Jazz Nite",
+      "venue": "Society Memphis Skatepark and Coffee",
+      "date": "2026-12-03",
+      "time": "7 PM",
+      "source": "scraper:society_memphis_skatepark_and_coffee"
+    },
+    {
       "artist": "WYXR's Raised By Sound Fest - Soccer Mommy w/Late Night Cardigan",
       "venue": "Satellite Music Hall",
       "date": "2026-12-04",
@@ -516,6 +453,13 @@
       "date": "2026-12-04",
       "time": "6:00\u202fPM",
       "source": "scraper:overton_park_shell"
+    },
+    {
+      "artist": "Jookin Muzik Friday",
+      "venue": "Society Memphis Skatepark and Coffee",
+      "date": "2026-12-04",
+      "time": "7 PM",
+      "source": "scraper:society_memphis_skatepark_and_coffee"
     },
     {
       "artist": "Farmhouse Studio Takeover",
@@ -789,6 +733,13 @@
       "date": "2026-12-06",
       "time": "3 PM",
       "source": "scraper:huey_s"
+    },
+    {
+      "artist": "Rockin 88's",
+      "venue": "Blues City Cafe",
+      "date": "2026-12-07",
+      "time": "7:00 pm",
+      "source": "scraper:blues_city_cafe"
     }
   ]
 }
