@@ -1,18 +1,18 @@
 {
-  "run_timestamp": "2026-12-01T23:34:33.142924+00:00",
+  "run_timestamp": "2026-12-02T14:15:02.751723+00:00",
   "date_range": {
-    "start": "2026-12-01",
-    "end": "2026-12-08"
+    "start": "2026-12-02",
+    "end": "2026-12-09"
   },
-  "total_events_db": 4570,
-  "total_active_display": 79,
+  "total_events_db": 4585,
+  "total_active_display": 76,
   "data_store": "postgresql",
   "sources": [
     {
       "name": "scraper:ticketmaster",
       "success": true,
-      "events_found": 4,
-      "events_after_filter": 4,
+      "events_found": 3,
+      "events_after_filter": 3,
       "events_filtered": 0,
       "error": null
     },
@@ -33,18 +33,10 @@
       "error": null
     },
     {
-      "name": "Venue: FedExForum",
+      "name": "Venue: Overton Park Shell",
       "success": true,
-      "events_found": 1,
-      "events_after_filter": 1,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Hi Tone",
-      "success": true,
-      "events_found": 30,
-      "events_after_filter": 30,
+      "events_found": 2,
+      "events_after_filter": 2,
       "events_filtered": 0,
       "error": null
     },
@@ -65,10 +57,10 @@
       "error": null
     },
     {
-      "name": "Venue: Satellite Music Hall",
+      "name": "Venue: FedExForum",
       "success": true,
-      "events_found": 21,
-      "events_after_filter": 21,
+      "events_found": 1,
+      "events_after_filter": 1,
       "events_filtered": 0,
       "error": null
     },
@@ -81,12 +73,12 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Grind City Amphitheater",
+      "name": "Venue: Satellite Music Hall",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
+      "events_found": 20,
+      "events_after_filter": 20,
       "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
+      "error": null
     },
     {
       "name": "Venue: Cannon Center for the Performing Arts",
@@ -97,7 +89,7 @@
       "error": null
     },
     {
-      "name": "Venue: Bluesville at Horseshoe",
+      "name": "Venue: Grind City Amphitheater",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -105,12 +97,12 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: BankPlus Amphitheater at Snowden Grove",
+      "name": "Venue: Bluesville at Horseshoe",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
+      "events_found": 0,
+      "events_after_filter": 0,
       "events_filtered": 0,
-      "error": null
+      "error": "0 events from Ticketmaster for this venue"
     },
     {
       "name": "Venue: Germantown Performing Arts Center",
@@ -121,19 +113,27 @@
       "error": null
     },
     {
-      "name": "Venue: Museum of Science & History (MoSH)",
+      "name": "Venue: BankPlus Amphitheater at Snowden Grove",
       "success": true,
-      "events_found": 7,
+      "events_found": 2,
       "events_after_filter": 2,
-      "events_filtered": 5,
+      "events_filtered": 0,
       "error": null
     },
     {
-      "name": "Venue: Hotel Pontotoc",
+      "name": "Venue: Museum of Science & History (MoSH)",
       "success": true,
-      "events_found": 4,
-      "events_after_filter": 3,
-      "events_filtered": 1,
+      "events_found": 8,
+      "events_after_filter": 2,
+      "events_filtered": 6,
+      "error": null
+    },
+    {
+      "name": "Venue: Nashoba",
+      "success": true,
+      "events_found": 290,
+      "events_after_filter": 10,
+      "events_filtered": 280,
       "error": null
     },
     {
@@ -142,22 +142,6 @@
       "events_found": 15,
       "events_after_filter": 13,
       "events_filtered": 2,
-      "error": null
-    },
-    {
-      "name": "Venue: Nashoba",
-      "success": true,
-      "events_found": 290,
-      "events_after_filter": 11,
-      "events_filtered": 279,
-      "error": null
-    },
-    {
-      "name": "Venue: Overton Park Shell",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
-      "events_filtered": 0,
       "error": null
     },
     {
@@ -177,19 +161,19 @@
       "error": null
     },
     {
-      "name": "Venue: Flyway Brewing",
-      "success": true,
-      "events_found": 15,
-      "events_after_filter": 5,
-      "events_filtered": 10,
-      "error": null
-    },
-    {
       "name": "Venue: Landers Center",
       "success": true,
       "events_found": 12,
       "events_after_filter": 0,
       "events_filtered": 12,
+      "error": null
+    },
+    {
+      "name": "Venue: Flyway Brewing",
+      "success": true,
+      "events_found": 21,
+      "events_after_filter": 16,
+      "events_filtered": 5,
       "error": null
     },
     {
@@ -217,11 +201,27 @@
       "error": null
     },
     {
+      "name": "Venue: Hotel Pontotoc",
+      "success": true,
+      "events_found": 4,
+      "events_after_filter": 3,
+      "events_filtered": 1,
+      "error": null
+    },
+    {
+      "name": "Venue: Hi Tone",
+      "success": true,
+      "events_found": 33,
+      "events_after_filter": 33,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Venue: Blues City Cafe",
       "success": true,
       "events_found": 30,
-      "events_after_filter": 30,
-      "events_filtered": 0,
+      "events_after_filter": 29,
+      "events_filtered": 1,
       "error": null
     },
     {
@@ -251,41 +251,13 @@
     {
       "name": "Database",
       "success": true,
-      "events_found": 79,
-      "events_after_filter": 79,
+      "events_found": 76,
+      "events_after_filter": 76,
       "events_filtered": 0,
       "error": null
     }
   ],
   "events": [
-    {
-      "artist": "SIDE SET: Loveland Duren",
-      "venue": "Nashoba",
-      "date": "2026-12-01",
-      "time": "7 PM",
-      "source": "scraper:nashoba"
-    },
-    {
-      "artist": "Christmas Eve",
-      "venue": "Blues City Cafe",
-      "date": "2026-12-01",
-      "time": "2:25 pm",
-      "source": "scraper:blues_city_cafe"
-    },
-    {
-      "artist": "Open Mic Comedy Night [small room-downstairs]",
-      "venue": "Hi Tone",
-      "date": "2026-12-01",
-      "time": null,
-      "source": "scraper:hi_tone"
-    },
-    {
-      "artist": "Pouya",
-      "venue": "Satellite Music Hall",
-      "date": "2026-12-01",
-      "time": "6:30 PM",
-      "source": "scraper:ticketmaster"
-    },
     {
       "artist": "Belhaven",
       "venue": "B-Side Memphis",
@@ -336,6 +308,13 @@
       "source": "scraper:memphis_listening_lab"
     },
     {
+      "artist": "Jazz Nite",
+      "venue": "Society Memphis Skatepark and Coffee",
+      "date": "2026-12-03",
+      "time": "7 PM",
+      "source": "scraper:society_memphis_skatepark_and_coffee"
+    },
+    {
       "artist": "Jacob Huffman",
       "venue": "Blues City Cafe",
       "date": "2026-12-03",
@@ -362,20 +341,6 @@
       "date": "2026-12-03",
       "time": null,
       "source": "scraper:hi_tone"
-    },
-    {
-      "artist": "Private Event",
-      "venue": "Lafayette's Music Room",
-      "date": "2026-12-03",
-      "time": "12 AM",
-      "source": "scraper:lafayette_s_music_room"
-    },
-    {
-      "artist": "Jazz Nite",
-      "venue": "Society Memphis Skatepark and Coffee",
-      "date": "2026-12-03",
-      "time": "7 PM",
-      "source": "scraper:society_memphis_skatepark_and_coffee"
     },
     {
       "artist": "WYXR's Raised By Sound Fest - Soccer Mommy w/Late Night Cardigan",
@@ -679,6 +644,13 @@
       "source": "scraper:hernando_s_hideaway"
     },
     {
+      "artist": "Spread The Rot Tour [Big Room-Upstairs]",
+      "venue": "Hi Tone",
+      "date": "2026-12-06",
+      "time": null,
+      "source": "scraper:hi_tone"
+    },
+    {
       "artist": "Wesley & Company / Junco / The Silver Saints [Small Room-Downstairs]",
       "venue": "Hi Tone",
       "date": "2026-12-06",
@@ -810,6 +782,13 @@
       "date": "2026-12-08",
       "time": null,
       "source": "scraper:hi_tone"
+    },
+    {
+      "artist": "Brad Birkedahl",
+      "venue": "Blues City Cafe",
+      "date": "2026-12-09",
+      "time": "7:00 pm",
+      "source": "scraper:blues_city_cafe"
     }
   ]
 }
