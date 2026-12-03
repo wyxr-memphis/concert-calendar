@@ -88,7 +88,7 @@ The `typeof gtag` guard prevents errors in local dev where the gtag script isn't
 | `add_to_calendar` | `event_id`, `event_title`, `service` ("google" / "apple" / "outlook") | User clicks a calendar button |
 | `external_link_click` | `event_id`, `event_title`, `destination_url` (host + path via `analyticsUrl()`: no protocol/www/query, Google redirects unwrapped, ≤ 100 chars), `destination_domain` (bare hostname) | User clicks "Buy Tickets" |
 | `share_event` | `event_id`, `event_title` | User clicks "Copy link" in the modal |
-| `share_story` | `event_id`, `event_title`, `method` ("open" = sheet opened / "share" = system share sheet / "save" = image downloaded), `layout` ("flyer" / "poster"; not sent with "open") | User clicks "Share to story" in the modal, then Share or Save image in the sheet |
+| `share_story` | `event_id`, `event_title`, `method` ("open" = sheet opened / "share" = system share sheet / "save" = image downloaded), `layout` ("flyer" / "poster"; not sent with "open") | User clicks "Share to story" in the modal, then Share or Save image in the sheet. **Taps on the link sticker** are not an event: the copied link carries `utm_source=story`, `utm_medium=social`, `utm_campaign=share_to_story`, `utm_content=<event id>`, so they show under Acquisition → Traffic acquisition (session source / medium `story / social`, campaign `share_to_story`) |
 | `pledge_donate_click` | `percentage` | User clicks Donate on the pledge-drive banner |
 | `neighborhood_select` | `neighborhood` (chip value, incl. "all") | User clicks a neighborhood chip |
 | `jump_to_date` | `event_date` (YYYY-MM-DD) | User picks a day in the month grid (opened from the month label; always open in the desktop rail) |

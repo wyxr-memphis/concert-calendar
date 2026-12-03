@@ -2865,7 +2865,17 @@
             let canShare = false;
             try { canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] })); } catch (err) { canShare = false; }
             const canCopy = !!(navigator.clipboard && navigator.clipboard.writeText);
-            const permalink = `${SITE_ORIGIN}/e/${encodeURIComponent(ev.id)}`;
+            // Not /e/<id>, which Copy link uses: that page's CSP forbids all
+            // script, so it has no analytics and a tap from a story would
+            // go uncounted. This opens the same show on the calendar, where
+            // GA4 reads the utm_ parameters off the landing page by itself.
+            const storyUtm = new URLSearchParams({
+                utm_source: 'story',
+                utm_medium: 'social',
+                utm_campaign: 'share_to_story',
+                utm_content: String(ev.id),
+            });
+            const permalink = `${SITE_ORIGIN}/?${storyUtm}#event=${encodeURIComponent(ev.id)}`;
             // Not awaited: it has to start inside the same tap as the share.
             const copyLink = () => { if (canCopy) navigator.clipboard.writeText(permalink).catch(() => {}); };
 
