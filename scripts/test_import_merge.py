@@ -582,6 +582,22 @@ def test_slack_passes_lineup_to_matcher():
           "_lineup" not in __import__("backend.db", fromlist=["bulk_insert_events"]).ENRICH_FIELDS)
 
 
+def test_same_named_uploads_get_distinct_public_ids():
+    """Three flyers posted to Slack in one message from an iPhone are all
+    "Image from iOS.jpg" and upload in the same second. With a timestamp+name
+    id they shared one Cloudinary asset and the last flyer replaced the others
+    (2026-11-28: a New Year's Eve flyer on the Dec 4 and Dec 5 shows)."""
+    print("\n[same-named uploads]")
+    from backend.images import _safe_public_id
+    a = _safe_public_id("Image from iOS.jpg", "event_image", b"flyer one")
+    b = _safe_public_id("Image from iOS.jpg", "event_image", b"flyer two")
+    again = _safe_public_id("Image from iOS.jpg", "event_image", b"flyer one")
+    check("different images, same name and second: different ids",
+          a.split("_", 1)[1] != b.split("_", 1)[1], f"{a} vs {b}")
+    check("same image: same suffix", a.split("_", 1)[1] == again.split("_", 1)[1])
+    check("name stays recognizable", "Image_from_iOS" in a, a)
+
+
 def main():
     print("Import merge regression tests (offline)")
     for fn in (
@@ -595,6 +611,7 @@ def main():
         test_slack_poster_enriches_existing_show,
         test_slack_month_schedule_mixed,
         test_slack_nothing_to_add,
+        test_same_named_uploads_get_distinct_public_ids,
     ):
         fn()
 
