@@ -167,6 +167,7 @@
             --z-admin: 150;
             --z-subscribe: 200;
             --z-modal: 300;
+            --z-story: 305;   /* the story-card sheet opens over the event detail */
             --z-notice: 310;
         }
 
@@ -1114,6 +1115,30 @@
         .subscribe-modal-error { min-height: 1.25rem; font-size: 0.875rem; font-weight: 600; color: var(--accent-text); }
         .subscribe-modal-success { padding: var(--s-2) 0 var(--s-1); font-weight: 500; line-height: 1.5; }
 
+        /* The story-card sheet: the subscribe card, holding a 9:16 preview. */
+        .story-modal { z-index: var(--z-story); }
+        .story-modal-card { max-height: 100%; overflow-y: auto; }
+        .story-modal-card .subscribe-modal-sub { margin-bottom: var(--s-3); }
+        .story-preview {
+            display: grid;
+            place-items: center;
+            width: min(100%, calc(min(52vh, 460px) * 9 / 16));
+            aspect-ratio: 9 / 16;
+            margin: 0 auto var(--s-4);
+            border: var(--keyline) solid var(--line);
+            border-radius: var(--r-m);
+            background: var(--ground-sunk);
+            overflow: hidden;
+            color: var(--text-soft);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-align: center;
+        }
+        .story-preview img { display: block; width: 100%; height: 100%; }
+        .story-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+        .story-actions .btn { flex: 1 1 auto; }
+        .story-actions [hidden] { display: none; }
+
         /* Event detail: a sheet from the bottom on a phone, a drawer from the
            right on a desktop. Same markup, same focus trap. */
         .event-modal {
@@ -1881,6 +1906,24 @@
         </div>
     </div>
 
+    <!-- Story-card sheet: a 9:16 image of one show, for the phone's share
+         sheet (Instagram, TikTok, Facebook) or to save. Filled in by JS. -->
+    <div class="subscribe-modal story-modal" id="storyModal" role="dialog" aria-modal="true" aria-labelledby="storyModalTitle">
+        <div class="subscribe-modal-card story-modal-card">
+            <button class="icon-btn modal-close" id="storyModalClose" type="button" aria-label="Close">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+            </button>
+            <p class="subscribe-modal-title" id="storyModalTitle">Share this show</p>
+            <p class="subscribe-modal-sub" id="storyModalHint"></p>
+            <div class="story-preview" id="storyPreview" aria-live="polite"></div>
+            <div class="story-actions">
+                <button class="btn btn--solid" type="button" id="storyShareBtn" hidden>Share</button>
+                <a class="btn btn--line" id="storySaveBtn" hidden>Save image</a>
+            </div>
+            <p class="subscribe-modal-error" id="storyError" aria-live="polite"></p>
+        </div>
+    </div>
+
     <!-- Wide desktop only: what the docked detail column shows before a
          show is opened. A hint for the eye; rows announce themselves. -->
     <div class="detail-empty" aria-hidden="true">
@@ -2433,6 +2476,460 @@
             return { gcalUrl, outlookUrl, icsBlob, icsFilename: `wyxr-${ev.id}.ics` };
         }
 
+        // ---- Story card: one show as a 9:16 image for the share sheet ----
+        //
+        // A website cannot open Instagram's story composer the way a native
+        // app does. What it can do is hand an image file to the phone's share
+        // sheet (Web Share API), where Instagram, TikTok and Facebook are all
+        // targets. Nothing can attach a link to a story either, so the
+        // permalink is copied for the visitor to paste into a link sticker.
+        // Details in dev/frontend.md ("Story card").
+        const STORY_W = 1080;
+        const STORY_H = 1920;
+        // Instagram lays its own chrome over the top and bottom of a story.
+        const STORY_SAFE_TOP = 250;
+        const STORY_SAFE_BOTTOM = 340;
+        const STORY_CARD_X = 84;
+        const STORY_CARD_PAD = 30;
+
+        // The card is drawn on a canvas, which cannot read var(--role), so the
+        // roles are resolved here. Still roles, never inks or hex.
+        function _storyRole(name) {
+            return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+        }
+
+        function _storyLoadImage(src, cors) {
+            return new Promise((resolve) => {
+                if (!src) { resolve(null); return; }
+                const img = new Image();
+                // Without CORS approval the pixels taint the canvas and it can
+                // no longer be exported.
+                if (cors) img.crossOrigin = 'anonymous';
+                const timer = setTimeout(() => resolve(null), 8000);
+                img.onload = () => { clearTimeout(timer); resolve(img.naturalWidth ? img : null); };
+                img.onerror = () => { clearTimeout(timer); resolve(null); };
+                img.src = src;
+            });
+        }
+
+        // Cloudinary first (it sends CORS headers for anything it serves),
+        // then the source itself, which only works when its host allows it.
+        async function _storyLoadFlyer(ev) {
+            const raw = safeUrl(ev.image_url);
+            if (!raw) return null;
+            return (await _storyLoadImage(safeUrl(cldImg(raw, STORY_W)), true))
+                || (await _storyLoadImage(raw, true));
+        }
+
+        function _storyRoundRect(ctx, x, y, w, h, r) {
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.arcTo(x + w, y, x + w, y + h, r);
+            ctx.arcTo(x + w, y + h, x, y + h, r);
+            ctx.arcTo(x, y + h, x, y, r);
+            ctx.arcTo(x, y, x + w, y, r);
+            ctx.closePath();
+        }
+
+        // Greedy wrap to at most maxLines, ending in an ellipsis when cut. A
+        // single word wider than the line is broken by character.
+        function _storyWrap(ctx, text, maxW, maxLines) {
+            const fits = (t) => ctx.measureText(t).width <= maxW;
+            const words = String(text || '').trim().split(/\s+/).filter(Boolean);
+            const lines = [];
+            let line = '';
+            words.forEach((word) => {
+                const next = line ? line + ' ' + word : word;
+                if (fits(next)) { line = next; return; }
+                if (line) lines.push(line);
+                let w = word;
+                while (w.length > 1 && !fits(w)) {
+                    let n = w.length - 1;
+                    while (n > 1 && !fits(w.slice(0, n))) n--;
+                    lines.push(w.slice(0, n));
+                    w = w.slice(n);
+                }
+                line = w;
+            });
+            if (line) lines.push(line);
+            if (lines.length > maxLines) {
+                lines.length = maxLines;
+                let last = lines[maxLines - 1];
+                while (last.length > 1 && !fits(last + '…')) last = last.slice(0, -1);
+                lines[maxLines - 1] = last.trim() + '…';
+            }
+            return lines;
+        }
+
+        // Canvas takes font-stretch as a keyword only: semi-condensed is the
+        // nearest to --head-narrow, ultra-condensed is the leaf's 50%.
+        function _storyFonts() {
+            const head = _storyRole('--font-head');
+            const body = _storyRole('--font-body');
+            const display = _storyRole('--font-display');
+            return {
+                title: `semi-condensed 800 68px ${head}`,
+                badge: `semi-condensed 700 30px ${head}`,
+                when: `700 38px ${body}`,
+                venue: `500 36px ${body}`,
+                url: `600 28px ${body}`,
+                lockup: `ultra-condensed 700 76px ${display}`,
+                leafMonth: `ultra-condensed 700 64px ${display}`,
+                leafDay: `ultra-condensed 800 200px ${display}`,
+            };
+        }
+
+        // Everything a show says about itself on the card, measured against
+        // the card's inner width. Drawn centred from a top edge by
+        // _storyDrawText; all of it goes through fillText, so a title is
+        // inert whatever it contains.
+        function _storyText(ctx, ev, fonts, maxW) {
+            const leaf = _leafParts(ev.date);
+            let time = '';
+            if (ev.doors_time && ev.start_time) time = `Doors ${ev.doors_time} / Show ${ev.start_time}`;
+            else if (ev.doors_time) time = `Doors ${ev.doors_time}`;
+            else if (ev.start_time) time = String(ev.start_time);
+            const badge = ev.is_wyxr_presents ? 'WYXR PRESENTS' : (ev.is_featured ? 'WYXR PICK' : '');
+
+            const rows = [];
+            if (badge) rows.push({ kind: 'badge', text: badge, h: 56, gap: 22 });
+            ctx.font = fonts.title;
+            _storyWrap(ctx, String(ev.title || 'Live music').toUpperCase(), maxW, 3)
+                .forEach((t) => rows.push({ kind: 'title', text: t, h: 74, gap: 0 }));
+            if (rows.length) rows[rows.length - 1].gap = 18;
+            ctx.font = fonts.when;
+            _storyWrap(ctx, [leaf && leaf.long, time].filter(Boolean).join(' · '), maxW, 2)
+                .forEach((t) => rows.push({ kind: 'when', text: t, h: 50, gap: 0 }));
+            if (ev.venue) {
+                ctx.font = fonts.venue;
+                _storyWrap(ctx, ev.venue, maxW, 1)
+                    .forEach((t) => rows.push({ kind: 'venue', text: t, h: 50, gap: 0 }));
+            }
+            rows[rows.length - 1].gap = 26;
+            rows.push({ kind: 'url', text: SITE_ORIGIN.replace(/^https?:\/\//, ''), h: 36, gap: 0 });
+            return { rows, leaf, height: rows.reduce((sum, r) => sum + r.h + r.gap, 0) };
+        }
+
+        function _storyDrawText(ctx, text, fonts, cx, top) {
+            let y = top;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            text.rows.forEach((row) => {
+                const mid = y + row.h / 2;
+                ctx.font = fonts[row.kind];
+                if (row.kind === 'badge') {
+                    // Marigold is "lit": a pick. Its ink is oxblood, never red.
+                    const w = ctx.measureText(row.text).width + 56;
+                    ctx.fillStyle = _storyRole('--lit');
+                    _storyRoundRect(ctx, cx - w / 2, y, w, row.h, row.h / 2);
+                    ctx.fill();
+                    ctx.fillStyle = _storyRole('--on-lit');
+                } else if (row.kind === 'title') {
+                    ctx.fillStyle = _storyRole('--text');
+                } else if (row.kind === 'venue') {
+                    ctx.fillStyle = _storyRole('--text-soft');
+                } else {
+                    ctx.fillStyle = _storyRole('--accent-text');
+                }
+                ctx.fillText(row.text, cx, mid + 2);
+                y += row.h + row.gap;
+            });
+        }
+
+        function _storyDrawCard(ctx, y, h) {
+            const w = STORY_W - STORY_CARD_X * 2;
+            ctx.fillStyle = _storyRole('--surface');
+            _storyRoundRect(ctx, STORY_CARD_X, y, w, h, 32);
+            ctx.fill();
+            ctx.lineWidth = 6;
+            ctx.strokeStyle = _storyRole('--line');
+            ctx.stroke();
+        }
+
+        // The flyer on a paper card, over a blurred and darkened copy of
+        // itself. The blur is the one soft edge in the system and lives only
+        // in this exported image; see "Story Card" in DESIGN.md.
+        function _storyDrawFlyer(ctx, ev, fonts, flyer, mascot) {
+            const innerW = STORY_W - (STORY_CARD_X + STORY_CARD_PAD) * 2;
+            const text = _storyText(ctx, ev, fonts, innerW - 24);
+
+            // ctx.filter is not implemented in Safari. Shrinking the image to
+            // a few dozen pixels and scaling it back up blurs it everywhere.
+            const cover = Math.max(STORY_W / flyer.naturalWidth, STORY_H / flyer.naturalHeight);
+            const cw = flyer.naturalWidth * cover;
+            const ch = flyer.naturalHeight * cover;
+            const tiny = document.createElement('canvas');
+            tiny.width = 27; tiny.height = 48;
+            const k = tiny.width / STORY_W;
+            tiny.getContext('2d').drawImage(flyer, (STORY_W - cw) / 2 * k, (STORY_H - ch) / 2 * k, cw * k, ch * k);
+            const mid = document.createElement('canvas');
+            mid.width = 108; mid.height = 192;
+            const midCtx = mid.getContext('2d');
+            midCtx.imageSmoothingQuality = 'high';
+            midCtx.drawImage(tiny, 0, 0, mid.width, mid.height);
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(mid, 0, 0, STORY_W, STORY_H);
+            ctx.globalAlpha = 0.6;
+            ctx.fillStyle = _storyRole('--band');
+            ctx.fillRect(0, 0, STORY_W, STORY_H);
+            ctx.globalAlpha = 1;
+
+            // The flyer is shown whole, never cropped: it is often the only
+            // place the full bill is written down.
+            const headH = 132;
+            const headGap = 30;
+            const avail = STORY_H - STORY_SAFE_TOP - STORY_SAFE_BOTTOM;
+            const imgMaxH = avail - headH - headGap - STORY_CARD_PAD * 3 - text.height;
+            const naturalH = innerW * flyer.naturalHeight / flyer.naturalWidth;
+            const boxH = Math.max(300, Math.min(naturalH, imgMaxH));
+            const cardH = STORY_CARD_PAD * 3 + boxH + text.height;
+            const top = STORY_SAFE_TOP + Math.max(0, (avail - headH - headGap - cardH) / 2);
+
+            // Lockup above the card, where a music app puts its wordmark.
+            let lockX = STORY_CARD_X;
+            if (mascot) {
+                const mw = headH * mascot.naturalWidth / mascot.naturalHeight;
+                ctx.drawImage(mascot, lockX, top, mw, headH);
+                lockX += mw + 22;
+            }
+            ctx.font = fonts.lockup;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = _storyRole('--on-band');
+            ctx.fillText('CONCERT CALENDAR', lockX, top + headH / 2 + 4);
+
+            const cardY = top + headH + headGap;
+            _storyDrawCard(ctx, cardY, cardH);
+            const boxX = STORY_CARD_X + STORY_CARD_PAD;
+            const boxY = cardY + STORY_CARD_PAD;
+            ctx.save();
+            _storyRoundRect(ctx, boxX, boxY, innerW, boxH, 14);
+            ctx.clip();
+            ctx.fillStyle = _storyRole('--ground-sunk');
+            ctx.fillRect(boxX, boxY, innerW, boxH);
+            const fit = Math.min(innerW / flyer.naturalWidth, boxH / flyer.naturalHeight);
+            const fw = flyer.naturalWidth * fit;
+            const fh = flyer.naturalHeight * fit;
+            ctx.drawImage(flyer, boxX + (innerW - fw) / 2, boxY + (boxH - fh) / 2, fw, fh);
+            ctx.restore();
+            _storyDrawText(ctx, text, fonts, STORY_W / 2, boxY + boxH + STORY_CARD_PAD);
+        }
+
+        // No flyer: the logo lockup on cream, and the date as a tear-off leaf.
+        function _storyDrawPoster(ctx, ev, fonts, logo) {
+            const innerW = STORY_W - (STORY_CARD_X + STORY_CARD_PAD) * 2;
+            const text = _storyText(ctx, ev, fonts, innerW - 24);
+            ctx.fillStyle = _storyRole('--ground');
+            ctx.fillRect(0, 0, STORY_W, STORY_H);
+
+            const leafW = 300;
+            const leafBand = 96;
+            const leafH = text.leaf ? leafBand + 220 : 0;
+            const leafGap = text.leaf ? 34 : 0;
+            const cardH = STORY_CARD_PAD * 2 + 14 + leafH + leafGap + text.height;
+            const gap = 40;
+            const avail = STORY_H - STORY_SAFE_TOP - STORY_SAFE_BOTTOM;
+            const logoH = logo ? Math.max(260, Math.min(580, avail - gap - cardH)) : 0;
+            const top = STORY_SAFE_TOP + Math.max(0, (avail - logoH - (logo ? gap : 0) - cardH) / 2);
+            if (logo) {
+                const lw = logoH * logo.naturalWidth / logo.naturalHeight;
+                ctx.drawImage(logo, (STORY_W - lw) / 2, top, lw, logoH);
+            }
+
+            const cardY = top + logoH + (logo ? gap : 0);
+            _storyDrawCard(ctx, cardY, cardH);
+            let y = cardY + STORY_CARD_PAD + 14;
+            if (text.leaf) {
+                const x = (STORY_W - leafW) / 2;
+                ctx.save();
+                _storyRoundRect(ctx, x, y, leafW, leafH, 18);
+                ctx.clip();
+                ctx.fillStyle = _storyRole('--surface');
+                ctx.fillRect(x, y, leafW, leafH);
+                ctx.fillStyle = _storyRole('--accent');
+                ctx.fillRect(x, y, leafW, leafBand);
+                ctx.restore();
+                _storyRoundRect(ctx, x, y, leafW, leafH, 18);
+                ctx.lineWidth = 6;
+                ctx.strokeStyle = _storyRole('--line');
+                ctx.stroke();
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.font = fonts.leafMonth;
+                ctx.fillStyle = _storyRole('--on-accent');
+                ctx.fillText(text.leaf.month, STORY_W / 2, y + leafBand / 2 + 4);
+                ctx.font = fonts.leafDay;
+                ctx.fillStyle = _storyRole('--accent');
+                ctx.fillText(text.leaf.day, STORY_W / 2, y + leafBand + 118);
+                y += leafH + leafGap;
+            }
+            _storyDrawText(ctx, text, fonts, STORY_W / 2, y);
+        }
+
+        function _storyToBlob(canvas) {
+            return new Promise((resolve, reject) => {
+                // Throws synchronously on a tainted canvas.
+                try {
+                    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('empty canvas'))), 'image/png');
+                } catch (err) { reject(err); }
+            });
+        }
+
+        // Resolves to { blob, layout }: a 1080x1920 PNG and which of the two
+        // layouts drew it ("flyer" or "poster").
+        async function renderStoryCard(ev) {
+            const fonts = _storyFonts();
+            const waitForFonts = document.fonts && document.fonts.load
+                ? Promise.all(Object.keys(fonts).map((key) => document.fonts.load(fonts[key], 'A1')))
+                : Promise.resolve();
+            const [flyer, mascot, logo] = await Promise.all([
+                _storyLoadFlyer(ev),
+                _storyLoadImage('/brand/mascot.svg', false),
+                _storyLoadImage('/brand/logo.svg', false),
+                // A font that will not load must not hold the card up; the
+                // stack's next face draws instead.
+                Promise.race([waitForFonts, new Promise((resolve) => setTimeout(resolve, 2500))]).catch(() => {}),
+            ]);
+
+            const canvas = document.createElement('canvas');
+            canvas.width = STORY_W;
+            canvas.height = STORY_H;
+            const ctx = canvas.getContext('2d');
+            if (flyer) {
+                try {
+                    _storyDrawFlyer(ctx, ev, fonts, flyer, mascot);
+                    return { blob: await _storyToBlob(canvas), layout: 'flyer' };
+                } catch (err) {
+                    // The flyer tainted the canvas (or would not draw). A
+                    // tainted canvas stays tainted, so the poster gets a new one.
+                }
+            }
+            const clean = flyer ? document.createElement('canvas') : canvas;
+            clean.width = STORY_W;
+            clean.height = STORY_H;
+            _storyDrawPoster(clean.getContext('2d'), ev, fonts, logo);
+            return { blob: await _storyToBlob(clean), layout: 'poster' };
+        }
+
+        // The sheet. Rendering is async and navigator.share() must be called
+        // straight from a tap, so the card is drawn when the sheet opens and
+        // shared by a second tap on a button that already holds the file.
+        let _storyOpen = null;
+
+        function closeStorySheet() {
+            const sheet = document.getElementById('storyModal');
+            if (!sheet || !_storyOpen) return;
+            const state = _storyOpen;
+            _storyOpen = null;
+            sheet.classList.remove('open');
+            document.getElementById('storyPreview').textContent = '';
+            if (state.url) URL.revokeObjectURL(state.url);
+            if (state.trigger && state.trigger.isConnected) state.trigger.focus();
+        }
+
+        async function openStorySheet(ev, triggerEl) {
+            const sheet = document.getElementById('storyModal');
+            if (!sheet) return;
+            closeStorySheet();
+            const preview = document.getElementById('storyPreview');
+            const hint = document.getElementById('storyModalHint');
+            const error = document.getElementById('storyError');
+            const shareBtn = document.getElementById('storyShareBtn');
+            const saveBtn = document.getElementById('storySaveBtn');
+            const state = { url: '', trigger: triggerEl || null };
+            _storyOpen = state;
+
+            shareBtn.hidden = true;
+            saveBtn.hidden = true;
+            error.textContent = '';
+            hint.textContent = '';
+            preview.textContent = 'Making your story card…';
+            delete preview.dataset.layout;
+            sheet.classList.add('open');
+            setTimeout(() => { if (_storyOpen === state) document.getElementById('storyModalClose').focus(); }, 50);
+            trackEvent('share_story', { event_id: ev.id, event_title: ev.title, method: 'open' });
+
+            let card;
+            try {
+                card = await renderStoryCard(ev);
+            } catch (err) {
+                if (_storyOpen === state) preview.textContent = 'The image could not be made on this device. Copy link still works.';
+                return;
+            }
+            // Closed, or reopened for another show, while the card was drawing.
+            if (_storyOpen !== state) return;
+
+            const slug = String(ev.title || 'show').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 48) || 'show';
+            const filename = `concert-calendar-${slug}.png`;
+            const file = typeof File === 'function' ? new File([card.blob], filename, { type: 'image/png' }) : null;
+            let canShare = false;
+            try { canShare = !!(file && navigator.canShare && navigator.canShare({ files: [file] })); } catch (err) { canShare = false; }
+            const canCopy = !!(navigator.clipboard && navigator.clipboard.writeText);
+            const permalink = `${SITE_ORIGIN}/e/${encodeURIComponent(ev.id)}`;
+            // Not awaited: it has to start inside the same tap as the share.
+            const copyLink = () => { if (canCopy) navigator.clipboard.writeText(permalink).catch(() => {}); };
+
+            state.url = URL.createObjectURL(card.blob);
+            const img = document.createElement('img');
+            img.alt = `Story card for ${ev.title || 'this show'}`;
+            img.width = STORY_W;
+            img.height = STORY_H;
+            img.src = state.url;
+            preview.textContent = '';
+            preview.dataset.layout = card.layout;
+            preview.appendChild(img);
+
+            const linkNote = canCopy ? ' The show’s link is copied when you do, so you can paste it into a link sticker.' : '';
+            hint.textContent = canShare
+                ? 'Post it to your story on Instagram, TikTok or Facebook.' + linkNote
+                : 'Save the image (or press and hold it), then add it to your story.' + linkNote;
+
+            shareBtn.hidden = !canShare;
+            shareBtn.onclick = () => {
+                error.textContent = '';
+                trackEvent('share_story', { event_id: ev.id, event_title: ev.title, method: 'share', layout: card.layout });
+                copyLink();
+                // Files only: with text or a url alongside, several apps
+                // (Instagram among them) take the text and drop the image.
+                navigator.share({ files: [file] }).catch((err) => {
+                    // AbortError is the visitor closing the share sheet.
+                    if (err && err.name === 'AbortError') return;
+                    if (_storyOpen === state) error.textContent = 'Sharing did not open. Save the image instead.';
+                });
+            };
+            saveBtn.hidden = false;
+            saveBtn.href = state.url;
+            saveBtn.download = filename;
+            saveBtn.className = canShare ? 'btn btn--line' : 'btn btn--solid';
+            saveBtn.onclick = () => {
+                trackEvent('share_story', { event_id: ev.id, event_title: ev.title, method: 'save', layout: card.layout });
+                copyLink();
+            };
+        }
+
+        (function initStorySheet() {
+            const sheet = document.getElementById('storyModal');
+            if (!sheet) return;
+            document.getElementById('storyModalClose').addEventListener('click', closeStorySheet);
+            sheet.addEventListener('click', (e) => { if (e.target === sheet) closeStorySheet(); });
+            // Capture phase, and stopped there: the event modal underneath
+            // also listens for Escape and Tab on document, and would
+            // otherwise close itself or pull focus out from under the sheet.
+            document.addEventListener('keydown', (e) => {
+                if (!_storyOpen) return;
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    closeStorySheet();
+                } else if (e.key === 'Tab') {
+                    e.stopPropagation();
+                    trapTab(e, sheet.querySelector('.story-modal-card'));
+                }
+            }, true);
+            // Back closes the show underneath; the sheet goes with it.
+            window.addEventListener('popstate', closeStorySheet);
+        })();
+
         // ---- Deep links: /#event=<uuid> opens that show's modal on load ----
 
         function _eventIdFromHash() {
@@ -2674,6 +3171,18 @@
                 }
             });
             shareRow.appendChild(shareBtn);
+
+            // The same job for a story: an image of the show rather than a link.
+            const storyBtn = document.createElement('button');
+            storyBtn.type = 'button';
+            storyBtn.className = 'event-modal-share-btn event-modal-story-btn';
+            storyBtn.insertAdjacentHTML('beforeend', icon('instagram'));
+            const storyLabel = document.createElement('span');
+            storyLabel.className = 'event-modal-share-label';
+            storyLabel.textContent = 'Share to story';
+            storyBtn.appendChild(storyLabel);
+            storyBtn.addEventListener('click', () => openStorySheet(ev, storyBtn));
+            shareRow.appendChild(storyBtn);
             actionsEl.appendChild(shareRow);
             if (adminMode) renderAdminControls(ev, null);
 
@@ -2734,6 +3243,7 @@
         function closeEventModal(method) {
             const modal = document.getElementById('eventModal');
             if (!modal.classList.contains('open')) return;
+            closeStorySheet();
             modal.classList.remove('open');
             modal.setAttribute('aria-hidden', 'true');
             trackEvent('modal_close', { event_id: _emCurrentId, close_method: method });

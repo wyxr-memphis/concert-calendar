@@ -20,6 +20,7 @@ Planning doc for upcoming features.
 
 ## Completed
 
+- ~~Share to story~~ — 2026-12-03: the event modal makes a branded 9:16 story card (flyer layout or date-leaf poster) and hands it to the phone's share sheet for Instagram, TikTok and Facebook; the permalink is copied for a link sticker. See `dev/frontend.md` ("Story card")
 - ~~Edit / Delete Events~~ — Full admin CRUD via PostgreSQL + Flask API
 - ~~Star / Feature Events~~ — Featured toggle, gold border + "WYXR Pick" badge
 - ~~Import Transparency~~ — Scraper dashboard with status cards, run logs, trigger build

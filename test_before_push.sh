@@ -311,6 +311,22 @@ else
 fi
 echo ""
 
+# Check 16c: Story-card share sheet (needs playwright + chromium; skips if absent)
+echo "1️⃣6️⃣c Running story-card browser test..."
+if python3 scripts/test_story_share_browser.py > /tmp/story_share_tests.log 2>&1; then
+    if grep -q "^SKIP:" /tmp/story_share_tests.log; then
+        echo -e "${YELLOW}   ⚠ $(head -1 /tmp/story_share_tests.log)${NC}"
+    else
+        echo -e "${GREEN}   ✓ Story-card browser test passed${NC}"
+        PASSED=$((PASSED + 1))
+    fi
+else
+    echo -e "${RED}   ✗ Story-card browser test failed${NC}"
+    grep -E "^  FAIL|^FAILED" /tmp/story_share_tests.log | tail -20 | sed 's/^/     /'
+    FAILED=$((FAILED + 1))
+fi
+echo ""
+
 # Check 17: Security headers (browser half needs chromium; skips itself if absent)
 echo "1️⃣7️⃣  Running security header tests..."
 if python3 scripts/test_security_headers.py > /tmp/security_headers_tests.log 2>&1; then

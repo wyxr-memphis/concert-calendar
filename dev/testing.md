@@ -29,6 +29,7 @@ script following the `scripts/test_*.py` convention, offline except for the DB c
 | `scripts/test_xss_browser.py` | the real page in Chromium against live payloads |
 | `scripts/test_deeplink_browser.py` | `#event=` deep links, Back/Forward, injected JSON-LD |
 | `scripts/test_pick_toggle_browser.py` | admin-mode WYXR Pick toggle on the public page: no admin request for visitors, PATCH shape, cache write-through, 401 handling |
+| `scripts/test_story_share_browser.py` | the story card: a 1080x1920 PNG in both layouts, files-only share payload, permalink copied, fallback when the flyer fails or its host sends no CORS header, hostile title inert, Escape closes only the sheet. `STORY_TEST_DUMP=<dir>` keeps the rendered cards |
 | `scripts/test_security_headers.py` | both CSP variants; the real pages driven under the shipped policy |
 
 ## ⚠️ The suite is not read-only against production
@@ -55,17 +56,17 @@ must stay that way:
 
 Anything new that mutates state needs the same treatment.
 
-## Expect 22/22, not "all checks passed"
+## Expect 26/26, not "all checks passed"
 
-The four browser suites need Chromium:
+The five browser suites need Chromium:
 
 ```bash
 pip3 install playwright && python3 -m playwright install chromium
 ```
 
 They **skip cleanly when absent** — so a green run can hide them. Check the count: skipping all
-four shows as `18/18`. (The total exceeds the 18 numbered checks because check 1 counts two
-env vars and 13b, 13c and 16b are extra suites.) Override discovery with `CHROME_PATH` if needed.
+five shows as `21/21`. (The total exceeds the 19 numbered checks because check 1 counts two
+env vars and 13b, 13c, 13d, 16b and 16c are extra suites.) Override discovery with `CHROME_PATH` if needed.
 
 Chromium discovery and the static file server are shared in `scripts/browser_test_util.py`,
 whose `Checker.equals()` exists because a truthiness check silently passes any non-empty value
