@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-12-02T17:29:19.458493+00:00",
+  "run_timestamp": "2026-12-03T04:42:45.753667+00:00",
   "date_range": {
-    "start": "2026-12-02",
-    "end": "2026-12-09"
+    "start": "2026-12-03",
+    "end": "2026-12-10"
   },
-  "total_events_db": 4590,
-  "total_active_display": 76,
+  "total_events_db": 4595,
+  "total_active_display": 77,
   "data_store": "postgresql",
   "sources": [
     {
@@ -25,19 +25,19 @@
       "error": "No artifacts/ folder found"
     },
     {
-      "name": "Venue: Graceland Soundstage",
-      "success": true,
-      "events_found": 6,
-      "events_after_filter": 5,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
       "name": "Venue: Minglewood Hall",
       "success": true,
       "events_found": 37,
       "events_after_filter": 37,
       "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Lafayette's Music Room",
+      "success": true,
+      "events_found": 348,
+      "events_after_filter": 31,
+      "events_filtered": 317,
       "error": null
     },
     {
@@ -51,21 +51,29 @@
     {
       "name": "Venue: Hi Tone",
       "success": true,
-      "events_found": 33,
-      "events_after_filter": 33,
-      "events_filtered": 0,
+      "events_found": 36,
+      "events_after_filter": 35,
+      "events_filtered": 1,
       "error": null
     },
     {
-      "name": "Venue: Lafayette's Music Room",
+      "name": "Venue: Graceland Soundstage",
       "success": true,
-      "events_found": 348,
-      "events_after_filter": 31,
-      "events_filtered": 317,
+      "events_found": 6,
+      "events_after_filter": 5,
+      "events_filtered": 1,
       "error": null
     },
     {
       "name": "Venue: Radians Amphitheater",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
+      "name": "Venue: Bluesville at Horseshoe",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -81,14 +89,6 @@
       "error": null
     },
     {
-      "name": "Venue: Bluesville at Horseshoe",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
       "name": "Venue: Grind City Amphitheater",
       "success": true,
       "events_found": 0,
@@ -98,6 +98,14 @@
     },
     {
       "name": "Venue: Cannon Center for the Performing Arts",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Overton Park Shell",
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
@@ -129,30 +137,6 @@
       "error": null
     },
     {
-      "name": "Venue: Overton Park Shell",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Orpheum Theatre",
-      "success": true,
-      "events_found": 16,
-      "events_after_filter": 14,
-      "events_filtered": 2,
-      "error": null
-    },
-    {
-      "name": "Venue: Memphis Listening Lab",
-      "success": true,
-      "events_found": 4,
-      "events_after_filter": 4,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
       "name": "Venue: Nashoba",
       "success": true,
       "events_found": 290,
@@ -169,27 +153,27 @@
       "error": null
     },
     {
-      "name": "Venue: Flyway Brewing",
-      "success": true,
-      "events_found": 21,
-      "events_after_filter": 16,
-      "events_filtered": 5,
-      "error": null
-    },
-    {
-      "name": "Venue: Society Memphis Skatepark and Coffee",
-      "success": true,
-      "events_found": 9,
-      "events_after_filter": 4,
-      "events_filtered": 5,
-      "error": null
-    },
-    {
       "name": "Venue: Landers Center",
       "success": true,
       "events_found": 12,
       "events_after_filter": 0,
       "events_filtered": 12,
+      "error": null
+    },
+    {
+      "name": "Venue: Orpheum Theatre",
+      "success": true,
+      "events_found": 16,
+      "events_after_filter": 14,
+      "events_filtered": 2,
+      "error": null
+    },
+    {
+      "name": "Venue: Memphis Listening Lab",
+      "success": true,
+      "events_found": 3,
+      "events_after_filter": 3,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -201,11 +185,27 @@
       "error": null
     },
     {
+      "name": "Venue: Society Memphis Skatepark and Coffee",
+      "success": true,
+      "events_found": 9,
+      "events_after_filter": 4,
+      "events_filtered": 5,
+      "error": null
+    },
+    {
       "name": "Venue: Huey's",
       "success": true,
       "events_found": 19,
       "events_after_filter": 19,
       "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Flyway Brewing",
+      "success": true,
+      "events_found": 21,
+      "events_after_filter": 15,
+      "events_filtered": 6,
       "error": null
     },
     {
@@ -220,8 +220,8 @@
       "name": "Venue: Blues City Cafe",
       "success": true,
       "events_found": 31,
-      "events_after_filter": 30,
-      "events_filtered": 1,
+      "events_after_filter": 29,
+      "events_filtered": 2,
       "error": null
     },
     {
@@ -233,80 +233,31 @@
       "error": null
     },
     {
-      "name": "Venue: Growlers",
-      "success": true,
-      "events_found": 22,
-      "events_after_filter": 22,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
       "name": "Venue: Hernando's Hideaway",
       "success": true,
       "events_found": 26,
-      "events_after_filter": 26,
+      "events_after_filter": 25,
+      "events_filtered": 1,
+      "error": null
+    },
+    {
+      "name": "Venue: Growlers",
+      "success": true,
+      "events_found": 24,
+      "events_after_filter": 24,
       "events_filtered": 0,
       "error": null
     },
     {
       "name": "Database",
       "success": true,
-      "events_found": 76,
-      "events_after_filter": 76,
+      "events_found": 77,
+      "events_after_filter": 77,
       "events_filtered": 0,
       "error": null
     }
   ],
   "events": [
-    {
-      "artist": "Belhaven",
-      "venue": "B-Side Memphis",
-      "date": "2026-12-02",
-      "time": "9 PM",
-      "source": "manual"
-    },
-    {
-      "artist": "Brad Birkedahl",
-      "venue": "Blues City Cafe",
-      "date": "2026-12-02",
-      "time": "7:00 pm",
-      "source": "scraper:blues_city_cafe"
-    },
-    {
-      "artist": "Bluegrass Jam Session",
-      "venue": "Flyway Brewing",
-      "date": "2026-12-02",
-      "time": "7 PM",
-      "source": "scraper:flyway_brewing"
-    },
-    {
-      "artist": "Open Jam Night - NO COVER",
-      "venue": "Hernando's Hideaway",
-      "date": "2026-12-02",
-      "time": null,
-      "source": "scraper:hernando_s_hideaway"
-    },
-    {
-      "artist": "DIY Memphis Presents: [Small Room-Downstairs]",
-      "venue": "Hi Tone",
-      "date": "2026-12-02",
-      "time": null,
-      "source": "scraper:hi_tone"
-    },
-    {
-      "artist": "Pestilence Presents: [Small Room-Downstairs]",
-      "venue": "Hi Tone",
-      "date": "2026-12-02",
-      "time": null,
-      "source": "scraper:hi_tone"
-    },
-    {
-      "artist": "Listen Up Session- PRESSED \u2013 YOU\u2019RE NOT HELPING ME LIKE I NEED YOU TO HELP ME",
-      "venue": "Memphis Listening Lab",
-      "date": "2026-12-02",
-      "time": "6 PM",
-      "source": "scraper:memphis_listening_lab"
-    },
     {
       "artist": "Jazz Nite",
       "venue": "Society Memphis Skatepark and Coffee",
@@ -789,6 +740,62 @@
       "date": "2026-12-09",
       "time": "7:00 pm",
       "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "Mark Edgar Stuart & The Blueshift Ensemble 5th Annual Xmas Show! w/ special guests Jad Tariq & Sarah Spain",
+      "venue": "Crosstown Arts",
+      "date": "2026-12-10",
+      "time": "7:30 PM",
+      "source": "scraper:crosstown_arts"
+    },
+    {
+      "artist": "Ghost Town Blues Band",
+      "venue": "Blues City Cafe",
+      "date": "2026-12-10",
+      "time": "7:00 pm",
+      "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "Black Christmas",
+      "venue": "Crosstown Arts",
+      "date": "2026-12-10",
+      "time": null,
+      "source": "artifact"
+    },
+    {
+      "artist": "American Horror Show",
+      "venue": "Growlers",
+      "date": "2026-12-10",
+      "time": "9 PM",
+      "source": "scraper:growlers"
+    },
+    {
+      "artist": "Anna Rose Baker / Abigail and The Starlings / Wilshire [Big Room-Upstairs]",
+      "venue": "Hi Tone",
+      "date": "2026-12-10",
+      "time": null,
+      "source": "scraper:hi_tone"
+    },
+    {
+      "artist": "Emo Phillips [Small Room-Downstairs]",
+      "venue": "Hi Tone",
+      "date": "2026-12-10",
+      "time": null,
+      "source": "scraper:hi_tone"
+    },
+    {
+      "artist": "Bob And Angela",
+      "venue": "Lafayette's Music Room",
+      "date": "2026-12-10",
+      "time": "6 PM",
+      "source": "scraper:lafayette_s_music_room"
+    },
+    {
+      "artist": "ECHOES IN THE ROOM \u2013 Unreleased Recordings & the Stories They Left Behind \u2013 With: David Less & Robert Gordon",
+      "venue": "Memphis Listening Lab",
+      "date": "2026-12-10",
+      "time": "7 PM",
+      "source": "scraper:memphis_listening_lab"
     }
   ]
 }
