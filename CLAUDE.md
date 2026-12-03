@@ -65,6 +65,10 @@ step, no bundler. Admin pages have separate JS under `docs/admin/`.
 - **Colours come from roles, not hex.** Components read `--ground`, `--text`, `--accent`,
   `--lit`… never an `--ink-*` or a literal. Red under 24px is `--accent-text` (red on cream
   fails AA for small text); marigold (`--lit`) is only for things that are "lit".
+- **The story card (Share to story) shares on the second tap, files only.**
+  `navigator.share()` must be called straight from a tap, so the card is rendered when the
+  sheet opens and shared by the sheet's button; adding `text`/`url` to the payload makes
+  Instagram drop the image. The flyer loads with `crossOrigin` or the canvas cannot export.
 - ⛔ **Never commit the Buinton font or serve it as a webfont** — the licence is desktop-only
   and this repo is public. The script words ship as outlined SVGs in `docs/brand/`.
 - ⚠️ **A changed file in `docs/brand/` needs a new name or `?v=`** — `vercel.json` caches
@@ -128,7 +132,7 @@ step, no bundler. Admin pages have separate JS under `docs/admin/`.
 - ⚠️ **`./test_before_push.sh` is not read-only against production.** It calls `init_db()`
   with the `.env` `DATABASE_URL`, so it applies pending migrations to the live database. For
   a migration that drops or renames anything, deploy first.
-- **Expect `25/25`, not just "all checks passed"** — `21/21` means the four Chromium browser
+- **Expect `26/26`, not just "all checks passed"** — `21/21` means the five Chromium browser
   suites silently skipped.
 - Anything new in `test_admin_auth.py` that mutates state must be stubbed — it drives the
   real app with `.env` loaded.
@@ -203,7 +207,7 @@ Tools → Trigger Build, or the Actions tab.
 
 ## Workflow preferences
 
-- **Test locally before pushing** — `./test_before_push.sh`, expect `25/25`.
+- **Test locally before pushing** — `./test_before_push.sh`, expect `26/26`.
 - **Always commit and push after completing work**, then trigger a build, wait for it to
   finish, and verify live. Don't wait to be asked.
 - Use descriptive commit messages; include "Co-Authored-By: Claude" where appropriate.

@@ -113,7 +113,8 @@ reverts to `esc()`.
 
 - `openEventModal(eventId, triggerEl)` / `closeEventModal(method)` — module-scope functions
 - `_buildCalendarData(ev)` — builds Google Calendar URL, Outlook.com URL, and Apple `.ics` Blob
-- GA4: fires `modal_open`, `modal_close`, `add_to_calendar`, `external_link_click`, `share_event`
+- GA4: fires `modal_open`, `modal_close`, `add_to_calendar`, `external_link_click`, `share_event`,
+  `share_story`
   (the page also fires `neighborhood_select` on chip clicks and `search` on settled queries;
   there are two synced search boxes — sticky filter bar and below the event list — and
   `search_location` says which one was typed into. Full table in `dev/sponsors-and-analytics.md`)
@@ -128,6 +129,58 @@ reverts to `esc()`.
 - `_parseEventStartTime()` mirrors `time_format.parse_start_time` — see `dev/database.md`
   for why the two must agree. Defaults: 8 PM start, 3 hour duration, `America/Chicago` via
   `Intl.DateTimeFormat` `shortOffset` for Outlook ISO strings.
+
+## Story card (Share to story)
+
+The modal's **Share to story** button makes a 1080x1920 PNG of one show and hands it to the
+phone's share sheet, where Instagram, TikTok and Facebook are all targets. Everything is
+client-side: `renderStoryCard(ev)` draws on a canvas, `openStorySheet()` / `closeStorySheet()`
+run the preview sheet (`#storyModal`, the subscribe card's classes, `--z-story` so it sits over
+the event detail). Covered by `scripts/test_story_share_browser.py`.
+
+**What the web cannot do, so don't try again:**
+
+- **Open Instagram's story composer directly.** Music apps do that with the native
+  `instagram-stories://` scheme, a pasteboard payload and a Meta App ID. A page has only the
+  Web Share API: `navigator.share({ files })` opens the system sheet, and the visitor picks
+  Instagram there. One implementation therefore covers every network.
+- **Attach a link to a story.** The link sticker is added by hand. The permalink (`/e/<id>`) is
+  copied to the clipboard in the same tap, the sheet says so, and the site's address is printed
+  on the card.
+
+**Two layouts.** With a flyer: the flyer whole (contained, never cropped) on a paper card, over
+a blurred and darkened copy of itself, the mascot and "Concert Calendar" above. Without one, or
+when the flyer cannot be used: the logo lockup on cream and the date as a tear-off leaf.
+`#storyPreview[data-layout]` says which one was drawn.
+
+Things that will break it if changed carelessly:
+
+- **`navigator.share()` must run straight from a tap** (Safari enforces it). Rendering waits on
+  an image and fonts, so the first tap opens the sheet and draws; the second tap, on a button
+  that already holds the `File`, shares. Don't collapse the two, and don't `await` anything
+  before `navigator.share` in that handler — the clipboard write is deliberately not awaited.
+- **The share payload is `{ files }` and nothing else.** With `text` or `url` beside it several
+  apps, Instagram among them, keep the text and drop the image.
+- **The flyer loads with `crossOrigin = 'anonymous'`.** Without CORS approval its pixels taint
+  the canvas and `toBlob` throws. Cloudinary sends the header for what it serves; if that
+  fails the raw source is tried, and if the host refuses, the poster layout is drawn. A
+  tainted canvas stays tainted, so the poster always gets a fresh one.
+- **The blur is a downscale, not `ctx.filter`** — Safari does not implement it. The flyer is
+  drawn 27px wide and scaled back up.
+- **Canvas takes `font-stretch` as a keyword only** (`semi-condensed`, `ultra-condensed`), not
+  the percentages the CSS uses. Fonts are awaited with `document.fonts.load` under a 2.5s cap;
+  a face that will not load falls through to the next in the stack.
+- **Colours are read from the roles with `getComputedStyle`** — still no hex in the script.
+- **`cldImg(src, 1080)` is a new derived asset per shared show.** It is only requested when
+  someone opens the sheet. Don't pre-render cards for every row.
+- **Text reaches the card through `fillText` and the preview through `img.alt` / `img.src`
+  properties**, never an HTML string, so a scraped title is inert.
+- **Escape and Tab are handled in the capture phase and stopped there**, because the event
+  modal underneath listens for both on `document` and would close itself or steal focus.
+  Closing the event modal (or Back) closes the sheet with it; the sheet never touches history.
+- **In-app browsers (Instagram's, Facebook's) have no file sharing.** There the sheet shows
+  only Save image, and the preview is a real `<img>` so press-and-hold can save it.
+- `/e/<id>` has no button: its CSP forbids all script.
 
 ## Deep links
 
