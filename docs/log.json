@@ -1,5 +1,5 @@
 {
-  "run_timestamp": "2026-12-03T04:42:45.753667+00:00",
+  "run_timestamp": "2026-12-03T14:13:33.275541+00:00",
   "date_range": {
     "start": "2026-12-03",
     "end": "2026-12-10"
@@ -27,8 +27,8 @@
     {
       "name": "Venue: Minglewood Hall",
       "success": true,
-      "events_found": 37,
-      "events_after_filter": 37,
+      "events_found": 35,
+      "events_after_filter": 35,
       "events_filtered": 0,
       "error": null
     },
@@ -51,17 +51,9 @@
     {
       "name": "Venue: Hi Tone",
       "success": true,
-      "events_found": 36,
+      "events_found": 35,
       "events_after_filter": 35,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
-      "name": "Venue: Graceland Soundstage",
-      "success": true,
-      "events_found": 6,
-      "events_after_filter": 5,
-      "events_filtered": 1,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -73,12 +65,12 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Bluesville at Horseshoe",
+      "name": "Venue: Graceland Soundstage",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
+      "events_found": 6,
+      "events_after_filter": 5,
+      "events_filtered": 1,
+      "error": null
     },
     {
       "name": "Venue: Satellite Music Hall",
@@ -97,15 +89,15 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Cannon Center for the Performing Arts",
+      "name": "Venue: Bluesville at Horseshoe",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
+      "events_found": 0,
+      "events_after_filter": 0,
       "events_filtered": 0,
-      "error": null
+      "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Overton Park Shell",
+      "name": "Venue: Cannon Center for the Performing Arts",
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
@@ -121,14 +113,6 @@
       "error": null
     },
     {
-      "name": "Venue: Germantown Performing Arts Center",
-      "success": true,
-      "events_found": 58,
-      "events_after_filter": 28,
-      "events_filtered": 30,
-      "error": null
-    },
-    {
       "name": "Venue: Museum of Science & History (MoSH)",
       "success": true,
       "events_found": 8,
@@ -137,11 +121,27 @@
       "error": null
     },
     {
-      "name": "Venue: Nashoba",
+      "name": "Venue: Germantown Performing Arts Center",
       "success": true,
-      "events_found": 290,
-      "events_after_filter": 10,
-      "events_filtered": 280,
+      "events_found": 58,
+      "events_after_filter": 28,
+      "events_filtered": 30,
+      "error": null
+    },
+    {
+      "name": "Venue: Overton Park Shell",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Hotel Pontotoc",
+      "success": true,
+      "events_found": 4,
+      "events_after_filter": 3,
+      "events_filtered": 1,
       "error": null
     },
     {
@@ -150,14 +150,6 @@
       "events_found": 1,
       "events_after_filter": 1,
       "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Landers Center",
-      "success": true,
-      "events_found": 12,
-      "events_after_filter": 0,
-      "events_filtered": 12,
       "error": null
     },
     {
@@ -177,11 +169,27 @@
       "error": null
     },
     {
-      "name": "Venue: Hotel Pontotoc",
+      "name": "Venue: Nashoba",
       "success": true,
-      "events_found": 4,
-      "events_after_filter": 3,
-      "events_filtered": 1,
+      "events_found": 290,
+      "events_after_filter": 10,
+      "events_filtered": 280,
+      "error": null
+    },
+    {
+      "name": "Venue: Landers Center",
+      "success": true,
+      "events_found": 12,
+      "events_after_filter": 0,
+      "events_filtered": 12,
+      "error": null
+    },
+    {
+      "name": "Venue: Flyway Brewing",
+      "success": true,
+      "events_found": 21,
+      "events_after_filter": 15,
+      "events_filtered": 6,
       "error": null
     },
     {
@@ -201,27 +209,11 @@
       "error": null
     },
     {
-      "name": "Venue: Flyway Brewing",
-      "success": true,
-      "events_found": 21,
-      "events_after_filter": 15,
-      "events_filtered": 6,
-      "error": null
-    },
-    {
       "name": "Venue: Memphis Symphony Orchestra",
       "success": true,
       "events_found": 17,
       "events_after_filter": 17,
       "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Blues City Cafe",
-      "success": true,
-      "events_found": 31,
-      "events_after_filter": 29,
-      "events_filtered": 2,
       "error": null
     },
     {
@@ -233,11 +225,11 @@
       "error": null
     },
     {
-      "name": "Venue: Hernando's Hideaway",
+      "name": "Venue: Blues City Cafe",
       "success": true,
-      "events_found": 26,
-      "events_after_filter": 25,
-      "events_filtered": 1,
+      "events_found": 31,
+      "events_after_filter": 29,
+      "events_filtered": 2,
       "error": null
     },
     {
@@ -246,6 +238,14 @@
       "events_found": 24,
       "events_after_filter": 24,
       "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Hernando's Hideaway",
+      "success": true,
+      "events_found": 26,
+      "events_after_filter": 25,
+      "events_filtered": 1,
       "error": null
     },
     {
