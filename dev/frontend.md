@@ -144,7 +144,7 @@ the event detail). Covered by `scripts/test_story_share_browser.py`.
   `instagram-stories://` scheme, a pasteboard payload and a Meta App ID. A page has only the
   Web Share API: `navigator.share({ files })` opens the system sheet, and the visitor picks
   Instagram there. One implementation therefore covers every network.
-- **Attach a link to a story.** The link sticker is added by hand. The permalink (`/e/<id>`) is
+- **Attach a link to a story.** The link sticker is added by hand. A tracked link to the show is
   copied to the clipboard in the same tap, the sheet says so, and the site's address is printed
   on the card.
 
@@ -180,6 +180,12 @@ Things that will break it if changed carelessly:
   Closing the event modal (or Back) closes the sheet with it; the sheet never touches history.
 - **In-app browsers (Instagram's, Facebook's) have no file sharing.** There the sheet shows
   only Save image, and the preview is a real `<img>` so press-and-hold can save it.
+- **The copied link is `/?utm_source=story&utm_medium=social&utm_campaign=share_to_story&utm_content=<id>#event=<id>`,
+  not `/e/<id>`.** The permalink page's CSP forbids all script, so it has no GA4 and a tap
+  from a story would go uncounted; the calendar page reads the `utm_` parameters by itself.
+  Copy link still copies `/e/<id>`, because that one has to unfurl. The cost: a link to a
+  show that has since passed lands on the calendar with nothing open, where `/e/<id>` would
+  say so.
 - `/e/<id>` has no button: its CSP forbids all script.
 
 ## Deep links

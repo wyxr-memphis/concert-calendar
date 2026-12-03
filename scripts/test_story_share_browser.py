@@ -9,6 +9,8 @@ here, since headless Chromium has no share sheet).
 What is worth guarding:
 
   * the shared file really is a 1080x1920 PNG, in both layouts
+  * the copied link carries utm_ parameters and opens the show on the
+    calendar page (the only page with analytics)
   * the share payload is files only — text or a url alongside makes Instagram
     drop the image
   * a flyer that will not load, or that taints the canvas, falls back to the
@@ -272,8 +274,10 @@ def main():
         check.equals("1080 wide", entry["width"], 1080)
         check.equals("1920 tall", entry["height"], 1920)
         check("named for the show", entry["name"].startswith("concert-calendar-flyer-show"), entry["name"])
-        check.equals("permalink copied for the link sticker", page.evaluate("window.__copied"),
-                     [f"https://concert-calendar.wyxr.org/e/{FLYER}"])
+        story_link = ("https://concert-calendar.wyxr.org/?utm_source=story&utm_medium=social"
+                      f"&utm_campaign=share_to_story&utm_content={FLYER}#event={FLYER}")
+        check.equals("tracked link copied for the link sticker",
+                     page.evaluate("window.__copied"), [story_link])
 
         check.section("closing the sheet")
         page.keyboard.press("Escape")
@@ -333,6 +337,15 @@ def main():
         page.wait_for_timeout(600)
         check("sheet closed with the show", not sheet_open())
         check("show closed", page.locator("#eventModal.open").count() == 0)
+
+        check.section("the copied link opens the show")
+        page.goto(f"{base}/index.html?" + story_link.split("?", 1)[1],
+                  wait_until="domcontentloaded", timeout=30000)
+        page.wait_for_timeout(3000)
+        check("the show's detail opened from the story link",
+              page.locator("#eventModal.open").count() == 1)
+        check("utm parameters are still on the landing URL",
+              "utm_campaign=share_to_story" in page.evaluate("location.search"))
 
         check("no uncaught page errors", not errors, "; ".join(errors[:2]))
         browser.close()
