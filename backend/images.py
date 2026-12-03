@@ -18,6 +18,7 @@ Legacy images already committed under ``docs/`` are untouched and keep serving
 from Vercel — this only changes where *new* uploads go.
 """
 
+import hashlib
 import io
 import os
 import re
@@ -101,18 +102,24 @@ def _folder_prefix() -> str:
     return (os.environ.get("CLOUDINARY_FOLDER_PREFIX") or _DEFAULT_PREFIX).strip("/")
 
 
-def _safe_public_id(orig_filename: str, fallback: str = "image") -> str:
-    """Timestamped, sanitized basename — no extension.
+def _safe_public_id(orig_filename: str, fallback: str = "image", file_data: bytes = b"") -> str:
+    """Timestamped, sanitized basename plus a content hash — no extension.
 
     Same sanitizing the GitHub upload used, so names stay recognizable in the
     Cloudinary console. Cloudinary derives the format from the bytes, so the
     extension is only used for validation.
+
+    The hash is what makes the id unique. Timestamp + name alone is not: every
+    photo shared from an iPhone is "Image from iOS.jpg", so three flyers posted
+    to Slack in one message got one public_id, and the last upload replaced the
+    other two shows' flyers (2026-11-28).
     """
     base = os.path.splitext(orig_filename or "")[0]
     clean = re.sub(r"[^a-zA-Z0-9-]", "_", base)
     clean = re.sub(r"_+", "_", clean).strip("_") or fallback
     ts = datetime.now().strftime("%Y%m%d%H%M%S")
-    return f"{ts}_{clean}"
+    digest = hashlib.sha256(file_data or b"").hexdigest()[:8]
+    return f"{ts}_{clean}_{digest}"
 
 
 def sniff_image_type(file_data: bytes) -> str | None:
@@ -293,7 +300,7 @@ def upload_image(file_data: bytes, orig_filename: str, folder: str) -> str | Non
     try:
         _ensure_config()
         fallback = folder.rstrip("s").replace("-", "_") or "image"
-        public_id = f"{_folder_prefix()}/{folder}/{_safe_public_id(orig_filename, fallback)}"
+        public_id = f"{_folder_prefix()}/{folder}/{_safe_public_id(orig_filename, fallback, file_data)}"
 
         result = cloudinary.uploader.upload(
             file_data,

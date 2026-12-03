@@ -15,6 +15,11 @@ is_cloudinary_url(url) -> bool
 - **Config:** `CLOUDINARY_URL` (`cloudinary://<key>:<secret>@wyxr`) — the SDK reads it
   automatically. Optional `CLOUDINARY_FOLDER_PREFIX` (default `concert-calendar`; set to
   `concert-calendar-dev` locally so test uploads stay out of the production folder).
+- **Public ids are `<timestamp>_<sanitized name>_<8-char content hash>`.** The hash is what
+  keeps two uploads apart: every photo shared from an iPhone is "Image from iOS.jpg", so three
+  flyers posted to Slack in one message used to land on one id and the last one replaced the
+  other two shows' flyers (2026-11-28). A version number in a Cloudinary URL does not pin old
+  bytes — it is a cache-buster, and every version serves the current asset.
 - **Limits:** 10 MB max, extensions `.jpg .jpeg .png .webp .gif`. Enforced in `validate()` —
   see `dev/security.md` for the three-way check.
 - **Error contract:** `ImageUploadError` → HTTP 400 (bad/oversized/corrupt file); `None` return
