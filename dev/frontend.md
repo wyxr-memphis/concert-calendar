@@ -149,7 +149,7 @@ the event detail). Covered by `scripts/test_story_share_browser.py`.
   on the card.
 
 **Two layouts.** With a flyer: the flyer whole (contained, never cropped) on a paper card, over
-a blurred and darkened copy of itself, the mascot and "Concert Calendar" above. Without one, or
+a blurred and darkened copy of itself, the mascot and "WYXR's Concert Calendar" above. Without one, or
 when the flyer cannot be used: the logo lockup on cream and the date as a tear-off leaf.
 `#storyPreview[data-layout]` says which one was drawn.
 
