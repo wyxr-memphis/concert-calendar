@@ -1,18 +1,18 @@
 {
-  "run_timestamp": "2026-12-04T05:47:36.376404+00:00",
+  "run_timestamp": "2026-12-04T18:47:13.912027+00:00",
   "date_range": {
     "start": "2026-12-04",
     "end": "2026-12-11"
   },
-  "total_events_db": 4622,
-  "total_active_display": 92,
+  "total_events_db": 4629,
+  "total_active_display": 93,
   "data_store": "postgresql",
   "sources": [
     {
       "name": "scraper:ticketmaster",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
+      "events_found": 1,
+      "events_after_filter": 1,
       "events_filtered": 0,
       "error": null
     },
@@ -25,11 +25,19 @@
       "error": "No artifacts/ folder found"
     },
     {
-      "name": "Venue: Graceland Soundstage",
+      "name": "Venue: Overton Park Shell",
       "success": true,
-      "events_found": 6,
-      "events_after_filter": 4,
-      "events_filtered": 2,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Lafayette's Music Room",
+      "success": true,
+      "events_found": 349,
+      "events_after_filter": 31,
+      "events_filtered": 318,
       "error": null
     },
     {
@@ -43,24 +51,8 @@
     {
       "name": "Venue: Hi Tone",
       "success": true,
-      "events_found": 37,
+      "events_found": 36,
       "events_after_filter": 36,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
-      "name": "Venue: Lafayette's Music Room",
-      "success": true,
-      "events_found": 348,
-      "events_after_filter": 30,
-      "events_filtered": 318,
-      "error": null
-    },
-    {
-      "name": "Venue: Overton Park Shell",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
       "events_filtered": 0,
       "error": null
     },
@@ -73,7 +65,23 @@
       "error": null
     },
     {
+      "name": "Venue: Graceland Soundstage",
+      "success": true,
+      "events_found": 5,
+      "events_after_filter": 4,
+      "events_filtered": 1,
+      "error": null
+    },
+    {
       "name": "Venue: Radians Amphitheater",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
+      "name": "Venue: Bluesville at Horseshoe",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -105,20 +113,12 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: BankPlus Amphitheater at Snowden Grove",
+      "name": "Venue: Germantown Performing Arts Center",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
-      "events_filtered": 0,
+      "events_found": 58,
+      "events_after_filter": 28,
+      "events_filtered": 30,
       "error": null
-    },
-    {
-      "name": "Venue: Bluesville at Horseshoe",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
     },
     {
       "name": "Venue: Museum of Science & History (MoSH)",
@@ -126,14 +126,6 @@
       "events_found": 8,
       "events_after_filter": 2,
       "events_filtered": 6,
-      "error": null
-    },
-    {
-      "name": "Venue: Germantown Performing Arts Center",
-      "success": true,
-      "events_found": 58,
-      "events_after_filter": 28,
-      "events_filtered": 30,
       "error": null
     },
     {
@@ -153,11 +145,11 @@
       "error": null
     },
     {
-      "name": "Venue: South Main Sounds",
+      "name": "Venue: Hotel Pontotoc",
       "success": true,
-      "events_found": 1,
-      "events_after_filter": 1,
-      "events_filtered": 0,
+      "events_found": 4,
+      "events_after_filter": 3,
+      "events_filtered": 1,
       "error": null
     },
     {
@@ -169,34 +161,10 @@
       "error": null
     },
     {
-      "name": "Venue: Society Memphis Skatepark and Coffee",
+      "name": "Venue: South Main Sounds",
       "success": true,
-      "events_found": 9,
-      "events_after_filter": 3,
-      "events_filtered": 6,
-      "error": null
-    },
-    {
-      "name": "Venue: Landers Center",
-      "success": true,
-      "events_found": 12,
-      "events_after_filter": 0,
-      "events_filtered": 12,
-      "error": null
-    },
-    {
-      "name": "Venue: Hotel Pontotoc",
-      "success": true,
-      "events_found": 4,
-      "events_after_filter": 3,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
-      "name": "Venue: Huey's",
-      "success": true,
-      "events_found": 19,
-      "events_after_filter": 19,
+      "events_found": 1,
+      "events_after_filter": 1,
       "events_filtered": 0,
       "error": null
     },
@@ -209,10 +177,42 @@
       "error": null
     },
     {
+      "name": "Venue: Landers Center",
+      "success": true,
+      "events_found": 12,
+      "events_after_filter": 0,
+      "events_filtered": 12,
+      "error": null
+    },
+    {
+      "name": "Venue: Huey's",
+      "success": true,
+      "events_found": 19,
+      "events_after_filter": 19,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Venue: Memphis Symphony Orchestra",
       "success": true,
       "events_found": 17,
       "events_after_filter": 17,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Society Memphis Skatepark and Coffee",
+      "success": true,
+      "events_found": 9,
+      "events_after_filter": 3,
+      "events_filtered": 6,
+      "error": null
+    },
+    {
+      "name": "Venue: BankPlus Amphitheater at Snowden Grove",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
       "events_filtered": 0,
       "error": null
     },
@@ -235,9 +235,9 @@
     {
       "name": "Venue: Growlers",
       "success": true,
-      "events_found": 24,
+      "events_found": 23,
       "events_after_filter": 23,
-      "events_filtered": 1,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -251,8 +251,8 @@
     {
       "name": "Database",
       "success": true,
-      "events_found": 92,
-      "events_after_filter": 92,
+      "events_found": 93,
+      "events_after_filter": 93,
       "events_filtered": 0,
       "error": null
     }
@@ -746,6 +746,13 @@
       "venue": "B-Side Memphis",
       "date": "2026-12-10",
       "time": "9:30 PM",
+      "source": "artifact"
+    },
+    {
+      "artist": "Memphis Dyke Night: DJ Cinema",
+      "venue": "Bar DKDC",
+      "date": "2026-12-10",
+      "time": null,
       "source": "artifact"
     },
     {
