@@ -1,18 +1,18 @@
 {
-  "run_timestamp": "2026-12-05T22:53:39.350027+00:00",
+  "run_timestamp": "2026-12-06T14:14:34.501094+00:00",
   "date_range": {
-    "start": "2026-12-05",
-    "end": "2026-12-12"
+    "start": "2026-12-06",
+    "end": "2026-12-13"
   },
-  "total_events_db": 4631,
+  "total_events_db": 4635,
   "total_active_display": 96,
   "data_store": "postgresql",
   "sources": [
     {
       "name": "scraper:ticketmaster",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
+      "events_found": 3,
+      "events_after_filter": 3,
       "events_filtered": 0,
       "error": null
     },
@@ -25,26 +25,26 @@
       "error": "No artifacts/ folder found"
     },
     {
-      "name": "Venue: Lafayette's Music Room",
+      "name": "Venue: Graceland Soundstage",
       "success": true,
-      "events_found": 349,
-      "events_after_filter": 30,
-      "events_filtered": 319,
+      "events_found": 4,
+      "events_after_filter": 3,
+      "events_filtered": 1,
       "error": null
     },
     {
-      "name": "Venue: Graceland Soundstage",
+      "name": "Venue: Lafayette's Music Room",
       "success": true,
-      "events_found": 5,
-      "events_after_filter": 4,
-      "events_filtered": 1,
+      "events_found": 349,
+      "events_after_filter": 28,
+      "events_filtered": 321,
       "error": null
     },
     {
       "name": "Venue: Minglewood Hall",
       "success": true,
-      "events_found": 36,
-      "events_after_filter": 36,
+      "events_found": 35,
+      "events_after_filter": 35,
       "events_filtered": 0,
       "error": null
     },
@@ -57,30 +57,6 @@
       "error": null
     },
     {
-      "name": "Venue: Hi Tone",
-      "success": true,
-      "events_found": 35,
-      "events_after_filter": 35,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Overton Park Shell",
-      "success": true,
-      "events_found": 1,
-      "events_after_filter": 1,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Cannon Center for the Performing Arts",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
       "name": "Venue: Radians Amphitheater",
       "success": true,
       "events_found": 0,
@@ -89,12 +65,12 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Grind City Amphitheater",
+      "name": "Venue: Cannon Center for the Performing Arts",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
+      "events_found": 2,
+      "events_after_filter": 2,
       "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
+      "error": null
     },
     {
       "name": "Venue: Satellite Music Hall",
@@ -113,6 +89,14 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
+      "name": "Venue: Grind City Amphitheater",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
       "name": "Venue: BankPlus Amphitheater at Snowden Grove",
       "success": true,
       "events_found": 2,
@@ -121,67 +105,75 @@
       "error": null
     },
     {
-      "name": "Venue: Museum of Science & History (MoSH)",
-      "success": true,
-      "events_found": 8,
-      "events_after_filter": 1,
-      "events_filtered": 7,
-      "error": null
-    },
-    {
-      "name": "Venue: Hotel Pontotoc",
-      "success": true,
-      "events_found": 3,
-      "events_after_filter": 2,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
       "name": "Venue: Germantown Performing Arts Center",
       "success": true,
       "events_found": 57,
-      "events_after_filter": 27,
-      "events_filtered": 30,
+      "events_after_filter": 26,
+      "events_filtered": 31,
+      "error": null
+    },
+    {
+      "name": "Venue: Museum of Science & History (MoSH)",
+      "success": true,
+      "events_found": 9,
+      "events_after_filter": 1,
+      "events_filtered": 8,
+      "error": null
+    },
+    {
+      "name": "Venue: Overton Park Shell",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
+      "name": "Venue: Memphis Listening Lab",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Orpheum Theatre",
+      "success": true,
+      "events_found": 16,
+      "events_after_filter": 14,
+      "events_filtered": 2,
       "error": null
     },
     {
       "name": "Venue: Nashoba",
       "success": true,
       "events_found": 290,
-      "events_after_filter": 9,
-      "events_filtered": 281,
+      "events_after_filter": 8,
+      "events_filtered": 282,
       "error": null
     },
     {
       "name": "Venue: South Main Sounds",
       "success": true,
       "events_found": 1,
-      "events_after_filter": 1,
-      "events_filtered": 0,
+      "events_after_filter": 0,
+      "events_filtered": 1,
       "error": null
     },
     {
       "name": "Venue: Flyway Brewing",
       "success": true,
       "events_found": 21,
-      "events_after_filter": 15,
-      "events_filtered": 6,
+      "events_after_filter": 14,
+      "events_filtered": 7,
       "error": null
     },
     {
       "name": "Venue: Society Memphis Skatepark and Coffee",
       "success": true,
-      "events_found": 9,
-      "events_after_filter": 2,
-      "events_filtered": 7,
-      "error": null
-    },
-    {
-      "name": "Venue: Memphis Listening Lab",
-      "success": true,
-      "events_found": 3,
+      "events_found": 10,
       "events_after_filter": 3,
-      "events_filtered": 0,
+      "events_filtered": 7,
       "error": null
     },
     {
@@ -190,6 +182,14 @@
       "events_found": 12,
       "events_after_filter": 0,
       "events_filtered": 12,
+      "error": null
+    },
+    {
+      "name": "Venue: Hotel Pontotoc",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 1,
+      "events_filtered": 1,
       "error": null
     },
     {
@@ -203,25 +203,25 @@
     {
       "name": "Venue: Memphis Symphony Orchestra",
       "success": true,
-      "events_found": 17,
-      "events_after_filter": 17,
+      "events_found": 16,
+      "events_after_filter": 16,
       "events_filtered": 0,
       "error": null
     },
     {
-      "name": "Venue: Orpheum Theatre",
+      "name": "Venue: Hi Tone",
       "success": true,
-      "events_found": 16,
-      "events_after_filter": 14,
-      "events_filtered": 2,
+      "events_found": 35,
+      "events_after_filter": 35,
+      "events_filtered": 0,
       "error": null
     },
     {
       "name": "Venue: Blues City Cafe",
       "success": true,
       "events_found": 31,
-      "events_after_filter": 27,
-      "events_filtered": 4,
+      "events_after_filter": 26,
+      "events_filtered": 5,
       "error": null
     },
     {
@@ -235,17 +235,17 @@
     {
       "name": "Venue: Growlers",
       "success": true,
-      "events_found": 22,
-      "events_after_filter": 22,
+      "events_found": 21,
+      "events_after_filter": 21,
       "events_filtered": 0,
       "error": null
     },
     {
       "name": "Venue: Hernando's Hideaway",
       "success": true,
-      "events_found": 26,
-      "events_after_filter": 25,
-      "events_filtered": 1,
+      "events_found": 25,
+      "events_after_filter": 23,
+      "events_filtered": 2,
       "error": null
     },
     {
@@ -258,146 +258,6 @@
     }
   ],
   "events": [
-    {
-      "artist": "WYXR's Raised By Sound Fest - Wednesday, Patterson Hood, Sylvan Esso DJ Set, Hand Habits, Chanel Beads and more!",
-      "venue": "Crosstown Arts",
-      "date": "2026-12-05",
-      "time": "1 PM",
-      "source": "manual"
-    },
-    {
-      "artist": "Mama Honey w/ The Eastwoods, Mike Hewlett & The Racket",
-      "venue": "B-Side Memphis",
-      "date": "2026-12-05",
-      "time": "9:00 PM",
-      "source": "artifact"
-    },
-    {
-      "artist": "Dead Soldiers w/ Jadewick, Decoration Policy",
-      "venue": "Bar DKDC",
-      "date": "2026-12-05",
-      "time": "8 PM",
-      "source": "manual"
-    },
-    {
-      "artist": "Ghost Town Blues Band",
-      "venue": "Blues City Cafe",
-      "date": "2026-12-05",
-      "time": "8:00 pm",
-      "source": "scraper:blues_city_cafe"
-    },
-    {
-      "artist": "Magic Of Memphis",
-      "venue": "Cannon Center for the Performing Arts",
-      "date": "2026-12-05",
-      "time": "7:30 PM",
-      "source": "scraper:memphis_symphony_orchestra"
-    },
-    {
-      "artist": "THIS IS MUSIC- Harris & Fitz",
-      "venue": "Flyway Brewing",
-      "date": "2026-12-05",
-      "time": "4 PM",
-      "source": "scraper:flyway_brewing"
-    },
-    {
-      "artist": "Darren Criss",
-      "venue": "Germantown Performing Arts Center",
-      "date": "2026-12-05",
-      "time": "8:00\u202fPM",
-      "source": "scraper:germantown_performing_arts_center"
-    },
-    {
-      "artist": "I Love R&B Party",
-      "venue": "Growlers",
-      "date": "2026-12-05",
-      "time": "9 PM",
-      "source": "scraper:growlers"
-    },
-    {
-      "artist": "Chicken Sh*t Bingo - NO COVER - SATURDAYS IN DECEMBER",
-      "venue": "Hernando's Hideaway",
-      "date": "2026-12-05",
-      "time": null,
-      "source": "scraper:hernando_s_hideaway"
-    },
-    {
-      "artist": "Spaceman's Dead Friends",
-      "venue": "Hernando's Hideaway",
-      "date": "2026-12-05",
-      "time": "8 PM",
-      "source": "scraper:hernando_s_hideaway"
-    },
-    {
-      "artist": "The Kickback [Big Room-Upstairs]",
-      "venue": "Hi Tone",
-      "date": "2026-12-05",
-      "time": null,
-      "source": "scraper:hi_tone"
-    },
-    {
-      "artist": "Gianna Welch",
-      "venue": "Hotel Pontotoc",
-      "date": "2026-12-05",
-      "time": "8 PM",
-      "source": "scraper:hotel_pontotoc"
-    },
-    {
-      "artist": "Seeing Red",
-      "venue": "Lafayette's Music Room",
-      "date": "2026-12-05",
-      "time": "9 PM",
-      "source": "scraper:lafayette_s_music_room"
-    },
-    {
-      "artist": "Terry Greene & the Honey Golds",
-      "venue": "Lafayette's Music Room",
-      "date": "2026-12-05",
-      "time": "5 PM",
-      "source": "scraper:lafayette_s_music_room"
-    },
-    {
-      "artist": "Suzy Trash, Los Psychosis, BEA666",
-      "venue": "Lamplighter Lounge",
-      "date": "2026-12-05",
-      "time": "9 PM",
-      "source": "manual"
-    },
-    {
-      "artist": "Divine Spirituals Presents \u2013 Meet & Greet with Artist:  Elizabeth King, Mountain Man, and The Jubilee Hummingbirds",
-      "venue": "Memphis Listening Lab",
-      "date": "2026-12-05",
-      "time": "5 PM",
-      "source": "scraper:memphis_listening_lab"
-    },
-    {
-      "artist": "Marcus D. Wiley",
-      "venue": "Minglewood Hall",
-      "date": "2026-12-05",
-      "time": null,
-      "source": "scraper:minglewood_hall"
-    },
-    {
-      "artist": "Reba Russell Band",
-      "venue": "Nashoba",
-      "date": "2026-12-05",
-      "time": "9 PM",
-      "source": "scraper:nashoba"
-    },
-    {
-      "artist": "Shell on Wheels: St. Jude Marathon",
-      "venue": "Overton Park Shell",
-      "date": "2026-12-05",
-      "time": "6:00\u202fAM",
-      "source": "scraper:overton_park_shell"
-    },
-    {
-      "artist": "Farmhouse Studio Night",
-      "venue": "South Main Sounds",
-      "date": "2026-12-05",
-      "time": "6:00PM",
-      "source": "scraper:south_main_sounds"
-    },
     {
       "artist": "\"Gospel in the Green Room\" feat. Elizabeth King and The Jubilee Hummingbirds with opener The Mountain Man",
       "venue": "Crosstown Arts",
@@ -924,11 +784,151 @@
       "source": "artifact"
     },
     {
+      "artist": "Lucero Family Christmas with Son Volt & The Narrows",
+      "venue": "Minglewood Hall",
+      "date": "2026-12-12",
+      "time": "7 PM",
+      "source": "scraper:ticketmaster"
+    },
+    {
       "artist": "12 Days of Christmas",
       "venue": "Society Memphis Skatepark and Coffee",
       "date": "2026-12-12",
       "time": "10 AM",
       "source": "scraper:society_memphis_skatepark_and_coffee"
+    },
+    {
+      "artist": "Stay Fashionable and friends: A benefit for the immigrant pantry.",
+      "venue": "Society Memphis Skatepark and Coffee",
+      "date": "2026-12-12",
+      "time": "7 PM",
+      "source": "scraper:society_memphis_skatepark_and_coffee"
+    },
+    {
+      "artist": "Memphis Jazz Orchestra and Chris Hazelton Present: Jimmy Smith Christmas Cookin'",
+      "venue": "Crosstown Arts",
+      "date": "2026-12-13",
+      "time": "6 PM",
+      "source": "scraper:crosstown_arts"
+    },
+    {
+      "artist": "Wyly Bigger Performs \"A Charlie Brown Christmas\"",
+      "venue": "Hernando's Hideaway",
+      "date": "2026-12-13",
+      "time": "2 PM",
+      "source": "scraper:hernando_s_hideaway"
+    },
+    {
+      "artist": "Mystrio",
+      "venue": "B-Side Memphis",
+      "date": "2026-12-13",
+      "time": "7:30 PM",
+      "source": "artifact"
+    },
+    {
+      "artist": "FreeWorld",
+      "venue": "Blues City Cafe",
+      "date": "2026-12-13",
+      "time": "8:00 pm",
+      "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "DIGITAL WHORROR",
+      "venue": "Growlers",
+      "date": "2026-12-13",
+      "time": "8:30 PM",
+      "source": "scraper:growlers"
+    },
+    {
+      "artist": "Mike Cooley (of Drive-By Truckers)",
+      "venue": "Hernando's Hideaway",
+      "date": "2026-12-13",
+      "time": "8 PM",
+      "source": "scraper:hernando_s_hideaway"
+    },
+    {
+      "artist": "2nd Sunday Drag Bingo [ Big Room-Upstairs]",
+      "venue": "Hi Tone",
+      "date": "2026-12-13",
+      "time": null,
+      "source": "scraper:hi_tone"
+    },
+    {
+      "artist": "Hip Hop Holiday Hootenanny [Small Room-Downstairs]",
+      "venue": "Hi Tone",
+      "date": "2026-12-13",
+      "time": null,
+      "source": "scraper:hi_tone"
+    },
+    {
+      "artist": "The Double D's",
+      "venue": "Huey's (Collierville)",
+      "date": "2026-12-13",
+      "time": "6 PM",
+      "source": "scraper:huey_s"
+    },
+    {
+      "artist": "Ced-Roc & Groove Nation",
+      "venue": "Huey's (Cordova)",
+      "date": "2026-12-13",
+      "time": "8 PM",
+      "source": "scraper:huey_s"
+    },
+    {
+      "artist": "Ghost Town Blues Band",
+      "venue": "Huey's (Germantown)",
+      "date": "2026-12-13",
+      "time": "6 PM",
+      "source": "scraper:huey_s"
+    },
+    {
+      "artist": "The Fabulous Doo-Vays",
+      "venue": "Huey's (Midtown)",
+      "date": "2026-12-13",
+      "time": "3 PM",
+      "source": "scraper:huey_s"
+    },
+    {
+      "artist": "Jack & Noah",
+      "venue": "Huey's (Millington)",
+      "date": "2026-12-13",
+      "time": "6 PM",
+      "source": "scraper:huey_s"
+    },
+    {
+      "artist": "Danny Banks Band",
+      "venue": "Huey's (Olive Branch)",
+      "date": "2026-12-13",
+      "time": "3 PM",
+      "source": "scraper:huey_s"
+    },
+    {
+      "artist": "The Chaulkies",
+      "venue": "Huey's (Poplar)",
+      "date": "2026-12-13",
+      "time": "3 PM",
+      "source": "scraper:huey_s"
+    },
+    {
+      "artist": "The Pretty Boys",
+      "venue": "Huey's (Southaven)",
+      "date": "2026-12-13",
+      "time": "6 PM",
+      "source": "scraper:huey_s"
+    },
+    {
+      "artist": "Back in Time: Huey Lewis & The News Tribute",
+      "venue": "Lafayette's Music Room",
+      "date": "2026-12-13",
+      "time": "5 PM",
+      "source": "scraper:lafayette_s_music_room"
+    },
+    {
+      "artist": "Eureka Live Brunch",
+      "venue": "Lafayette's Music Room",
+      "date": "2026-12-13",
+      "time": "12 PM",
+      "source": "scraper:lafayette_s_music_room"
     }
   ]
 }
