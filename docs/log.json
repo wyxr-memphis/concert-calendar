@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-12-06T14:14:34.501094+00:00",
+  "run_timestamp": "2026-12-06T23:00:55.168890+00:00",
   "date_range": {
     "start": "2026-12-06",
     "end": "2026-12-13"
   },
-  "total_events_db": 4635,
-  "total_active_display": 96,
+  "total_events_db": 4638,
+  "total_active_display": 97,
   "data_store": "postgresql",
   "sources": [
     {
@@ -25,6 +25,14 @@
       "error": "No artifacts/ folder found"
     },
     {
+      "name": "Venue: Minglewood Hall",
+      "success": true,
+      "events_found": 35,
+      "events_after_filter": 35,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Venue: Graceland Soundstage",
       "success": true,
       "events_found": 4,
@@ -38,14 +46,6 @@
       "events_found": 349,
       "events_after_filter": 28,
       "events_filtered": 321,
-      "error": null
-    },
-    {
-      "name": "Venue: Minglewood Hall",
-      "success": true,
-      "events_found": 35,
-      "events_after_filter": 35,
-      "events_filtered": 0,
       "error": null
     },
     {
@@ -65,12 +65,12 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Cannon Center for the Performing Arts",
+      "name": "Venue: Grind City Amphitheater",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
+      "events_found": 0,
+      "events_after_filter": 0,
       "events_filtered": 0,
-      "error": null
+      "error": "0 events from Ticketmaster for this venue"
     },
     {
       "name": "Venue: Satellite Music Hall",
@@ -81,15 +81,15 @@
       "error": null
     },
     {
-      "name": "Venue: Bluesville at Horseshoe",
+      "name": "Venue: Cannon Center for the Performing Arts",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
+      "events_found": 2,
+      "events_after_filter": 2,
       "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
+      "error": null
     },
     {
-      "name": "Venue: Grind City Amphitheater",
+      "name": "Venue: Bluesville at Horseshoe",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -107,9 +107,9 @@
     {
       "name": "Venue: Germantown Performing Arts Center",
       "success": true,
-      "events_found": 57,
+      "events_found": 56,
       "events_after_filter": 26,
-      "events_filtered": 31,
+      "events_filtered": 30,
       "error": null
     },
     {
@@ -129,11 +129,11 @@
       "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
-      "name": "Venue: Memphis Listening Lab",
+      "name": "Venue: Hotel Pontotoc",
       "success": true,
       "events_found": 2,
-      "events_after_filter": 2,
-      "events_filtered": 0,
+      "events_after_filter": 1,
+      "events_filtered": 1,
       "error": null
     },
     {
@@ -145,6 +145,14 @@
       "error": null
     },
     {
+      "name": "Venue: South Main Sounds",
+      "success": true,
+      "events_found": 20,
+      "events_after_filter": 1,
+      "events_filtered": 19,
+      "error": null
+    },
+    {
       "name": "Venue: Nashoba",
       "success": true,
       "events_found": 290,
@@ -153,11 +161,19 @@
       "error": null
     },
     {
-      "name": "Venue: South Main Sounds",
+      "name": "Venue: Memphis Listening Lab",
       "success": true,
-      "events_found": 1,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Landers Center",
+      "success": true,
+      "events_found": 12,
       "events_after_filter": 0,
-      "events_filtered": 1,
+      "events_filtered": 12,
       "error": null
     },
     {
@@ -177,34 +193,10 @@
       "error": null
     },
     {
-      "name": "Venue: Landers Center",
-      "success": true,
-      "events_found": 12,
-      "events_after_filter": 0,
-      "events_filtered": 12,
-      "error": null
-    },
-    {
-      "name": "Venue: Hotel Pontotoc",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 1,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
       "name": "Venue: Huey's",
       "success": true,
       "events_found": 18,
       "events_after_filter": 18,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Memphis Symphony Orchestra",
-      "success": true,
-      "events_found": 16,
-      "events_after_filter": 16,
       "events_filtered": 0,
       "error": null
     },
@@ -217,11 +209,11 @@
       "error": null
     },
     {
-      "name": "Venue: Blues City Cafe",
+      "name": "Venue: Memphis Symphony Orchestra",
       "success": true,
-      "events_found": 31,
-      "events_after_filter": 26,
-      "events_filtered": 5,
+      "events_found": 15,
+      "events_after_filter": 15,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -230,6 +222,14 @@
       "events_found": 31,
       "events_after_filter": 22,
       "events_filtered": 9,
+      "error": null
+    },
+    {
+      "name": "Venue: Blues City Cafe",
+      "success": true,
+      "events_found": 31,
+      "events_after_filter": 26,
+      "events_filtered": 5,
       "error": null
     },
     {
@@ -244,15 +244,15 @@
       "name": "Venue: Hernando's Hideaway",
       "success": true,
       "events_found": 25,
-      "events_after_filter": 23,
-      "events_filtered": 2,
+      "events_after_filter": 25,
+      "events_filtered": 0,
       "error": null
     },
     {
       "name": "Database",
       "success": true,
-      "events_found": 96,
-      "events_after_filter": 96,
+      "events_found": 97,
+      "events_after_filter": 97,
       "events_filtered": 0,
       "error": null
     }
@@ -726,6 +726,13 @@
       "date": "2026-12-12",
       "time": "7:30 PM",
       "source": "manual"
+    },
+    {
+      "artist": "Chicken Sh*t Bingo - NO COVER - SATURDAYS IN DECEMBER",
+      "venue": "Hernando's Hideaway",
+      "date": "2026-12-12",
+      "time": null,
+      "source": "scraper:hernando_s_hideaway"
     },
     {
       "artist": "Dirty Streets",
