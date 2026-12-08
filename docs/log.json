@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-12-07T16:44:57.556024+00:00",
+  "run_timestamp": "2026-12-08T05:30:05.429353+00:00",
   "date_range": {
-    "start": "2026-12-07",
-    "end": "2026-12-14"
+    "start": "2026-12-08",
+    "end": "2026-12-15"
   },
   "total_events_db": 4641,
-  "total_active_display": 76,
+  "total_active_display": 79,
   "data_store": "postgresql",
   "sources": [
     {
@@ -25,14 +25,6 @@
       "error": "No artifacts/ folder found"
     },
     {
-      "name": "Venue: Minglewood Hall",
-      "success": true,
-      "events_found": 35,
-      "events_after_filter": 35,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
       "name": "Venue: Lafayette's Music Room",
       "success": true,
       "events_found": 349,
@@ -49,14 +41,6 @@
       "error": null
     },
     {
-      "name": "Venue: Hi Tone",
-      "success": true,
-      "events_found": 33,
-      "events_after_filter": 33,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
       "name": "Venue: Graceland Soundstage",
       "success": true,
       "events_found": 4,
@@ -65,12 +49,12 @@
       "error": null
     },
     {
-      "name": "Venue: Radians Amphitheater",
+      "name": "Venue: Minglewood Hall",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
+      "events_found": 35,
+      "events_after_filter": 35,
       "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
+      "error": null
     },
     {
       "name": "Venue: Overton Park Shell",
@@ -89,7 +73,7 @@
       "error": null
     },
     {
-      "name": "Venue: Bluesville at Horseshoe",
+      "name": "Venue: Radians Amphitheater",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -103,6 +87,14 @@
       "events_after_filter": 2,
       "events_filtered": 0,
       "error": null
+    },
+    {
+      "name": "Venue: Bluesville at Horseshoe",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
     },
     {
       "name": "Venue: Grind City Amphitheater",
@@ -121,14 +113,6 @@
       "error": null
     },
     {
-      "name": "Venue: Germantown Performing Arts Center",
-      "success": true,
-      "events_found": 56,
-      "events_after_filter": 26,
-      "events_filtered": 30,
-      "error": null
-    },
-    {
       "name": "Venue: Museum of Science & History (MoSH)",
       "success": true,
       "events_found": 12,
@@ -137,59 +121,19 @@
       "error": null
     },
     {
+      "name": "Venue: Germantown Performing Arts Center",
+      "success": true,
+      "events_found": 56,
+      "events_after_filter": 26,
+      "events_filtered": 30,
+      "error": null
+    },
+    {
       "name": "Venue: Nashoba",
       "success": true,
       "events_found": 290,
-      "events_after_filter": 8,
-      "events_filtered": 282,
-      "error": null
-    },
-    {
-      "name": "Venue: South Main Sounds",
-      "success": true,
-      "events_found": 20,
-      "events_after_filter": 1,
-      "events_filtered": 19,
-      "error": null
-    },
-    {
-      "name": "Venue: Orpheum Theatre",
-      "success": true,
-      "events_found": 16,
-      "events_after_filter": 14,
-      "events_filtered": 2,
-      "error": null
-    },
-    {
-      "name": "Venue: Landers Center",
-      "success": true,
-      "events_found": 12,
-      "events_after_filter": 0,
-      "events_filtered": 12,
-      "error": null
-    },
-    {
-      "name": "Venue: Flyway Brewing",
-      "success": true,
-      "events_found": 21,
-      "events_after_filter": 14,
-      "events_filtered": 7,
-      "error": null
-    },
-    {
-      "name": "Venue: Society Memphis Skatepark and Coffee",
-      "success": true,
-      "events_found": 10,
-      "events_after_filter": 3,
-      "events_filtered": 7,
-      "error": null
-    },
-    {
-      "name": "Venue: Huey's",
-      "success": true,
-      "events_found": 9,
-      "events_after_filter": 9,
-      "events_filtered": 0,
+      "events_after_filter": 7,
+      "events_filtered": 283,
       "error": null
     },
     {
@@ -209,6 +153,62 @@
       "error": null
     },
     {
+      "name": "Venue: Orpheum Theatre",
+      "success": true,
+      "events_found": 16,
+      "events_after_filter": 14,
+      "events_filtered": 2,
+      "error": null
+    },
+    {
+      "name": "Venue: Flyway Brewing",
+      "success": true,
+      "events_found": 21,
+      "events_after_filter": 14,
+      "events_filtered": 7,
+      "error": null
+    },
+    {
+      "name": "Venue: South Main Sounds",
+      "success": true,
+      "events_found": 20,
+      "events_after_filter": 1,
+      "events_filtered": 19,
+      "error": null
+    },
+    {
+      "name": "Venue: Society Memphis Skatepark and Coffee",
+      "success": true,
+      "events_found": 10,
+      "events_after_filter": 3,
+      "events_filtered": 7,
+      "error": null
+    },
+    {
+      "name": "Venue: Huey's",
+      "success": true,
+      "events_found": 9,
+      "events_after_filter": 9,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Landers Center",
+      "success": true,
+      "events_found": 12,
+      "events_after_filter": 0,
+      "events_filtered": 12,
+      "error": null
+    },
+    {
+      "name": "Venue: Hi Tone",
+      "success": true,
+      "events_found": 33,
+      "events_after_filter": 33,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Venue: Memphis Symphony Orchestra",
       "success": true,
       "events_found": 15,
@@ -217,19 +217,19 @@
       "error": null
     },
     {
+      "name": "Venue: Blues City Cafe",
+      "success": true,
+      "events_found": 31,
+      "events_after_filter": 24,
+      "events_filtered": 7,
+      "error": null
+    },
+    {
       "name": "Venue: Crosstown Arts",
       "success": true,
       "events_found": 24,
       "events_after_filter": 21,
       "events_filtered": 3,
-      "error": null
-    },
-    {
-      "name": "Venue: Blues City Cafe",
-      "success": true,
-      "events_found": 31,
-      "events_after_filter": 25,
-      "events_filtered": 6,
       "error": null
     },
     {
@@ -251,27 +251,13 @@
     {
       "name": "Database",
       "success": true,
-      "events_found": 76,
-      "events_after_filter": 76,
+      "events_found": 79,
+      "events_after_filter": 79,
       "events_filtered": 0,
       "error": null
     }
   ],
   "events": [
-    {
-      "artist": "Bhakti Lam-Mu ft. James Equinox w/ Alex Upton Trio",
-      "venue": "B-Side Mphs",
-      "date": "2026-12-07",
-      "time": "8:00 PM",
-      "source": "artifact"
-    },
-    {
-      "artist": "Rockin 88's",
-      "venue": "Blues City Cafe",
-      "date": "2026-12-07",
-      "time": "7:00 pm",
-      "source": "scraper:blues_city_cafe"
-    },
     {
       "artist": "Gritty City Bang Bang",
       "venue": "B-Side Memphis",
@@ -789,6 +775,41 @@
       "date": "2026-12-14",
       "time": "6 PM",
       "source": "scraper:hernando_s_hideaway"
+    },
+    {
+      "artist": "Jacob Huffman",
+      "venue": "Blues City Cafe",
+      "date": "2026-12-15",
+      "time": "7:00 pm",
+      "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "THIS IS MUSIC- Dan Larsen",
+      "venue": "Flyway Brewing",
+      "date": "2026-12-15",
+      "time": "5 PM",
+      "source": "scraper:flyway_brewing"
+    },
+    {
+      "artist": "Jackson Travis w/ Abigail & The Starlings, Foxbody, Wilshire",
+      "venue": "Growlers",
+      "date": "2026-12-15",
+      "time": "7 PM",
+      "source": "scraper:growlers"
+    },
+    {
+      "artist": "Open Mic Comedy Night [small room-downstairs]",
+      "venue": "Hi Tone",
+      "date": "2026-12-15",
+      "time": null,
+      "source": "scraper:hi_tone"
+    },
+    {
+      "artist": "Listen Up Session \u2013 DMG PRESENTS: YOU DON\u2019T KNOW JACK \u2013 SUPA HENDO",
+      "venue": "Memphis Listening Lab",
+      "date": "2026-12-15",
+      "time": "6 PM",
+      "source": "scraper:memphis_listening_lab"
     }
   ]
 }
