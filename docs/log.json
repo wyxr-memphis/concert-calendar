@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-12-08T16:23:19.687057+00:00",
+  "run_timestamp": "2026-12-09T00:58:43.788943+00:00",
   "date_range": {
-    "start": "2026-12-08",
-    "end": "2026-12-15"
+    "start": "2026-12-09",
+    "end": "2026-12-16"
   },
-  "total_events_db": 4648,
-  "total_active_display": 80,
+  "total_events_db": 4650,
+  "total_active_display": 87,
   "data_store": "postgresql",
   "sources": [
     {
@@ -25,26 +25,18 @@
       "error": "No artifacts/ folder found"
     },
     {
+      "name": "Venue: Graceland Soundstage",
+      "success": true,
+      "events_found": 4,
+      "events_after_filter": 3,
+      "events_filtered": 1,
+      "error": null
+    },
+    {
       "name": "Venue: Minglewood Hall",
       "success": true,
-      "events_found": 36,
-      "events_after_filter": 36,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Hi Tone",
-      "success": true,
-      "events_found": 33,
-      "events_after_filter": 33,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: FedExForum",
-      "success": true,
-      "events_found": 1,
-      "events_after_filter": 1,
+      "events_found": 37,
+      "events_after_filter": 37,
       "events_filtered": 0,
       "error": null
     },
@@ -57,23 +49,15 @@
       "error": null
     },
     {
-      "name": "Venue: Graceland Soundstage",
+      "name": "Venue: FedExForum",
       "success": true,
-      "events_found": 4,
-      "events_after_filter": 3,
-      "events_filtered": 1,
+      "events_found": 1,
+      "events_after_filter": 1,
+      "events_filtered": 0,
       "error": null
     },
     {
       "name": "Venue: Radians Amphitheater",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
-      "name": "Venue: Grind City Amphitheater",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -89,7 +73,7 @@
       "error": null
     },
     {
-      "name": "Venue: Bluesville at Horseshoe",
+      "name": "Venue: Grind City Amphitheater",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -103,6 +87,14 @@
       "events_after_filter": 21,
       "events_filtered": 0,
       "error": null
+    },
+    {
+      "name": "Venue: Bluesville at Horseshoe",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
     },
     {
       "name": "Venue: BankPlus Amphitheater at Snowden Grove",
@@ -121,14 +113,6 @@
       "error": null
     },
     {
-      "name": "Venue: Museum of Science & History (MoSH)",
-      "success": true,
-      "events_found": 12,
-      "events_after_filter": 2,
-      "events_filtered": 10,
-      "error": null
-    },
-    {
       "name": "Venue: Overton Park Shell",
       "success": true,
       "events_found": 0,
@@ -137,11 +121,11 @@
       "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
-      "name": "Venue: Hotel Pontotoc",
+      "name": "Venue: Museum of Science & History (MoSH)",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 1,
-      "events_filtered": 1,
+      "events_found": 12,
+      "events_after_filter": 2,
+      "events_filtered": 10,
       "error": null
     },
     {
@@ -153,14 +137,6 @@
       "error": null
     },
     {
-      "name": "Venue: Orpheum Theatre",
-      "success": true,
-      "events_found": 19,
-      "events_after_filter": 17,
-      "events_filtered": 2,
-      "error": null
-    },
-    {
       "name": "Venue: Memphis Listening Lab",
       "success": true,
       "events_found": 2,
@@ -169,19 +145,19 @@
       "error": null
     },
     {
+      "name": "Venue: Orpheum Theatre",
+      "success": true,
+      "events_found": 19,
+      "events_after_filter": 17,
+      "events_filtered": 2,
+      "error": null
+    },
+    {
       "name": "Venue: South Main Sounds",
       "success": true,
       "events_found": 1,
       "events_after_filter": 1,
       "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Landers Center",
-      "success": true,
-      "events_found": 12,
-      "events_after_filter": 0,
-      "events_filtered": 12,
       "error": null
     },
     {
@@ -201,6 +177,22 @@
       "error": null
     },
     {
+      "name": "Venue: Landers Center",
+      "success": true,
+      "events_found": 12,
+      "events_after_filter": 0,
+      "events_filtered": 12,
+      "error": null
+    },
+    {
+      "name": "Venue: Hotel Pontotoc",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 1,
+      "events_filtered": 1,
+      "error": null
+    },
+    {
       "name": "Venue: Huey's",
       "success": true,
       "events_found": 9,
@@ -217,27 +209,27 @@
       "error": null
     },
     {
-      "name": "Venue: Blues City Cafe",
+      "name": "Venue: Hi Tone",
       "success": true,
-      "events_found": 31,
-      "events_after_filter": 24,
-      "events_filtered": 7,
+      "events_found": 33,
+      "events_after_filter": 32,
+      "events_filtered": 1,
       "error": null
     },
     {
       "name": "Venue: Crosstown Arts",
       "success": true,
       "events_found": 24,
-      "events_after_filter": 21,
-      "events_filtered": 3,
+      "events_after_filter": 20,
+      "events_filtered": 4,
       "error": null
     },
     {
-      "name": "Venue: Hernando's Hideaway",
+      "name": "Venue: Blues City Cafe",
       "success": true,
-      "events_found": 23,
+      "events_found": 31,
       "events_after_filter": 23,
-      "events_filtered": 0,
+      "events_filtered": 8,
       "error": null
     },
     {
@@ -249,43 +241,23 @@
       "error": null
     },
     {
+      "name": "Venue: Hernando's Hideaway",
+      "success": true,
+      "events_found": 23,
+      "events_after_filter": 23,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Database",
       "success": true,
-      "events_found": 80,
-      "events_after_filter": 80,
+      "events_found": 87,
+      "events_after_filter": 87,
       "events_filtered": 0,
       "error": null
     }
   ],
   "events": [
-    {
-      "artist": "Gritty City Bang Bang",
-      "venue": "B-Side Memphis",
-      "date": "2026-12-08",
-      "time": "8:00 PM",
-      "source": "artifact"
-    },
-    {
-      "artist": "Jacob Huffman",
-      "venue": "Blues City Cafe",
-      "date": "2026-12-08",
-      "time": "7:00 pm",
-      "source": "scraper:blues_city_cafe"
-    },
-    {
-      "artist": "\"Holiday\" Jazz Jam Session: Hosted by Alex Upton",
-      "venue": "Crosstown Arts",
-      "date": "2026-12-08",
-      "time": "7:30 PM",
-      "source": "scraper:crosstown_arts"
-    },
-    {
-      "artist": "Open Mic Comedy Night [small room-downstairs]",
-      "venue": "Hi Tone",
-      "date": "2026-12-08",
-      "time": null,
-      "source": "scraper:hi_tone"
-    },
     {
       "artist": "Karaoke w/ Conner: Conner",
       "venue": "B-Side Memphis",
@@ -612,7 +584,7 @@
       "artist": "G Wiz & the Soular System w/ SooperFlat, Everdeens, Negro Terror",
       "venue": "Lamplighter Lounge",
       "date": "2026-12-12",
-      "time": null,
+      "time": "8pm",
       "source": "artifact"
     },
     {
@@ -621,6 +593,13 @@
       "date": "2026-12-12",
       "time": "7 PM",
       "source": "scraper:ticketmaster"
+    },
+    {
+      "artist": "Stay Fashionable",
+      "venue": "Society Memphis",
+      "date": "2026-12-12",
+      "time": null,
+      "source": "manual"
     },
     {
       "artist": "12 Days of Christmas",
@@ -817,6 +796,76 @@
       "date": "2026-12-15",
       "time": "6 PM",
       "source": "scraper:memphis_listening_lab"
+    },
+    {
+      "artist": "Alice Hasen's \"Fiddle Christmas\"",
+      "venue": "Crosstown Arts",
+      "date": "2026-12-16",
+      "time": "7:30 PM",
+      "source": "scraper:crosstown_arts"
+    },
+    {
+      "artist": "Soundhaus",
+      "venue": "B-Side Memphis",
+      "date": "2026-12-16",
+      "time": "7:00 PM",
+      "source": "artifact"
+    },
+    {
+      "artist": "Sophie's Birthday: The Narrows",
+      "venue": "Bar DKDC",
+      "date": "2026-12-16",
+      "time": null,
+      "source": "artifact"
+    },
+    {
+      "artist": "Brad Birkedahl",
+      "venue": "Blues City Cafe",
+      "date": "2026-12-16",
+      "time": "7:00 pm",
+      "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "Bluegrass Jam Session",
+      "venue": "Flyway Brewing",
+      "date": "2026-12-16",
+      "time": "7 PM",
+      "source": "scraper:flyway_brewing"
+    },
+    {
+      "artist": "Spin it UP Cornhole Tournament",
+      "venue": "Flyway Brewing",
+      "date": "2026-12-16",
+      "time": "7 PM",
+      "source": "scraper:flyway_brewing"
+    },
+    {
+      "artist": "When You Believe: A Madonna Christmas Story",
+      "venue": "Germantown Performing Arts Center",
+      "date": "2026-12-16",
+      "time": "7:00\u202fPM",
+      "source": "scraper:germantown_performing_arts_center"
+    },
+    {
+      "artist": "Open Jam Night - NO COVER",
+      "venue": "Hernando's Hideaway",
+      "date": "2026-12-16",
+      "time": null,
+      "source": "scraper:hernando_s_hideaway"
+    },
+    {
+      "artist": "Memphis Rise Academy [Big Room-Upstairs]",
+      "venue": "Hi Tone",
+      "date": "2026-12-16",
+      "time": null,
+      "source": "scraper:hi_tone"
+    },
+    {
+      "artist": "Waking April & more [Small Room-Downstairs]",
+      "venue": "Hi Tone",
+      "date": "2026-12-16",
+      "time": null,
+      "source": "scraper:hi_tone"
     }
   ]
 }
