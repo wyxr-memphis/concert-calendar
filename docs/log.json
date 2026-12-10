@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-12-09T18:44:28.272540+00:00",
+  "run_timestamp": "2026-12-10T06:29:45.810504+00:00",
   "date_range": {
-    "start": "2026-12-09",
-    "end": "2026-12-16"
+    "start": "2026-12-10",
+    "end": "2026-12-17"
   },
   "total_events_db": 4653,
-  "total_active_display": 86,
+  "total_active_display": 92,
   "data_store": "postgresql",
   "sources": [
     {
@@ -25,28 +25,12 @@
       "error": "No artifacts/ folder found"
     },
     {
-      "name": "Venue: Graceland Soundstage",
-      "success": true,
-      "events_found": 4,
-      "events_after_filter": 3,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
       "name": "Venue: Minglewood Hall",
       "success": true,
       "events_found": 37,
       "events_after_filter": 37,
       "events_filtered": 0,
       "error": null
-    },
-    {
-      "name": "Venue: Overton Park Shell",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
       "name": "Venue: Lafayette's Music Room",
@@ -57,20 +41,20 @@
       "error": null
     },
     {
+      "name": "Venue: Graceland Soundstage",
+      "success": true,
+      "events_found": 4,
+      "events_after_filter": 3,
+      "events_filtered": 1,
+      "error": null
+    },
+    {
       "name": "Venue: FedExForum",
       "success": true,
       "events_found": 1,
       "events_after_filter": 1,
       "events_filtered": 0,
       "error": null
-    },
-    {
-      "name": "Venue: Grind City Amphitheater",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
     },
     {
       "name": "Venue: Radians Amphitheater",
@@ -89,7 +73,7 @@
       "error": null
     },
     {
-      "name": "Venue: Bluesville at Horseshoe",
+      "name": "Venue: Grind City Amphitheater",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -103,6 +87,14 @@
       "events_after_filter": 21,
       "events_filtered": 0,
       "error": null
+    },
+    {
+      "name": "Venue: Bluesville at Horseshoe",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
     },
     {
       "name": "Venue: BankPlus Amphitheater at Snowden Grove",
@@ -129,19 +121,27 @@
       "error": null
     },
     {
+      "name": "Venue: Overton Park Shell",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
+      "name": "Venue: Memphis Listening Lab",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Venue: Nashoba",
       "success": true,
       "events_found": 290,
       "events_after_filter": 7,
       "events_filtered": 283,
-      "error": null
-    },
-    {
-      "name": "Venue: South Main Sounds",
-      "success": true,
-      "events_found": 1,
-      "events_after_filter": 1,
-      "events_filtered": 0,
       "error": null
     },
     {
@@ -153,27 +153,11 @@
       "error": null
     },
     {
-      "name": "Venue: Memphis Listening Lab",
+      "name": "Venue: South Main Sounds",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
+      "events_found": 1,
+      "events_after_filter": 1,
       "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Flyway Brewing",
-      "success": true,
-      "events_found": 21,
-      "events_after_filter": 14,
-      "events_filtered": 7,
-      "error": null
-    },
-    {
-      "name": "Venue: Society Memphis Skatepark and Coffee",
-      "success": true,
-      "events_found": 10,
-      "events_after_filter": 3,
-      "events_filtered": 7,
       "error": null
     },
     {
@@ -193,18 +177,34 @@
       "error": null
     },
     {
-      "name": "Venue: Huey's",
-      "success": true,
-      "events_found": 9,
-      "events_after_filter": 9,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
       "name": "Venue: Hi Tone",
       "success": true,
       "events_found": 32,
       "events_after_filter": 32,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Society Memphis Skatepark and Coffee",
+      "success": true,
+      "events_found": 10,
+      "events_after_filter": 3,
+      "events_filtered": 7,
+      "error": null
+    },
+    {
+      "name": "Venue: Flyway Brewing",
+      "success": true,
+      "events_found": 21,
+      "events_after_filter": 13,
+      "events_filtered": 8,
+      "error": null
+    },
+    {
+      "name": "Venue: Huey's",
+      "success": true,
+      "events_found": 9,
+      "events_after_filter": 9,
       "events_filtered": 0,
       "error": null
     },
@@ -217,27 +217,19 @@
       "error": null
     },
     {
+      "name": "Venue: Blues City Cafe",
+      "success": true,
+      "events_found": 31,
+      "events_after_filter": 22,
+      "events_filtered": 9,
+      "error": null
+    },
+    {
       "name": "Venue: Crosstown Arts",
       "success": true,
       "events_found": 24,
       "events_after_filter": 21,
       "events_filtered": 3,
-      "error": null
-    },
-    {
-      "name": "Venue: Blues City Cafe",
-      "success": true,
-      "events_found": 31,
-      "events_after_filter": 23,
-      "events_filtered": 8,
-      "error": null
-    },
-    {
-      "name": "Venue: Hernando's Hideaway",
-      "success": true,
-      "events_found": 23,
-      "events_after_filter": 23,
-      "events_filtered": 0,
       "error": null
     },
     {
@@ -249,29 +241,23 @@
       "error": null
     },
     {
+      "name": "Venue: Hernando's Hideaway",
+      "success": true,
+      "events_found": 23,
+      "events_after_filter": 23,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Database",
       "success": true,
-      "events_found": 86,
-      "events_after_filter": 86,
+      "events_found": 92,
+      "events_after_filter": 92,
       "events_filtered": 0,
       "error": null
     }
   ],
   "events": [
-    {
-      "artist": "Karaoke w/ Conner: Conner",
-      "venue": "B-Side Memphis",
-      "date": "2026-12-09",
-      "time": "10:00 PM",
-      "source": "artifact"
-    },
-    {
-      "artist": "Brad Birkedahl",
-      "venue": "Blues City Cafe",
-      "date": "2026-12-09",
-      "time": "7:00 pm",
-      "source": "scraper:blues_city_cafe"
-    },
     {
       "artist": "Mark Edgar Stuart & The Blueshift Ensemble 5th Annual Xmas Show! w/ special guests Jad Tariq & Sarah Spain",
       "venue": "Crosstown Arts",
@@ -859,6 +845,62 @@
       "date": "2026-12-16",
       "time": null,
       "source": "scraper:hi_tone"
+    },
+    {
+      "artist": "Devil Train",
+      "venue": "B-Side Memphis",
+      "date": "2026-12-17",
+      "time": "9:30 PM",
+      "source": "artifact"
+    },
+    {
+      "artist": "Suroor w/ Keer, DJ Superstar Sipa",
+      "venue": "Bar DKDC",
+      "date": "2026-12-17",
+      "time": null,
+      "source": "artifact"
+    },
+    {
+      "artist": "Jacob Huffman",
+      "venue": "Blues City Cafe",
+      "date": "2026-12-17",
+      "time": "7:00 pm",
+      "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "When You Believe: A Madonna Christmas Story",
+      "venue": "Germantown Performing Arts Center",
+      "date": "2026-12-17",
+      "time": "7:00\u202fPM",
+      "source": "scraper:germantown_performing_arts_center"
+    },
+    {
+      "artist": "Dale Watson Swang Thang With Twang - Christmas Edition",
+      "venue": "Hernando's Hideaway",
+      "date": "2026-12-17",
+      "time": "8 PM",
+      "source": "scraper:hernando_s_hideaway"
+    },
+    {
+      "artist": "Southern Grind Sessions",
+      "venue": "Lafayette's Music Room",
+      "date": "2026-12-17",
+      "time": "6 PM",
+      "source": "scraper:lafayette_s_music_room"
+    },
+    {
+      "artist": "Scott Bradlee\u2019s Postmodern Jukebox \u2013 The Future Is Vintage World Tour",
+      "venue": "Minglewood Hall",
+      "date": "2026-12-17",
+      "time": null,
+      "source": "scraper:minglewood_hall"
+    },
+    {
+      "artist": "Jazz Nite",
+      "venue": "Society Memphis Skatepark and Coffee",
+      "date": "2026-12-17",
+      "time": "7 PM",
+      "source": "scraper:society_memphis_skatepark_and_coffee"
     }
   ]
 }
