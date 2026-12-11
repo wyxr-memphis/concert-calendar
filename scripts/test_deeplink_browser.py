@@ -227,8 +227,8 @@ def main():
 
         check.section("feed discovery")
         # Two RSS feeds are advertised: the full calendar and the WYXR Picks
-        # subset. Autodiscovery is what keeps /feed.xml reachable now that only
-        # /picks.xml is linked in the visible footer.
+        # subset. Autodiscovery is what keeps the feeds reachable now that the
+        # visible footer links none of them.
         check.equals("both rss feeds are linked",
                      page.locator(
                          'link[rel="alternate"][type="application/rss+xml"]').count(), 2)
@@ -240,13 +240,15 @@ def main():
               page.locator(
                   'link[rel="alternate"][type="application/rss+xml"][href="/picks.xml"]'
               ).count() == 1)
-        check("the visible footer links the picks feed, not the full feed",
-              page.locator('footer a[href="/picks.xml"]').count() == 1
-              and page.locator('footer a[href="/feed.xml"]').count() == 0)
+        # The visible footer feed links were hidden on 2026-12-11; the feeds are
+        # still built and reachable through autodiscovery.
+        check("the visible footer links no feeds",
+              page.locator('footer a[href="/picks.xml"]').count() == 0
+              and page.locator('footer a[href="/feed.xml"]').count() == 0
+              and page.locator('footer a[href^="webcal://"]').count() == 0
+              and page.locator('footer a[href="/calendar.ics"]').count() == 0)
         check("calendar feed is linked",
               page.locator('link[rel="alternate"][type="text/calendar"]').count() == 1)
-        check("footer offers a webcal subscribe link",
-              page.locator('footer a[href^="webcal://"]').count() == 1)
 
         check.section("accessibility scaffolding")
         check("page has exactly one h1", page.locator("h1").count() == 1)

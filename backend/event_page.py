@@ -527,8 +527,6 @@ _PAGE_TEMPLATE = """<!DOCTYPE html>
         Compiled for WYXR 91.7 FM &middot; Community Radio for Memphis
         <nav aria-label="Calendar links">
             <a href="{site_base}/">Full calendar</a>
-            <a href="{site_base}/calendar.ics">Subscribe (iCal)</a>
-            <a href="{site_base}/picks.xml">WYXR Picks RSS</a>
         </nav>
     </footer>
 </body>

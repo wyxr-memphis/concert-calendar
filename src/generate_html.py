@@ -590,9 +590,6 @@ def generate_html(
         Last built {run_time_str}
         <div class="footer-feeds">
             <a href="/">Full calendar</a>
-            <a href="webcal://concert-calendar.wyxr.org/calendar.ics">Subscribe in your calendar</a>
-            <a href="/calendar.ics">Download .ics</a>
-            <a href="/picks.xml">WYXR Picks RSS</a>
             <a href="/admin/">Admin</a>
         </div>
     </footer>

@@ -1862,16 +1862,18 @@
             <footer>
                 <img class="footer-signoff" src="/brand/word-see-you.svg" alt="See you at the show" width="6559" height="970" loading="lazy">
                 <p>Compiled for WYXR 91.7 FM &middot; Community Radio for Memphis</p>
+                <!-- Feed links hidden 2026-12-11 until they are more granular. The feeds
+                     themselves (calendar.ics, picks.xml, feed.xml, /thisweek) are still built
+                     every run and stay advertised by the <link rel="alternate"> tags in <head>.
+                     To bring the row back, restore this markup (webcal:// makes calendar apps
+                     subscribe rather than import; the https link is the fallback):
                 <div class="footer-feeds">
-                    <!-- webcal:// is what makes Apple Calendar, Google Calendar and
-                         Outlook offer to *subscribe* rather than import a one-off copy.
-                         The https link next to it is the fallback for anything that
-                         does not register the scheme. -->
                     <a href="webcal://concert-calendar.wyxr.org/calendar.ics"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-calendar"/></svg>Subscribe in your calendar</a>
                     <a href="/calendar.ics" download><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-download"/></svg>Download .ics</a>
                     <a href="/picks.xml"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-rss"/></svg>WYXR Picks RSS</a>
                     <a href="/thisweek">This week</a>
                 </div>
+                -->
                 <p class="footer-sponsor" id="footerSponsorInquiry" hidden>Interested in sponsoring the concert calendar? <a href="mailto:sponsorships@wyxr.org">sponsorships@wyxr.org</a></p>
                 <div class="footer-feeds footer-feeds--quiet">
                     <a href="/admin/">Admin</a>

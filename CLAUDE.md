@@ -148,8 +148,9 @@ step, no bundler. Admin pages have separate JS under `docs/admin/`.
 
 ### Feeds and URLs → [`dev/feeds-and-seo.md`](dev/feeds-and-seo.md)
 
-- **The public footer links only `/picks.xml`.** `/feed.xml` is Admin → Tools → Feeds. Don't
-  "fix" this by adding it back.
+- **The public footers link no feeds (hidden 2026-12-11).** The feeds are still built and
+  autodiscoverable; the homepage markup is kept in an HTML comment for when they come back.
+  `/feed.xml` is Admin → Tools → Feeds and should not return to the public footer.
 - **Don't change the ICS UID format on one side only** — it must match the modal's per-event
   `.ics`.
 - **Verify a URL with `curl -I` (no `-L`) before putting it in a sitemap or canonical tag.**
