@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-12-11T08:17:15.430715+00:00",
+  "run_timestamp": "2026-12-11T21:46:46.777499+00:00",
   "date_range": {
     "start": "2026-12-11",
     "end": "2026-12-18"
   },
-  "total_events_db": 4659,
-  "total_active_display": 99,
+  "total_events_db": 4664,
+  "total_active_display": 100,
   "data_store": "postgresql",
   "sources": [
     {
@@ -25,10 +25,10 @@
       "error": "No artifacts/ folder found"
     },
     {
-      "name": "Venue: Hi Tone",
+      "name": "Venue: Minglewood Hall",
       "success": true,
-      "events_found": 33,
-      "events_after_filter": 33,
+      "events_found": 36,
+      "events_after_filter": 36,
       "events_filtered": 0,
       "error": null
     },
@@ -41,18 +41,10 @@
       "error": null
     },
     {
-      "name": "Venue: Graceland Soundstage",
+      "name": "Venue: Hi Tone",
       "success": true,
-      "events_found": 4,
-      "events_after_filter": 3,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
-      "name": "Venue: Minglewood Hall",
-      "success": true,
-      "events_found": 36,
-      "events_after_filter": 36,
+      "events_found": 33,
+      "events_after_filter": 33,
       "events_filtered": 0,
       "error": null
     },
@@ -65,20 +57,12 @@
       "error": null
     },
     {
-      "name": "Venue: Radians Amphitheater",
+      "name": "Venue: Graceland Soundstage",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
-      "name": "Venue: Grind City Amphitheater",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
+      "events_found": 4,
+      "events_after_filter": 3,
+      "events_filtered": 1,
+      "error": null
     },
     {
       "name": "Venue: Cannon Center for the Performing Arts",
@@ -89,12 +73,12 @@
       "error": null
     },
     {
-      "name": "Venue: Satellite Music Hall",
+      "name": "Venue: Grind City Amphitheater",
       "success": true,
-      "events_found": 21,
-      "events_after_filter": 21,
+      "events_found": 0,
+      "events_after_filter": 0,
       "events_filtered": 0,
-      "error": null
+      "error": "0 events from Ticketmaster for this venue"
     },
     {
       "name": "Venue: Bluesville at Horseshoe",
@@ -103,6 +87,22 @@
       "events_after_filter": 0,
       "events_filtered": 0,
       "error": "0 events from Ticketmaster for this venue"
+    },
+    {
+      "name": "Venue: Radians Amphitheater",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
+      "name": "Venue: Satellite Music Hall",
+      "success": true,
+      "events_found": 22,
+      "events_after_filter": 22,
+      "events_filtered": 0,
+      "error": null
     },
     {
       "name": "Venue: BankPlus Amphitheater at Snowden Grove",
@@ -137,27 +137,19 @@
       "error": null
     },
     {
-      "name": "Venue: Orpheum Theatre",
-      "success": true,
-      "events_found": 19,
-      "events_after_filter": 17,
-      "events_filtered": 2,
-      "error": null
-    },
-    {
       "name": "Venue: Memphis Listening Lab",
       "success": true,
-      "events_found": 1,
-      "events_after_filter": 1,
+      "events_found": 3,
+      "events_after_filter": 3,
       "events_filtered": 0,
       "error": null
     },
     {
-      "name": "Venue: South Main Sounds",
+      "name": "Venue: Hotel Pontotoc",
       "success": true,
-      "events_found": 1,
+      "events_found": 2,
       "events_after_filter": 1,
-      "events_filtered": 0,
+      "events_filtered": 1,
       "error": null
     },
     {
@@ -169,11 +161,19 @@
       "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
-      "name": "Venue: Society Memphis Skatepark and Coffee",
+      "name": "Venue: South Main Sounds",
       "success": true,
-      "events_found": 10,
-      "events_after_filter": 3,
-      "events_filtered": 7,
+      "events_found": 1,
+      "events_after_filter": 1,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Orpheum Theatre",
+      "success": true,
+      "events_found": 19,
+      "events_after_filter": 17,
+      "events_filtered": 2,
       "error": null
     },
     {
@@ -185,11 +185,19 @@
       "error": null
     },
     {
-      "name": "Venue: Hotel Pontotoc",
+      "name": "Venue: Society Memphis Skatepark and Coffee",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 1,
-      "events_filtered": 1,
+      "events_found": 10,
+      "events_after_filter": 3,
+      "events_filtered": 7,
+      "error": null
+    },
+    {
+      "name": "Venue: Huey's",
+      "success": true,
+      "events_found": 9,
+      "events_after_filter": 9,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -205,14 +213,6 @@
       "success": true,
       "events_found": 15,
       "events_after_filter": 15,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Huey's",
-      "success": true,
-      "events_found": 9,
-      "events_after_filter": 9,
       "events_filtered": 0,
       "error": null
     },
@@ -233,15 +233,15 @@
       "error": null
     },
     {
-      "name": "Venue: Hernando's Hideaway",
+      "name": "Venue: Growlers",
       "success": true,
-      "events_found": 23,
-      "events_after_filter": 23,
+      "events_found": 24,
+      "events_after_filter": 24,
       "events_filtered": 0,
       "error": null
     },
     {
-      "name": "Venue: Growlers",
+      "name": "Venue: Hernando's Hideaway",
       "success": true,
       "events_found": 23,
       "events_after_filter": 23,
@@ -251,8 +251,8 @@
     {
       "name": "Database",
       "success": true,
-      "events_found": 99,
-      "events_after_filter": 99,
+      "events_found": 100,
+      "events_after_filter": 100,
       "events_filtered": 0,
       "error": null
     }
@@ -502,6 +502,13 @@
       "date": "2026-12-12",
       "time": "8pm",
       "source": "artifact"
+    },
+    {
+      "artist": "LISTEN UP SESSISON: GRACELAND By Cody Fayne: TG4C",
+      "venue": "Memphis Listening Lab",
+      "date": "2026-12-12",
+      "time": "6 PM",
+      "source": "scraper:memphis_listening_lab"
     },
     {
       "artist": "Lucero Family Christmas with Son Volt & The Narrows",
