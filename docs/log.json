@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-12-14T06:52:47.297389+00:00",
+  "run_timestamp": "2026-12-14T22:06:09.581733+00:00",
   "date_range": {
     "start": "2026-12-14",
     "end": "2026-12-21"
   },
-  "total_events_db": 4665,
-  "total_active_display": 64,
+  "total_events_db": 4673,
+  "total_active_display": 66,
   "data_store": "postgresql",
   "sources": [
     {
@@ -27,24 +27,8 @@
     {
       "name": "Venue: Minglewood Hall",
       "success": true,
-      "events_found": 34,
-      "events_after_filter": 34,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Hi Tone",
-      "success": true,
-      "events_found": 27,
-      "events_after_filter": 27,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: FedExForum",
-      "success": true,
-      "events_found": 1,
-      "events_after_filter": 1,
+      "events_found": 35,
+      "events_after_filter": 35,
       "events_filtered": 0,
       "error": null
     },
@@ -73,10 +57,42 @@
       "error": null
     },
     {
+      "name": "Venue: FedExForum",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Radians Amphitheater",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
       "name": "Venue: Cannon Center for the Performing Arts",
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Grind City Amphitheater",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
+      "name": "Venue: Satellite Music Hall",
+      "success": true,
+      "events_found": 22,
+      "events_after_filter": 22,
       "events_filtered": 0,
       "error": null
     },
@@ -89,34 +105,10 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Radians Amphitheater",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
-      "name": "Venue: Grind City Amphitheater",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
       "name": "Venue: BankPlus Amphitheater at Snowden Grove",
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Satellite Music Hall",
-      "success": true,
-      "events_found": 21,
-      "events_after_filter": 21,
       "events_filtered": 0,
       "error": null
     },
@@ -145,22 +137,6 @@
       "error": null
     },
     {
-      "name": "Venue: South Main Sounds",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
-      "name": "Venue: Hotel Pontotoc",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 1,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
       "name": "Venue: Memphis Listening Lab",
       "success": true,
       "events_found": 2,
@@ -169,12 +145,20 @@
       "error": null
     },
     {
-      "name": "Venue: Flyway Brewing",
+      "name": "Venue: Orpheum Theatre",
       "success": true,
-      "events_found": 21,
-      "events_after_filter": 12,
-      "events_filtered": 9,
+      "events_found": 20,
+      "events_after_filter": 18,
+      "events_filtered": 2,
       "error": null
+    },
+    {
+      "name": "Venue: South Main Sounds",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
       "name": "Venue: Landers Center",
@@ -182,14 +166,6 @@
       "events_found": 12,
       "events_after_filter": 0,
       "events_filtered": 12,
-      "error": null
-    },
-    {
-      "name": "Venue: Orpheum Theatre",
-      "success": true,
-      "events_found": 19,
-      "events_after_filter": 17,
-      "events_filtered": 2,
       "error": null
     },
     {
@@ -201,10 +177,26 @@
       "error": null
     },
     {
+      "name": "Venue: Hotel Pontotoc",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 1,
+      "events_filtered": 1,
+      "error": null
+    },
+    {
       "name": "Venue: Huey's",
       "success": true,
       "events_found": 1,
       "events_after_filter": 1,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Hi Tone",
+      "success": true,
+      "events_found": 27,
+      "events_after_filter": 27,
       "events_filtered": 0,
       "error": null
     },
@@ -217,11 +209,11 @@
       "error": null
     },
     {
-      "name": "Venue: Blues City Cafe",
+      "name": "Venue: Flyway Brewing",
       "success": true,
-      "events_found": 31,
-      "events_after_filter": 18,
-      "events_filtered": 13,
+      "events_found": 24,
+      "events_after_filter": 15,
+      "events_filtered": 9,
       "error": null
     },
     {
@@ -230,6 +222,14 @@
       "events_found": 22,
       "events_after_filter": 20,
       "events_filtered": 2,
+      "error": null
+    },
+    {
+      "name": "Venue: Blues City Cafe",
+      "success": true,
+      "events_found": 31,
+      "events_after_filter": 18,
+      "events_filtered": 13,
       "error": null
     },
     {
@@ -251,8 +251,8 @@
     {
       "name": "Database",
       "success": true,
-      "events_found": 64,
-      "events_after_filter": 64,
+      "events_found": 66,
+      "events_after_filter": 66,
       "events_filtered": 0,
       "error": null
     }
@@ -271,6 +271,13 @@
       "date": "2026-12-14",
       "time": "7:00 pm",
       "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "THIS IS MUSIC- Matthew Wilson",
+      "venue": "Flyway Brewing",
+      "date": "2026-12-14",
+      "time": "5 PM",
+      "source": "scraper:flyway_brewing"
     },
     {
       "artist": "Clownvis In Support Of GiddyUp",
@@ -344,13 +351,6 @@
     },
     {
       "artist": "Bluegrass Jam Session",
-      "venue": "Flyway Brewing",
-      "date": "2026-12-16",
-      "time": "7 PM",
-      "source": "scraper:flyway_brewing"
-    },
-    {
-      "artist": "Spin it UP Cornhole Tournament",
       "venue": "Flyway Brewing",
       "date": "2026-12-16",
       "time": "7 PM",
@@ -490,6 +490,13 @@
       "source": "scraper:blues_city_cafe"
     },
     {
+      "artist": "THIS IS MUSIC - Jack Elrod",
+      "venue": "Flyway Brewing",
+      "date": "2026-12-18",
+      "time": "4 PM",
+      "source": "scraper:flyway_brewing"
+    },
+    {
       "artist": "Yheti x Toadface \"Sleight of Sound Tour\"",
       "venue": "Growlers",
       "date": "2026-12-18",
@@ -560,6 +567,13 @@
       "source": "manual"
     },
     {
+      "artist": "The Long Play #006: D\u2019Angelo \u2013 Voodoo",
+      "venue": "Memphis Listening Lab",
+      "date": "2026-12-19",
+      "time": "3 PM",
+      "source": "scraper:memphis_listening_lab"
+    },
+    {
       "artist": "Kirk Smithhart w/ Honey Grove",
       "venue": "B-Side Memphis",
       "date": "2026-12-19",
@@ -623,18 +637,18 @@
       "source": "artifact"
     },
     {
-      "artist": "The Long Play #006: D\u2019Angelo \u2013 Voodoo",
-      "venue": "Memphis Listening Lab",
-      "date": "2026-12-19",
-      "time": "3 PM",
-      "source": "scraper:memphis_listening_lab"
-    },
-    {
       "artist": "Emo Nite",
       "venue": "Minglewood Hall",
       "date": "2026-12-19",
       "time": null,
       "source": "scraper:minglewood_hall"
+    },
+    {
+      "artist": "Reba Russell Trio",
+      "venue": "Huey's (Midtown)",
+      "date": "2026-12-20",
+      "time": "3 PM",
+      "source": "scraper:huey_s"
     },
     {
       "artist": "DJ Night",
@@ -658,6 +672,13 @@
       "source": "scraper:blues_city_cafe"
     },
     {
+      "artist": "THIS IS MUSIC - Uncle Sam",
+      "venue": "Flyway Brewing",
+      "date": "2026-12-20",
+      "time": "4 PM",
+      "source": "scraper:flyway_brewing"
+    },
+    {
       "artist": "Memphis Music Christmas",
       "venue": "Hernando's Hideaway",
       "date": "2026-12-20",
@@ -670,13 +691,6 @@
       "date": "2026-12-20",
       "time": null,
       "source": "scraper:hi_tone"
-    },
-    {
-      "artist": "Reba Russell Trio",
-      "venue": "Huey's (Midtown)",
-      "date": "2026-12-20",
-      "time": "3 PM",
-      "source": "scraper:huey_s"
     },
     {
       "artist": "Christmas With \"The Committee\"",
