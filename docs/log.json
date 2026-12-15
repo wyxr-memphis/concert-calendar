@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-12-14T22:06:09.581733+00:00",
+  "run_timestamp": "2026-12-15T13:06:15.734675+00:00",
   "date_range": {
-    "start": "2026-12-14",
-    "end": "2026-12-21"
+    "start": "2026-12-15",
+    "end": "2026-12-22"
   },
-  "total_events_db": 4673,
-  "total_active_display": 66,
+  "total_events_db": 4677,
+  "total_active_display": 67,
   "data_store": "postgresql",
   "sources": [
     {
@@ -25,20 +25,20 @@
       "error": "No artifacts/ folder found"
     },
     {
+      "name": "Venue: Graceland Soundstage",
+      "success": true,
+      "events_found": 4,
+      "events_after_filter": 3,
+      "events_filtered": 1,
+      "error": null
+    },
+    {
       "name": "Venue: Minglewood Hall",
       "success": true,
       "events_found": 35,
       "events_after_filter": 35,
       "events_filtered": 0,
       "error": null
-    },
-    {
-      "name": "Venue: Overton Park Shell",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
       "name": "Venue: Lafayette's Music Room",
@@ -49,15 +49,15 @@
       "error": null
     },
     {
-      "name": "Venue: Graceland Soundstage",
+      "name": "Venue: FedExForum",
       "success": true,
-      "events_found": 4,
-      "events_after_filter": 3,
-      "events_filtered": 1,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
       "error": null
     },
     {
-      "name": "Venue: FedExForum",
+      "name": "Venue: Cannon Center for the Performing Arts",
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
@@ -73,10 +73,10 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Cannon Center for the Performing Arts",
+      "name": "Venue: Satellite Music Hall",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
+      "events_found": 22,
+      "events_after_filter": 22,
       "events_filtered": 0,
       "error": null
     },
@@ -87,14 +87,6 @@
       "events_after_filter": 0,
       "events_filtered": 0,
       "error": "0 events from Ticketmaster for this venue"
-    },
-    {
-      "name": "Venue: Satellite Music Hall",
-      "success": true,
-      "events_found": 22,
-      "events_after_filter": 22,
-      "events_filtered": 0,
-      "error": null
     },
     {
       "name": "Venue: Bluesville at Horseshoe",
@@ -129,12 +121,12 @@
       "error": null
     },
     {
-      "name": "Venue: Nashoba",
-      "success": true,
-      "events_found": 290,
-      "events_after_filter": 5,
-      "events_filtered": 285,
-      "error": null
+      "name": "Venue: Hotel Pontotoc",
+      "success": false,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "Events Calendar API error: Expecting value: line 1 column 1 (char 0)"
     },
     {
       "name": "Venue: Memphis Listening Lab",
@@ -145,11 +137,11 @@
       "error": null
     },
     {
-      "name": "Venue: Orpheum Theatre",
+      "name": "Venue: Nashoba",
       "success": true,
-      "events_found": 20,
-      "events_after_filter": 18,
-      "events_filtered": 2,
+      "events_found": 290,
+      "events_after_filter": 4,
+      "events_filtered": 286,
       "error": null
     },
     {
@@ -159,6 +151,22 @@
       "events_after_filter": 0,
       "events_filtered": 0,
       "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
+      "name": "Venue: Orpheum Theatre",
+      "success": true,
+      "events_found": 20,
+      "events_after_filter": 18,
+      "events_filtered": 2,
+      "error": null
+    },
+    {
+      "name": "Venue: Flyway Brewing",
+      "success": true,
+      "events_found": 25,
+      "events_after_filter": 15,
+      "events_filtered": 10,
+      "error": null
     },
     {
       "name": "Venue: Landers Center",
@@ -177,14 +185,6 @@
       "error": null
     },
     {
-      "name": "Venue: Hotel Pontotoc",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 1,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
       "name": "Venue: Huey's",
       "success": true,
       "events_found": 1,
@@ -195,8 +195,8 @@
     {
       "name": "Venue: Hi Tone",
       "success": true,
-      "events_found": 27,
-      "events_after_filter": 27,
+      "events_found": 29,
+      "events_after_filter": 29,
       "events_filtered": 0,
       "error": null
     },
@@ -209,11 +209,27 @@
       "error": null
     },
     {
-      "name": "Venue: Flyway Brewing",
+      "name": "Venue: Overton Park Shell",
       "success": true,
-      "events_found": 24,
-      "events_after_filter": 15,
-      "events_filtered": 9,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
+      "name": "Venue: Blues City Cafe",
+      "success": true,
+      "events_found": 31,
+      "events_after_filter": 17,
+      "events_filtered": 14,
+      "error": null
+    },
+    {
+      "name": "Venue: Hernando's Hideaway",
+      "success": true,
+      "events_found": 18,
+      "events_after_filter": 17,
+      "events_filtered": 1,
       "error": null
     },
     {
@@ -222,22 +238,6 @@
       "events_found": 22,
       "events_after_filter": 20,
       "events_filtered": 2,
-      "error": null
-    },
-    {
-      "name": "Venue: Blues City Cafe",
-      "success": true,
-      "events_found": 31,
-      "events_after_filter": 18,
-      "events_filtered": 13,
-      "error": null
-    },
-    {
-      "name": "Venue: Hernando's Hideaway",
-      "success": true,
-      "events_found": 19,
-      "events_after_filter": 18,
-      "events_filtered": 1,
       "error": null
     },
     {
@@ -251,41 +251,13 @@
     {
       "name": "Database",
       "success": true,
-      "events_found": 66,
-      "events_after_filter": 66,
+      "events_found": 67,
+      "events_after_filter": 67,
       "events_filtered": 0,
       "error": null
     }
   ],
   "events": [
-    {
-      "artist": "JD Westmoreland Band",
-      "venue": "B-Side Memphis",
-      "date": "2026-12-14",
-      "time": "10:00 PM",
-      "source": "artifact"
-    },
-    {
-      "artist": "Rockin 88's",
-      "venue": "Blues City Cafe",
-      "date": "2026-12-14",
-      "time": "7:00 pm",
-      "source": "scraper:blues_city_cafe"
-    },
-    {
-      "artist": "THIS IS MUSIC- Matthew Wilson",
-      "venue": "Flyway Brewing",
-      "date": "2026-12-14",
-      "time": "5 PM",
-      "source": "scraper:flyway_brewing"
-    },
-    {
-      "artist": "Clownvis In Support Of GiddyUp",
-      "venue": "Hernando's Hideaway",
-      "date": "2026-12-14",
-      "time": "6 PM",
-      "source": "scraper:hernando_s_hideaway"
-    },
     {
       "artist": "Jacob Huffman",
       "venue": "Blues City Cafe",
@@ -560,6 +532,13 @@
       "source": "scraper:museum_of_science_history_mosh"
     },
     {
+      "artist": "Night of the Sagittarius: DJ Larry, Digitech, Frank Marcel, DJ Monstera",
+      "venue": "Bar DKDC",
+      "date": "2026-12-19",
+      "time": null,
+      "source": "artifact"
+    },
+    {
       "artist": "Spence Bailey\u2019s \u201cSecond Life,\u201d with Ibex Clone, and Late Night Cardigan",
       "venue": "Lamplighter Lounge",
       "date": "2026-12-19",
@@ -578,13 +557,6 @@
       "venue": "B-Side Memphis",
       "date": "2026-12-19",
       "time": "8:00 PM",
-      "source": "artifact"
-    },
-    {
-      "artist": "Night of the Sagittarius: DJ Larry, Digitech, Frank Marcel, DJ Monstera",
-      "venue": "Bar DKDC",
-      "date": "2026-12-19",
-      "time": null,
       "source": "artifact"
     },
     {
@@ -719,6 +691,41 @@
       "date": "2026-12-21",
       "time": "7:30 PM",
       "source": "scraper:memphis_symphony_orchestra"
+    },
+    {
+      "artist": "Drew & Ellie Holcomb's Neighborly Christmas",
+      "venue": "Orpheum Theatre",
+      "date": "2026-12-22",
+      "time": null,
+      "source": "scraper:orpheum_theatre"
+    },
+    {
+      "artist": "LL Cates",
+      "venue": "B-Side Memphis",
+      "date": "2026-12-22",
+      "time": "9:00 PM",
+      "source": "artifact"
+    },
+    {
+      "artist": "Will Tucker Band",
+      "venue": "Blues City Cafe",
+      "date": "2026-12-22",
+      "time": "7:00 pm",
+      "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "Handel\u2019s Messiah",
+      "venue": "Germantown United Methodist Church",
+      "date": "2026-12-22",
+      "time": "7:30 PM",
+      "source": "scraper:memphis_symphony_orchestra"
+    },
+    {
+      "artist": "Open Mic Comedy Night [small room-downstairs]",
+      "venue": "Hi Tone",
+      "date": "2026-12-22",
+      "time": null,
+      "source": "scraper:hi_tone"
     }
   ]
 }
