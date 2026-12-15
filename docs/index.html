@@ -288,7 +288,7 @@
         .credit-strip {
             display: flex;
             align-items: center;
-            justify-content: center;
+            justify-content: space-between;
             gap: var(--s-3);
             padding: 6px var(--gutter);
             border-bottom: 1px solid var(--rule);
@@ -305,8 +305,62 @@
             white-space: nowrap;
         }
         .credit-strip a:hover { color: var(--accent-text); text-decoration: underline; }
+        .credit-links { display: inline-flex; align-items: center; gap: var(--s-3); min-width: 0; }
         .credit-sep { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
         .wtmm-short { display: none; }
+
+        /* ---- Listen live (credit strip, right end). Plays the station's live
+           stream. What's on air (song, artist, DJ) is read from
+           nowplaying.wyxr.org and shown only as a tooltip that follows the
+           cursor over the button (or sits under it on keyboard focus).
+           Every field from that feed is untrusted text: textContent only.
+           The strip already ends where the docked detail panel begins,
+           because body carries the dock's padding-right. */
+        .credit-strip { flex-wrap: wrap; row-gap: 0; }
+        .listen-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 28px;
+            padding: 0 12px 0 9px;
+            border: 1px solid var(--accent);
+            border-radius: var(--r-pill);
+            background: transparent;
+            color: var(--accent-text);
+            font: inherit;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .listen-live .icon { width: 1.1em; height: 1.1em; }
+        .listen-live:hover,
+        .listen-live[aria-pressed="true"] {
+            background: var(--accent);
+            color: var(--on-accent);
+        }
+        .listen-live .icon-pause,
+        .listen-live[aria-pressed="true"] .icon-play { display: none; }
+        .listen-live[aria-pressed="true"] .icon-pause { display: block; }
+        .now-playing-tip {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            max-width: 320px;
+            padding: var(--s-2) var(--s-3);
+            border: 1px solid var(--line);
+            border-radius: var(--r-s);
+            background: var(--surface);
+            color: var(--text);
+            box-shadow: 0 4px 16px rgb(58 21 16 / 0.18);
+            font-size: 0.8125rem;
+            line-height: 1.4;
+            pointer-events: none;
+        }
+        .now-playing-tip[hidden] { display: none; }
+        .now-playing-tip .np-song { display: block; font-weight: 600; }
+        .now-playing-tip .np-artist { display: block; }
+        .now-playing-tip .np-dj { display: block; margin-top: var(--s-1); color: var(--text-soft); }
 
         /* ---- Fund drive banner (admin-toggled; percent read live from wyxr.org).
            The one dark band on the page, so the drive reads as an announcement
@@ -1735,20 +1789,30 @@
         <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7.5h16a1.5 1.5 0 0 1 1.5 1.5v2.1a2.1 2.1 0 0 0 0 4.2V15a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 15v-1.7a2.1 2.1 0 0 0 0-4.2V9A1.5 1.5 0 0 1 4 7.5z"/><path d="M9 7.5v9" stroke-dasharray="1.6 2.1"/></symbol>
         <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l1.92-1.92a5 5 0 0 0-7.07-7.07l-1.1 1.09"/><path d="M14 11a5 5 0 0 0-7.54-.54l-1.92 1.92a5 5 0 0 0 7.07 7.07l1.1-1.09"/></symbol>
         <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13"/></symbol>
     </svg>
 
     <div class="credit-strip">
-        <a href="https://wyxr.org" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-radio"/></svg>
-            WYXR 91.7 FM
-        </a>
-        <span class="credit-sep" aria-hidden="true"></span>
-        <a href="https://www.instagram.com/wheresthemusicmemphis/" target="_blank" rel="noopener">
-            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>
-            <span class="wtmm-full">Where's the Music Memphis</span>
-            <span class="wtmm-short">WTMM</span>
-        </a>
+        <span class="credit-links">
+            <a href="https://wyxr.org" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-radio"/></svg>
+                WYXR 91.7 FM
+            </a>
+            <span class="credit-sep" aria-hidden="true"></span>
+            <a href="https://www.instagram.com/wheresthemusicmemphis/" target="_blank" rel="noopener">
+                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-instagram"/></svg>
+                <span class="wtmm-full">Where's the Music Memphis</span>
+                <span class="wtmm-short">WTMM</span>
+            </a>
+        </span>
+        <button type="button" class="listen-live" id="listenLiveBtn" aria-pressed="false" aria-describedby="nowPlaying">
+            <svg class="icon icon--solid icon-play" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>
+            <svg class="icon icon-pause" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg>
+            Listen live
+        </button>
     </div>
+    <div class="now-playing-tip" id="nowPlaying" role="tooltip" hidden></div>
 
     <!-- Fund Drive Banner: shown only while Admin → Sponsors → Fund Drive is
          enabled and inside its date window. Percent comes from wyxr.org via
@@ -4504,6 +4568,185 @@
             eventList.focus({ preventScroll: true });
         }
         clearFiltersBtn.addEventListener('click', clearFilters);
+
+        // ---- Listen live ----
+        // The same AAC stream as the Listen Live button on wyxr.org, and the
+        // now-playing feed Robby's bridge builds from Spinitron. Both hosts are
+        // in the CSP (media-src, connect-src) in vercel.json.
+        (function initListenLive() {
+            const STREAM_URL = 'https://crosstown.streamguys1.com/live-website-aac';
+            const FEED_URL = 'https://nowplaying.wyxr.org/recent-tracks.json';
+            const POLL_MS = 30000;
+            const btn = document.getElementById('listenLiveBtn');
+            const tip = document.getElementById('nowPlaying');
+            if (!btn || !tip) return;
+
+            let audio = null;
+            let pollTimer = null;
+            // Set by a press, cleared once audio really starts, so a stream
+            // that fails to start is not counted as a listen.
+            let pendingListen = false;
+            let feed = null;          // last good now-playing payload
+            let streamError = false;
+
+            // The button follows the player itself, so a pause from
+            // headphones, the lock screen or a dropped stream shows up too.
+            function setPlaying(on) {
+                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            }
+
+            // Pausing drops the connection so the next play is live, not
+            // wherever the buffer stopped.
+            function stop() {
+                pendingListen = false;
+                setPlaying(false);
+                if (!audio) return;
+                audio.pause();
+                audio.removeAttribute('src');
+                audio.load();
+            }
+
+            function getAudio() {
+                if (audio) return audio;
+                audio = new Audio();
+                audio.preload = 'none';
+                audio.addEventListener('play', () => setPlaying(true));
+                audio.addEventListener('playing', () => {
+                    setPlaying(true);
+                    if (!pendingListen) return;
+                    pendingListen = false;
+                    trackEvent('listen_live', {
+                        event_category: 'streaming',
+                        event_label: 'concert_calendar',
+                        value: 1,
+                        transport_type: 'beacon'
+                    });
+                });
+                audio.addEventListener('pause', () => setPlaying(false));
+                audio.addEventListener('ended', () => setPlaying(false));
+                audio.addEventListener('error', () => {
+                    if (!audio.getAttribute('src')) return; // our own stop()
+                    stop();
+                    streamError = true;
+                    renderTip();
+                });
+                return audio;
+            }
+
+            function play() {
+                const a = getAudio();
+                pendingListen = true;
+                // Setting src again reloads, so a resume after a pause is live.
+                a.src = STREAM_URL;
+                streamError = false;
+                renderTip();
+                setPlaying(true);
+                const p = a.play();
+                if (p && typeof p.catch === 'function') p.catch(() => stop());
+            }
+
+            btn.addEventListener('click', () => {
+                if (audio && !audio.paused) stop();
+                else play();
+            });
+
+            // The tooltip: song and artist while a song is playing (the feed
+            // sets nowPlaying to null while the DJ is talking), then the show
+            // and its DJ. Spinitron names the DJ only when the show is logged
+            // under a personal account; shows logged under the station's own
+            // "WYXR" account carry no DJ name, so the tooltip shows the show
+            // alone rather than a wrong name. "Staff" is only for hours with
+            // no show scheduled at all.
+            function djName(onAir) {
+                if (!onAir || onAir.hideDj) return '';
+                const names = (Array.isArray(onAir.hosts) ? onAir.hosts : [])
+                    .map(h => h && String(h.name || '').trim())
+                    .filter(n => n && n.toUpperCase() !== 'WYXR');
+                if (names.length) return names.join(' & ');
+                const host = String(onAir.host || '').trim();
+                return host && host.toUpperCase() !== 'WYXR' ? host : '';
+            }
+
+            function addLine(cls, text) {
+                const el = document.createElement('span');
+                el.className = cls;
+                el.textContent = text;
+                tip.appendChild(el);
+            }
+
+            function renderTip() {
+                tip.replaceChildren();
+                if (streamError) {
+                    addLine('np-song', "Can't reach the stream right now");
+                    return;
+                }
+                if (!feed) {
+                    addLine('np-song', 'WYXR 91.7 FM, live from Memphis');
+                    return;
+                }
+                const track = feed.nowPlaying;
+                const onAir = feed.onAir;
+                const show = onAir && onAir.title ? String(onAir.title) : '';
+                const dj = djName(onAir);
+                if (track && track.song) {
+                    addLine('np-song', String(track.song).replace(/^"|"$/g, ''));
+                    if (track.artist) addLine('np-artist', String(track.artist));
+                } else if (!show) {
+                    addLine('np-song', 'WYXR 91.7 FM, live from Memphis');
+                }
+                if (show) addLine('np-dj', dj ? `On air: ${show} with ${dj}` : `On air: ${show}`);
+                else addLine('np-dj', 'DJ: Staff');
+            }
+
+            async function refresh() {
+                try {
+                    const res = await fetch(FEED_URL, { cache: 'no-store' });
+                    if (!res.ok) return;
+                    feed = await res.json();
+                    renderTip();
+                } catch (e) {
+                    // Keep the last payload; the button still works.
+                }
+            }
+
+            // Follows the cursor; flips left/up near the viewport edges.
+            function placeTip(x, y) {
+                const pad = 8, off = 14;
+                const w = tip.offsetWidth, h = tip.offsetHeight;
+                let left = x + off, top = y + off;
+                if (left + w + pad > window.innerWidth) left = x - off - w;
+                if (top + h + pad > window.innerHeight) top = y - off - h;
+                tip.style.transform = `translate(${Math.max(pad, left)}px, ${Math.max(pad, top)}px)`;
+            }
+            function showTip() { renderTip(); tip.hidden = false; }
+            function hideTip() { tip.hidden = true; }
+
+            btn.addEventListener('mouseenter', (e) => { showTip(); placeTip(e.clientX, e.clientY); });
+            btn.addEventListener('mousemove', (e) => placeTip(e.clientX, e.clientY));
+            btn.addEventListener('mouseleave', hideTip);
+            btn.addEventListener('focus', () => {
+                if (!btn.matches(':focus-visible')) return;
+                showTip();
+                const r = btn.getBoundingClientRect();
+                placeTip(r.left, r.bottom - 6);
+            });
+            btn.addEventListener('blur', hideTip);
+            document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hideTip(); });
+
+            function startPolling() {
+                if (pollTimer) return;
+                refresh();
+                pollTimer = setInterval(refresh, POLL_MS);
+            }
+            function stopPolling() {
+                clearInterval(pollTimer);
+                pollTimer = null;
+            }
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) stopPolling(); else startPolling();
+            });
+            if (!document.hidden) startPolling();
+        })();
 
         // ---- HTML Escape ----
         // Safe for HTML *text* content only. Setting textContent and reading

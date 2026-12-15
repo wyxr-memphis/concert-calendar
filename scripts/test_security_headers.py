@@ -171,6 +171,8 @@ def test_vercel_csp_declaration():
         ("https://concert-calendar-api.onrender.com", "the API the page fetches from"),
         ("https://fonts.gstatic.com", "the font files"),
         ("https://wyxr.us19.list-manage.com", "the Mailchimp subscribe iframe"),
+        ("https://nowplaying.wyxr.org", "the Listen live now-playing feed"),
+        ("media-src 'self' https://crosstown.streamguys1.com", "the Listen live stream"),
         ("https://www.googletagmanager.com", "gtag.js"),
         ("img-src 'self' data: blob: https:",
          "blob previews: admin Submissions/sponsors, submit-form downscale"),
@@ -260,6 +262,11 @@ def test_page_under_csp():
                 route.fulfill(status=200, content_type="application/json", body="[]")
 
         page.route("**/concert-calendar-api.onrender.com/**", route_api)
+        page.route("**/nowplaying.wyxr.org/**", lambda route: route.fulfill(
+            status=200, content_type="application/json",
+            body=json.dumps({"nowPlaying": {"song": "CSP Test Song",
+                                            "artist": "CSP Test Artist"},
+                             "onAir": {"title": "CSP Test Show"}})))
 
         page.add_init_script(
             "window.__cspViolations = [];"
@@ -279,6 +286,11 @@ def test_page_under_csp():
         check("no CSP violations on the console", not violations,
               "; ".join(violations[:2]))
         check("no uncaught page errors", not errors, "; ".join(errors[:2]))
+
+        # The now-playing fetch arriving proves connect-src allows the feed.
+        now_playing = page.locator("#nowPlaying").text_content() or ""
+        check("Listen live shows the now-playing line",
+              "CSP Test Song" in now_playing, now_playing)
 
         # Google Fonts is a stylesheet + font fetch, both CSP-gated.
         font_loaded = page.evaluate(

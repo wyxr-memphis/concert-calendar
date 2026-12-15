@@ -188,6 +188,33 @@ Things that will break it if changed carelessly:
   say so.
 - `/e/<id>` has no button: its CSP forbids all script.
 
+## Listen live (credit strip)
+
+The credit strip puts the WYXR and Where's the Music Memphis links at the left and a
+**Listen live** toggle (`#listenLiveBtn`) at the right; body's dock `padding-right` keeps it
+clear of the docked detail panel. What's on air shows only in a tooltip (`#nowPlaying`, a
+`position: fixed` sibling of the strip) that follows the cursor over the button, or sits
+under it on keyboard focus. Set up in `initListenLive()`.
+
+- **Stream:** the same StreamGuys AAC stream as the Listen Live button on wyxr.org. One
+  `Audio` element, created on the first click with `preload = 'none'`, so a visit that never
+  presses play opens no stream. Pausing drops the `src`, so the next play is live rather than
+  wherever the buffer stopped.
+- **Now playing:** `nowplaying.wyxr.org/recent-tracks.json` (repo
+  `spinitron-now-playing-bridge`), polled every 30s only while the tab is visible. The tooltip shows
+  the song and artist when `nowPlaying` is set, then `On air: <show> with <DJ>`. The DJ comes
+  from `onAir.hosts`; shows logged under the station's own `WYXR` Spinitron account carry no
+  DJ name, so those read `On air: <show>` alone. `DJ: Staff` only when no show is scheduled.
+  Feed fields are untrusted: **`textContent` only.**
+- **CSP:** the stream host is in `media-src` and the feed host in `connect-src` (`vercel.json`).
+  If either host moves (the Lightsail consolidation), change both the URL in the page and the
+  CSP, then re-run `scripts/test_security_headers.py`.
+- **Button state** follows the audio element's own `play`, `pause` and `ended` events, so a
+  pause from headphones, the lock screen or a dropped stream shows on the button too.
+- **GA4:** fires `listen_live` once per press, on the first `playing` event (audio really
+  started), never for a press whose stream fails. `event_label: 'concert_calendar'` tells it
+  apart from wyxr.org's header button (`event_label: 'header'`).
+
 ## Deep links
 
 The page keeps the URL in step with the modal. Three distinct paths, all covered by
