@@ -315,6 +315,14 @@ was written from general knowledge of SES, not checked against the live service.
    Google Workspace and Mailchimp. DKIM CNAMEs are additive and safe. **Do not replace the
    existing SPF record on the root domain** — the custom MAIL FROM subdomain carries its
    own. If there is no DMARC record yet, add one at `p=none` first and tighten later.
+   **One SPF record and one DMARC record per name — never two.** Two SPF records on
+   `wyxr.org` make both fail. SES does not need a second one: its SPF record goes on the
+   MAIL FROM subdomain, which is a different hostname. DMARC lives only at
+   `_dmarc.wyxr.org`; if one exists, add nothing. DKIM is the exception — any number can
+   coexist, each under its own name. So this setup is **additions only**: three DKIM CNAMEs,
+   plus one MX and one SPF TXT on the new subdomain. Nothing existing is edited or deleted.
+   (To authorise another sender on the root domain later, edit the one existing SPF record
+   to include it — do not add a second.)
 4. **Make `shows@wyxr.org` a real mailbox or group** that someone reads. Replies and AWS's
    own notices go there.
 5. **Request production access** (leaving the sandbox). AWS asks for the use case, how
