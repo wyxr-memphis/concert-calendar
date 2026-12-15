@@ -12,7 +12,11 @@
 >    The move also touches the **wyxr.org WordPress theme** (repo `wyxr-memphis/wyxr-wp-nitro`,
 >    `wp-content/themes/wyxr/shortcodes/concert_calendar.php`), which hardcodes
 >    `concert-calendar.wyxr.org` — the domain plan in `FEATURES.md` does not list it yet.
-> 2. **Hosting is settled for this build: stay on Render.** AWS is revisited in 2027 if
+> 2. **Start the Amazon SES setup now — it gates Phase 2, not just Phase 3.** Magic-link
+>    sign-in cannot work until the app can send email, and AWS's production-access approval
+>    has a wait nobody here controls. See [SES setup checklist](#ses-setup-checklist).
+>    Robby is starting this the week of 2026-12-15.
+> 3. **Hosting is settled for this build: stay on Render.** AWS is revisited in 2027 if
 >    Render gets expensive. See [Hosting](#hosting-render-now-aws-maybe-later).
 
 ## What this is
@@ -136,6 +140,7 @@ Rules:
 - Rate limit by hashed IP **and** by address, reusing the `/api/submissions` limiter pattern.
 - Tokens are stored hashed. Sessions are rows in a table, so one person's session can be
   revoked without logging everyone out (admin uses a global epoch; that is too blunt here).
+- **Needs working email first** — see the SES setup checklist in Phase 3.
 - **Staff-only period:** env var `ACCOUNT_SIGNUP_MODE=allowlist` plus an allowlist of
   addresses or `@wyxr.org`. Flip to `open` for the public launch.
 
@@ -284,16 +289,49 @@ GET    /u/feed/<feed_token>.ics                                -- personal calen
 - **Amazon SES**, called over its HTTPS API from Render. SES does not care where the app is
   hosted, and it means no vendor change if the app moves to AWS later. Verify the request
   format and auth before the first call, per the workflow rule in `CLAUDE.md`.
-- **SES setup has lead time — start it early.** A new SES account is in a sandbox that can
-  only mail verified addresses; AWS has to approve production access, and asks how bounces
-  and complaints are handled. That means a small bounce/complaint handler (SES → SNS → a
-  key-protected endpoint) that stops mailing an address after a hard bounce or complaint.
+- **SES setup has lead time and gates Phase 2** — see the checklist below. A new SES account
+  is in a sandbox that can only mail verified addresses until AWS approves production
+  access. The app also needs a small bounce/complaint handler (SES → SNS → a key-protected
+  endpoint) that stops mailing an address after a hard bounce or complaint.
 - Use an IAM user that can only send from `shows@wyxr.org` — not a root or admin key.
 - From `shows@wyxr.org`. Needs SPF, DKIM and DMARC records on `wyxr.org`. Check that adding
   them does not disturb the existing Google Workspace / Mailchimp records.
 - Every email carries a one-click unsubscribe for **that email type** (`List-Unsubscribe`
   header and a footer link), and a link to account settings.
 - New secrets: the SES IAM key pair, on Render and in GitHub Secrets. Never committed.
+
+### SES setup checklist
+
+Do this **before Phase 2 starts** — the sign-in link is the first email the app sends. None
+of it needs code from this repo. Confirm each step against AWS's current console; this list
+was written from general knowledge of SES, not checked against the live service.
+
+1. **AWS account:** use (or create) the station's AWS account, not a personal one. Pick one
+   region and stay in it — SES identities and approval are per region.
+2. **Verify the domain `wyxr.org` in SES.** SES gives DKIM records (three CNAMEs) to add in
+   DNS. Also set a custom MAIL FROM subdomain (for example `mail.wyxr.org`) with its MX and
+   SPF records, so SPF aligns.
+3. **Check the existing records before adding anything.** `wyxr.org` already sends through
+   Google Workspace and Mailchimp. DKIM CNAMEs are additive and safe. **Do not replace the
+   existing SPF record on the root domain** — the custom MAIL FROM subdomain carries its
+   own. If there is no DMARC record yet, add one at `p=none` first and tighten later.
+4. **Make `shows@wyxr.org` a real mailbox or group** that someone reads. Replies and AWS's
+   own notices go there.
+5. **Request production access** (leaving the sandbox). AWS asks for the use case, how
+   recipients opted in, and how bounces and complaints are handled. Answer plainly:
+   transactional mail only — sign-in links, reminders and alerts for shows a listener
+   saved, a weekly digest they opted into — every message has one-click unsubscribe, and
+   hard bounces and complaints suppress the address automatically. Volume is small:
+   hundreds a day at most.
+6. **Turn on the account-level suppression list** for bounces and complaints.
+7. **Create an IAM user for the app** whose policy allows sending only, only from
+   `shows@wyxr.org`. Save its key pair straight into Render env vars and GitHub Secrets —
+   never into chat, a doc, or this repo.
+8. **Send a test** from the SES console to a `@wyxr.org` address and to a personal Gmail;
+   confirm it lands in the inbox and that the headers show SPF, DKIM and DMARC passing.
+
+Until step 5 is approved, SES still delivers to verified addresses — enough to build and
+test sign-in with staff mailboxes.
 
 ### The three emails
 
@@ -460,7 +498,9 @@ if Render gets expensive. No written AWS plan was found in this repo.
 ## Still open
 
 1. Session storage: first-party cookie through Vercel (recommended) or bearer token.
-2. When Gabe's `wyxr-wp-nitro` shortcode change is scheduled relative to Phase 4.
+2. Gabe is available whenever Phase 4 gets close. **To do then:** write him a short brief
+   (or a ready-to-run prompt) for the `list="<handle>"` shortcode change, once the
+   `/api/v1/users/<handle>/events` route exists and its response shape is final.
 
 ## Effort summary
 
