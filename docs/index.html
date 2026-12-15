@@ -4575,7 +4575,12 @@
 
             let audio = null;
             let pollTimer = null;
+            // Set by a press, cleared once audio really starts, so a stream
+            // that fails to start is not counted as a listen.
+            let pendingListen = false;
 
+            // The button follows the player itself, so a pause from
+            // headphones, the lock screen or a dropped stream shows up too.
             function setPlaying(on) {
                 btn.setAttribute('aria-pressed', on ? 'true' : 'false');
             }
@@ -4583,37 +4588,52 @@
             // Pausing drops the connection so the next play is live, not
             // wherever the buffer stopped.
             function stop() {
+                pendingListen = false;
+                setPlaying(false);
                 if (!audio) return;
                 audio.pause();
                 audio.removeAttribute('src');
                 audio.load();
-                setPlaying(false);
+            }
+
+            function getAudio() {
+                if (audio) return audio;
+                audio = new Audio();
+                audio.preload = 'none';
+                audio.addEventListener('play', () => setPlaying(true));
+                audio.addEventListener('playing', () => {
+                    setPlaying(true);
+                    if (!pendingListen) return;
+                    pendingListen = false;
+                    trackEvent('listen_live', {
+                        event_category: 'streaming',
+                        event_label: 'concert_calendar',
+                        value: 1,
+                        transport_type: 'beacon'
+                    });
+                });
+                audio.addEventListener('pause', () => setPlaying(false));
+                audio.addEventListener('ended', () => setPlaying(false));
+                audio.addEventListener('error', () => {
+                    if (!audio.getAttribute('src')) return; // our own stop()
+                    stop();
+                    line.textContent = "Can't reach the stream right now";
+                });
+                return audio;
             }
 
             function play() {
-                if (!audio) {
-                    audio = new Audio();
-                    audio.preload = 'none';
-                    audio.addEventListener('error', () => {
-                        if (!audio.getAttribute('src')) return; // our own stop()
-                        stop();
-                        line.textContent = "Can't reach the stream right now";
-                    });
-                }
-                audio.src = STREAM_URL;
+                const a = getAudio();
+                pendingListen = true;
+                // Setting src again reloads, so a resume after a pause is live.
+                a.src = STREAM_URL;
                 setPlaying(true);
-                const p = audio.play();
+                const p = a.play();
                 if (p && typeof p.catch === 'function') p.catch(() => stop());
-                trackEvent('listen_live', {
-                    event_category: 'streaming',
-                    event_label: 'concert_calendar',
-                    value: 1,
-                    transport_type: 'beacon'
-                });
             }
 
             btn.addEventListener('click', () => {
-                if (btn.getAttribute('aria-pressed') === 'true') stop();
+                if (audio && !audio.paused) stop();
                 else play();
             });
 

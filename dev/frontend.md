@@ -204,8 +204,11 @@ air (`#nowPlaying`), set up in `initListenLive()`.
 - **CSP:** the stream host is in `media-src` and the feed host in `connect-src` (`vercel.json`).
   If either host moves (the Lightsail consolidation), change both the URL in the page and the
   CSP, then re-run `scripts/test_security_headers.py`.
-- **GA4:** fires `listen_live` on play only, with `event_label: 'concert_calendar'` so it can be
-  told apart from wyxr.org's header button (`event_label: 'header'`).
+- **Button state** follows the audio element's own `play`, `pause` and `ended` events, so a
+  pause from headphones, the lock screen or a dropped stream shows on the button too.
+- **GA4:** fires `listen_live` once per press, on the first `playing` event (audio really
+  started), never for a press whose stream fails. `event_label: 'concert_calendar'` tells it
+  apart from wyxr.org's header button (`event_label: 'header'`).
 
 ## Deep links
 
