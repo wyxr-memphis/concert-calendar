@@ -340,7 +340,7 @@ Controls are plain and printed: a keyline, a fill swap on hover (120ms, ease-out
 - **Form fields (`/submit`):** white fill, a 1.5px umber line and 10px corners rather than the red keyline, because a column of red-edged inputs reads as a column of errors. Focus turns the line red; an error is a 2.5px brick line with brick 600 text beneath.
 
 ### Navigation
-- **Credit strip:** one centred line at the very top crediting WYXR 91.7 FM and Where's the Music Memphis (Inter 500 0.75rem, umber, a red dot between), over a row rule.
+- **Credit strip:** one line at the very top, over a row rule: WYXR 91.7 FM and Where's the Music Memphis at the left (Inter 500 0.75rem, umber, a red dot between), and the red-outlined **Listen live** pill at the right. What's on air appears only in a paper tooltip with a red hairline that follows the cursor over the pill.
 - **Month switcher:** previous and next icon buttons around the month name (Title style) with a chevron that turns over when the month grid is open. On phones a search icon button sits at the end and fills marigold while search is open.
 - **Rail (desktop):** logo, the two masthead buttons, then the sticky paper panel described in Layout.
 - **Footer:** the outlined "See you at the show" script (up to 320px wide), a credit line, then centred text links with icons at 0.875rem; a quieter second row in umber.
