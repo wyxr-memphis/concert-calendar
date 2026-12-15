@@ -49,6 +49,9 @@ staff-only period is an allowlist on sign-up, not a different build.
 | DJ list on wyxr.org | The existing `[concert_calendar]` WordPress shortcode gains a per-DJ mode, fed by the keyed API. No iframe. |
 | Sharing to social | A listener can share their calendar: a 9:16 story card for Instagram plus a tracked link. |
 | Who moderates | All WYXR staff — anyone with admin access gets the Users tab. |
+| Admin sign-in | The shared admin password is retired. Each staff member signs in as themselves, and one sign-in covers the calendar and the admin. The audit log names the person. |
+| WordPress change | Gabe Martin (web developer) makes the `wyxr-wp-nitro` shortcode change. |
+| Notes and multiple lists | Left out. One saved list per person, no per-show notes. |
 | DJ badge | An admin marks an account as a DJ and attaches the show name and wyxr.org show link. |
 | Moderation | An admin can hide any public page. Station-sounding names are blocked. |
 | Cancellation alerts | Admin-confirmed only. The system flags likely cancellations for review; it never emails on its own inference. |
@@ -115,7 +118,8 @@ it until there is a reason.
 
 ## Phase 2 — Accounts, saved shows, personal feed, archive
 
-**Effort: 6–8 days.** DJs and staff only at first, via an allowlist.
+**Effort: 8–10 days**, including moving admin to individual sign-in. DJs and staff only at
+first, via an allowlist.
 
 ### Sign-in flow
 
@@ -147,9 +151,49 @@ API is a third-party cookie and Safari drops it. Two options:
 - **Bearer token in `localStorage`**, like admin's pattern. Simpler, but any XSS on the
   page steals a 90-day listener session.
 
-Either way: **these are a separate auth path from admin.** A listener session must never
-satisfy `require_auth` / `require_bearer_auth`. Add a distinct `require_user` decorator and
-a test that proves a listener token is rejected on every `/api/admin/*` route.
+Either way: **a listener session must never open the admin.** `/api/admin/*` requires a
+session whose user has `is_admin` — see the next section. Add a `require_user` decorator for
+listener routes and a test that proves a non-admin session is rejected on every
+`/api/admin/*` route.
+
+### Admin sign-in moves to individual accounts
+
+**Today:** one shared `ADMIN_PASSWORD`. `admin_audit_log` already has an `actor` column, but
+with one password it cannot say who did what.
+
+**After:** a staff member signs in with their own email, the same way a listener does. If
+their account has `is_admin`, the admin pages and the homepage admin controls (marking WYXR
+Picks, Edit) work. One sign-in, everything.
+
+- `require_auth` / `require_bearer_auth` change from "holds a token signed with the shared
+  secret" to "has a live session **and** `users.is_admin` is true". `is_admin` is read from
+  the database on each request (short cache, like the token epoch), so removing someone's
+  access takes effect within seconds — no password rotation when a person leaves.
+- **`admin_audit_log.actor` records the user** (id and email) on every admin request. The
+  Users tab shows who granted or removed admin, and who hid a page.
+- **Admin sessions stay short** — 8 hours, as now — even though listener sessions last 90
+  days. An admin whose session has aged past 8 hours is still signed in as a listener and
+  is asked to re-confirm by email before the admin opens.
+- **First admin:** an env var `ADMIN_BOOTSTRAP_EMAILS` on Render grants `is_admin` at first
+  sign-in. After that, admins grant it to each other in the Users tab. The last admin cannot
+  be removed. Admin can only be granted to an `@wyxr.org` address.
+- **Cutover:** run both for a short overlap (shared password and individual sign-in), confirm
+  every staff member has signed in, then delete `ADMIN_PASSWORD` from Render and remove the
+  password route. `POST /api/admin/revoke-sessions` keeps working, now per-user or global.
+- **Break-glass:** if email sending is down, nobody can sign in. Keep an emergency path that
+  is **off unless an env var is set on Render** (a one-time sign-in link printed to the
+  Render log for a bootstrap address). Never a standing password.
+- **Tests:** `scripts/test_admin_auth.py` and the suites that set `ADMIN_PASSWORD` move to
+  the new sign-in. Everything that mutates state stays stubbed.
+- The CSRF rule is unchanged: a state-mutating route that reads form data needs
+  `@require_bearer_auth` — which matters more if the session becomes a cookie (see above).
+
+⚠️ **Open: magic link or email + password for admins.** Robby asked for email and password.
+The recommendation is magic link for admins too, limited to `@wyxr.org` addresses: those
+mailboxes are the station's Google accounts, a password adds a reset-by-email flow that is
+no stronger than the mailbox, and it is one less secret to leak or reuse. If a second
+factor is wanted for admin, add it as *magic link plus* a password or authenticator code —
+not a password instead of the link.
 
 ### Data model
 
@@ -159,7 +203,8 @@ All new DDL goes through `_ddl_cursor()` **and** is registered in `_SCHEMA_TABLE
 ```
 users
   id uuid pk · email citext unique · display_name text · handle text unique null
-  role text ('listener' | 'dj' | 'staff') · dj_show_name text · dj_show_url text
+  is_dj bool default false · dj_show_name text · dj_show_url text
+  is_admin bool default false     -- full admin access; see "Admin sign-in" below
   is_public bool default false · is_hidden bool default false   -- admin moderation
   feed_token text unique          -- unguessable; regenerable
   pref_reminders bool · pref_digest bool · pref_alerts bool
@@ -290,11 +335,9 @@ story card).
 - **Handles:** lowercase letters, digits, hyphens; 3–30 characters; a reserved list
   (`wyxr`, `admin`, `staff`, `picks`, `feed`, `api`, show names…) and a block on
   station-sounding names for non-staff accounts.
-- **Moderation:** a Users tab in admin — search, hide a page (`is_hidden`), set role, attach
-  DJ show name and link. **Open to all WYXR staff**, which today means everyone holding the
-  shared admin password. Every action goes to the existing audit log — but with one shared
-  password the log cannot say *which* staff member acted. Accepted for now; `role = 'staff'`
-  accounts are the natural way to give admin individual sign-ins later (out of scope here).
+- **Moderation:** a Users tab in admin — search, hide a page (`is_hidden`), set DJ / admin, attach
+  DJ show name and link. **Open to all WYXR staff** — every account with `is_admin`. Every
+  action goes to the audit log under that person's name.
 - Public pages get `noindex` unless the account is a DJ.
 
 ### DJ picks
@@ -407,8 +450,8 @@ if Render gets expensive. No written AWS plan was found in this repo.
 ## Still open
 
 1. Session storage: first-party cookie through Vercel (recommended) or bearer token.
-2. Whether `saved_events` needs a per-show note or multiple named lists. Left out for now.
-3. Who makes the `wyxr-wp-nitro` shortcode change, and when it deploys.
+2. Admin sign-in method: magic link (recommended) or email + password.
+3. When Gabe's `wyxr-wp-nitro` shortcode change is scheduled relative to Phase 4.
 
 ## Effort summary
 
@@ -416,9 +459,9 @@ if Render gets expensive. No written AWS plan was found in this repo.
 |---|---|---|
 | 0 | Domain move (separate plan) | — |
 | 1 | Follow venue / neighborhood, filtered feeds | 3–4 |
-| 2 | Accounts, saves, personal feed, archive | 6–8 |
+| 2 | Accounts, saves, personal feed, archive, individual admin sign-in | 8–10 |
 | 3 | Reminders, digest, cancellation alerts | 4–5 |
 | 4 | Public pages, DJ picks, wyxr.org shortcode, social sharing | 6–7 |
 | 5 | Year-end recap | 2–3 |
 
-About five weeks of build in total. Each phase ships on its own.
+About five to six weeks of build in total. Each phase ships on its own.
