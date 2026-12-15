@@ -33,6 +33,7 @@ learned from a real outage or bug, and the doc says which one.
 | [`dev/testing.md`](dev/testing.md) | `test_before_push.sh` and its suites |
 | [`dev/instagram-dead-end.md`](dev/instagram-dead-end.md) | ⛔ read before any Instagram ingestion idea |
 | [`dev/test-plan.md`](dev/test-plan.md) | 79 adversarial cases — a reference catalogue, not a checklist |
+| [`dev/spec-accounts-and-follows.md`](dev/spec-accounts-and-follows.md) | 📋 **planned, not built:** follows, listener accounts, saved shows, email, DJ picks. The `concert.wyxr.org` move comes first |
 | [`dev/spec-render-fetch-relay.md`](dev/spec-render-fetch-relay.md) | ⛔ **abandoned:** relaying scraper fetches through Render — Render's IP is Cloudflare-blocked too (probed 2026-10-27). Cloudflare-blocked hosts now go through the ScraperAPI fallback in `src/http_utils.py` (see venues doc) |
 
 Also: [`LOCAL_DEVELOPMENT.md`](LOCAL_DEVELOPMENT.md) for setup, [`FEATURES.md`](FEATURES.md)

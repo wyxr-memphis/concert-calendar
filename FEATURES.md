@@ -131,6 +131,9 @@ Run `./test_before_push.sh` (expect `26/26`) and `scripts/test_security_headers.
   of Address. Check the GA4 stream is not filtered by hostname.
 - **Everywhere else the URL lives:** wyxr.org links, the Slack app config, Mailchimp
   templates, social bios, printed material. The redirect covers what gets missed.
+- **The wyxr.org WordPress theme hardcodes the old name** (found 2026-12-15): repo
+  `wyxr-memphis/wyxr-wp-nitro`, `wp-content/themes/wyxr/shortcodes/concert_calendar.php` —
+  the "generic link" list and the homepage picks block's links. Update it in that repo.
 - Leave the old origin in `ALLOWED_ORIGINS` until nothing is served from it directly.
 
 #### Known costs
@@ -139,6 +142,23 @@ Run `./test_before_push.sh` (expect `26/26`) and `scripts/test_security_headers.
   re-subscribe. This is the main reason the old domain is never removed.
 - Search rankings may wobble for a few weeks while Google re-indexes, and previews for
   already-shared `/e/<id>` links will re-scrape.
+
+---
+
+## Follows, Listener Accounts, Saved Shows & DJ Picks
+
+**Status: 📋 Planned, not started** (written 2026-12-15). Full spec:
+[`dev/spec-accounts-and-follows.md`](dev/spec-accounts-and-follows.md).
+
+⛔ **The move to `concert.wyxr.org` (§3 above) comes first** — feed URLs, share links and the
+email sending domain all bake in the hostname.
+
+Five phases, each shippable alone: (1) follow a venue or neighborhood with no login, plus
+filtered calendar feeds; (2) magic-link accounts, saved shows, a personal feed and an
+archive — DJs and staff first; (3) reminders, a weekly digest and admin-confirmed
+cancellation alerts; (4) opt-in public pages, DJ picks on wyxr.org show pages and sharing to
+Instagram; (5) a
+year-end recap. WYXR Picks (`is_featured`) is unchanged.
 
 ---
 
@@ -278,6 +298,7 @@ approach in its §5, Instagram feasibility in its §6). Still pending:
 | 15 | Price / ticket info | Medium | Medium | Pending |
 | 16 | Fuzzy near-duplicate merge UI | Medium | Medium | Pending — exact dedup shipped |
 | 3 | Move to `concert.wyxr.org` | Low | Medium | Planned — not scheduled |
+| — | Follows, accounts, saved shows, DJ picks | High | High | Planned — after the domain move; see `dev/spec-accounts-and-follows.md` |
 | — | New venues (Lamplighter, Young Ave Deli) | Medium | High | Pending |
 | — | "Tonight" Slack post | Low | Medium | Pending |
 | — | iCal subscribe feed | Low-Med | High | ✅ Shipped 2026-08-20 |
