@@ -9,9 +9,11 @@
 >    share links, public profile URLs and the email sending domain all bake in the hostname;
 >    building them on the old name means every listener's subscribed calendar points at a
 >    redirect from day one.
-> 2. **Decide the hosting question (Render vs. AWS) before Phase 2.** Not a blocker for
->    Phase 1. See [Hosting](#hosting-render-vs-aws) — the short version is: move before
->    listener data exists or not at all, never in the middle.
+>    The move also touches the **wyxr.org WordPress theme** (repo `wyxr-memphis/wyxr-wp-nitro`,
+>    `wp-content/themes/wyxr/shortcodes/concert_calendar.php`), which hardcodes
+>    `concert-calendar.wyxr.org` — the domain plan in `FEATURES.md` does not list it yet.
+> 2. **Hosting is settled for this build: stay on Render.** AWS is revisited in 2027 if
+>    Render gets expensive. See [Hosting](#hosting-render-now-aws-maybe-later).
 
 ## What this is
 
@@ -23,8 +25,8 @@ Four things, in the order they ship:
    personal calendar feed, and an archive of past shows.
 3. **Email** — reminders, a weekly digest, and an alert when a saved show is cancelled or
    moved.
-4. **Public pages and DJ picks** — an opt-in public list per person, a DJ badge, and an
-   embed for a DJ's page on wyxr.org. Then a year-end recap.
+4. **Public pages and DJ picks** — an opt-in public list per person, a DJ badge, the DJ's
+   list on their wyxr.org show page, and sharing to Instagram. Then a year-end recap.
 
 Rollout: DJs and staff first, then the public. **Everything is built public-ready**; the
 staff-only period is an allowlist on sign-up, not a different build.
@@ -35,7 +37,8 @@ staff-only period is an allowlist on sign-up, not a different build.
 |---|---|
 | Sign-in | Email magic link only. No passwords, no Google sign-in at launch. |
 | Accounts | Built into this app (users table in our Postgres). No hosted auth service. |
-| Sending email | A transactional email service, from `shows@wyxr.org`. Robby controls DNS. |
+| Hosting | Stay on Render for this build. Revisit AWS in 2027. |
+| Sending email | Amazon SES, called from Render, from `shows@wyxr.org`. Robby controls DNS. |
 | Mailchimp | Stays the newsletter tool only. Sign-up carries an opt-in checkbox that adds the address to the Mailchimp audience. |
 | Follows before accounts | Stored in the browser; copied into the account at first sign-in. |
 | Archive | A saved show moves to the archive automatically once its date passes. |
@@ -43,7 +46,9 @@ staff-only period is an allowlist on sign-up, not a different build.
 | Listener pages | Private by default. A listener may opt in to a public page. |
 | WYXR Picks | Unchanged. `is_featured` stays the station's flag and the main pick signal. |
 | DJ picks | Live on the DJ's own public page (same page type as a listener, with a DJ badge). **Not** shown on homepage cards. |
-| DJ embed | A DJ's list is available as an embed and a feed for their page on wyxr.org. |
+| DJ list on wyxr.org | The existing `[concert_calendar]` WordPress shortcode gains a per-DJ mode, fed by the keyed API. No iframe. |
+| Sharing to social | A listener can share their calendar: a 9:16 story card for Instagram plus a tracked link. |
+| Who moderates | All WYXR staff — anyone with admin access gets the Users tab. |
 | DJ badge | An admin marks an account as a DJ and attaches the show name and wyxr.org show link. |
 | Moderation | An admin can hide any public page. Station-sounding names are blocked. |
 | Cancellation alerts | Admin-confirmed only. The system flags likely cancellations for review; it never emails on its own inference. |
@@ -63,7 +68,7 @@ staff-only period is an allowlist on sign-up, not a different build.
 - **Past events are kept by the build** (`src/main.py`), but two paths hard-delete rows:
   Admin → Tools → Prune (`db.delete_events_before`) and `scripts/cleanup_duplicates.py`.
 - **Nothing may frame the site.** `vercel.json` sends `frame-ancestors 'self'` and
-  `X-Frame-Options: SAMEORIGIN`, so an embed needs its own route with its own headers.
+  `X-Frame-Options: SAMEORIGIN`. Nothing in this spec needs that to change.
 - **Neighborhood chips exist** in `docs/index.html` (`activeNeighborhood`), but the filter
   is not in the URL and there is no venue filter.
 
@@ -221,14 +226,19 @@ GET    /u/feed/<feed_token>.ics                                -- personal calen
 
 ### Sending
 
-- A transactional email service (Resend or Postmark; **or Amazon SES if the AWS move
-  happens** — decide together with hosting). Verify the request format and auth before the
-  first call, per the workflow rule in `CLAUDE.md`.
+- **Amazon SES**, called over its HTTPS API from Render. SES does not care where the app is
+  hosted, and it means no vendor change if the app moves to AWS later. Verify the request
+  format and auth before the first call, per the workflow rule in `CLAUDE.md`.
+- **SES setup has lead time — start it early.** A new SES account is in a sandbox that can
+  only mail verified addresses; AWS has to approve production access, and asks how bounces
+  and complaints are handled. That means a small bounce/complaint handler (SES → SNS → a
+  key-protected endpoint) that stops mailing an address after a hard bounce or complaint.
+- Use an IAM user that can only send from `shows@wyxr.org` — not a root or admin key.
 - From `shows@wyxr.org`. Needs SPF, DKIM and DMARC records on `wyxr.org`. Check that adding
   them does not disturb the existing Google Workspace / Mailchimp records.
 - Every email carries a one-click unsubscribe for **that email type** (`List-Unsubscribe`
   header and a footer link), and a link to account settings.
-- New secret: the provider's API key, on Render and in GitHub Secrets. Never committed.
+- New secrets: the SES IAM key pair, on Render and in GitHub Secrets. Never committed.
 
 ### The three emails
 
@@ -265,21 +275,26 @@ with a unique constraint, so a retried or double-fired job cannot send twice.
 
 ---
 
-## Phase 4 — Public pages, DJ picks, embed
+## Phase 4 — Public pages, DJ picks, wyxr.org, social sharing
 
-**Effort: 4–5 days.**
+**Effort: 6–7 days** (4–5 here, plus about a day in the WordPress theme and a day for the
+story card).
 
 ### Public pages
 
 - `concert.wyxr.org/u/<handle>` — server-rendered by Flask through a Vercel rewrite, like
   `/e/<id>`. Shows upcoming saved shows; optionally starred past shows.
 - **Off by default.** Turning it on requires choosing a handle and seeing exactly what
-  becomes public. The email address is never shown.
+  becomes public. The email address is never shown. "Public" means reachable by anyone with
+  the link; it does not mean listed anywhere (only DJs are listed).
 - **Handles:** lowercase letters, digits, hyphens; 3–30 characters; a reserved list
   (`wyxr`, `admin`, `staff`, `picks`, `feed`, `api`, show names…) and a block on
   station-sounding names for non-staff accounts.
 - **Moderation:** a Users tab in admin — search, hide a page (`is_hidden`), set role, attach
-  DJ show name and link. Every action goes to the existing audit log.
+  DJ show name and link. **Open to all WYXR staff**, which today means everyone holding the
+  shared admin password. Every action goes to the existing audit log — but with one shared
+  password the log cannot say *which* staff member acted. Accepted for now; `role = 'staff'`
+  accounts are the natural way to give admin individual sign-ins later (out of scope here).
 - Public pages get `noindex` unless the account is a DJ.
 
 ### DJ picks
@@ -289,16 +304,51 @@ with a unique constraint, so a retried or double-fired job cannot send twice.
 - DJ picks **do not** appear on homepage cards and do not touch `is_featured`.
 - A **DJs** index page (`/djs`) lists DJ pages. Listener pages are reachable by link only.
 
-### Embed and feeds for wyxr.org
+### DJ lists on wyxr.org
 
-- `GET /embed/u/<handle>` — a minimal, self-contained page meant for an `<iframe>`. It is
-  served with its **own** headers: `frame-ancestors https://wyxr.org https://www.wyxr.org`
-  and no `X-Frame-Options`. The site-wide `frame-ancestors 'self'` stays as it is.
-- Also per public page: `/u/<handle>.ics` and `/u/<handle>.xml` (RSS), for places an iframe
-  will not go.
-- Re-run `scripts/test_security_headers.py` after adding the embed route.
-- **Open:** how wyxr.org show pages accept custom HTML (iframe allowed, or RSS widget only)
-  decides which of these the DJs actually use.
+**How the homepage does it today (checked 2026-12-15):** wyxr.org is WordPress. The "WYXR
+Picks" block on the homepage is the theme's `[concert_calendar]` shortcode
+(`wyxr-wp-nitro` → `wp-content/themes/wyxr/shortcodes/concert_calendar.php`). The
+**WordPress server** calls `https://concert-calendar-api.onrender.com/api/v1/events` with
+an `X-API-Key` header, caches the answer for an hour in a transient, and prints plain HTML.
+The visitor's browser never talks to our API. It is not an iframe.
+
+So a DJ's list goes on their show page the same way:
+
+- **Our side:** a new keyed route `GET /api/v1/users/<handle>/events` returning the same
+  event shape as `/api/v1/events`, for public, non-hidden pages only (404 otherwise). It
+  reuses `_validate_api_key` and the request log.
+- **WordPress side:** a `list="<handle>"` attribute on the existing shortcode, e.g.
+  `[concert_calendar list="jayb" compact="1" count="6"]`, with the block's heading and "see
+  all" link pointing at `concert.wyxr.org/u/<handle>`. This is a change in the
+  `wyxr-wp-nitro` repo, shipped separately from this one.
+- A newly saved show takes up to an hour to appear on wyxr.org (the transient cache).
+- **No iframe and no CSP exception are needed.** `frame-ancestors 'self'` stays untouched.
+- Also per public page, for anywhere WordPress is not involved: `/u/<handle>.ics` and
+  `/u/<handle>.xml` (RSS).
+
+### Sharing a calendar to social (Instagram first)
+
+Builds on the existing **Share to story** card for a single show (`dev/frontend.md` →
+"Story card") — same canvas code, same sheet, same constraints.
+
+- A **Share my calendar** button in My shows. If the page is still private, the first tap
+  explains that sharing makes it public and asks for a handle.
+- **Story card:** a 1080×1920 PNG — the Concert Calendar header, the person's display name,
+  their next shows (date, title, venue; cap around six, then "+N more"), and
+  `concert.wyxr.org/u/<handle>` printed on the card so it is readable even without a link
+  sticker.
+- **Same Instagram rules as the single-show card** (tripwire in `CLAUDE.md`): the card is
+  rendered when the sheet opens and shared on the second tap; the share payload is the file
+  only — adding `text` or `url` makes Instagram drop the image. Instagram cannot be handed a
+  link, so the sheet **copies a tracked link** for the person to paste into a link sticker:
+  `/u/<handle>?utm_source=story&utm_medium=social&utm_campaign=share_calendar`.
+- **Everywhere else** (Messages, Facebook, Bluesky): a plain Copy link / native share of the
+  page URL. `/u/<handle>` carries `og:` tags so it unfurls with a title and the standard
+  social card. A per-person generated preview image is a later nicety, not launch scope.
+- Display name and show titles are untrusted text drawn onto a canvas — no HTML path, but
+  cap lengths so one long title cannot break the layout.
+- GA4: a `share_calendar` event alongside the existing `share_story`.
 
 ---
 
@@ -313,22 +363,26 @@ with a unique constraint, so a retried or double-fired job cannot send twice.
 
 ---
 
-## Hosting: Render vs. AWS
+## Hosting: Render now, AWS maybe later
 
-Robby is considering consolidating apps onto AWS for cost. No written plan for that was
-found in this repo (searched 2026-12-15).
+**Decided 2026-12-15: build this on Render.** Robby may consolidate apps onto AWS in 2027
+if Render gets expensive. No written AWS plan was found in this repo.
 
-- **This spec is host-agnostic.** It needs an always-on Python process and Postgres.
-- **An always-on process is required.** The Slack flyer pipeline runs in background
-  threads, and personal feeds are polled around the clock. A scale-to-zero or
-  function-per-request setup breaks both. `gunicorn preload_app=True` and the `/` health
+- **Nothing here ties the app to Render.** It needs an always-on Python process and
+  Postgres, and both exist on AWS.
+- **An always-on process is required wherever it runs.** The Slack flyer pipeline uses
+  background threads, and personal feeds are polled around the clock. Scale-to-zero or
+  function-per-request hosting breaks both. `gunicorn preload_app=True` and the `/` health
   route are load-bearing (see `CLAUDE.md`).
-- **AWS is unlikely to be cheaper for this app alone.** The saving only appears if several
-  apps share one instance, and it is paid for in upkeep: OS patching, TLS, deploys,
-  database backups — all things Render does today.
-- **Sequencing:** if the move happens, do it **before Phase 2**. After Phase 2 the database
-  holds listener email addresses, and a migration becomes a personal-data move.
-- **If AWS wins**, use SES for Phase 3 email rather than adding another vendor.
+- **A later move is safe but heavier than today's would be.** By then the database holds
+  listener email addresses, so it is a personal-data migration: dump and restore over an
+  encrypted connection, a short read-only window, and the old database deleted afterwards.
+- **What makes a later move cheap — build these in now:**
+  - The API base URL is never baked into anything a listener keeps. Feed URLs, share links
+    and email links all use `concert.wyxr.org` paths that Vercel rewrites to the API, so
+    the API can change hosts without breaking a single subscribed calendar.
+  - Email already runs on SES, so it does not move at all.
+  - The WordPress shortcode takes `api_base` as an attribute — one setting to change.
 
 ## Privacy and abuse
 
@@ -352,11 +406,9 @@ found in this repo (searched 2026-12-15).
 
 ## Still open
 
-1. Render or AWS — and with it, the email provider.
-2. Session storage: first-party cookie through Vercel (recommended) or bearer token.
-3. How wyxr.org show pages take an embed.
-4. Who at WYXR owns the Users tab day to day (hiding pages, granting DJ badges).
-5. Whether `saved_events` needs a per-show note or multiple named lists. Left out for now.
+1. Session storage: first-party cookie through Vercel (recommended) or bearer token.
+2. Whether `saved_events` needs a per-show note or multiple named lists. Left out for now.
+3. Who makes the `wyxr-wp-nitro` shortcode change, and when it deploys.
 
 ## Effort summary
 
@@ -366,7 +418,7 @@ found in this repo (searched 2026-12-15).
 | 1 | Follow venue / neighborhood, filtered feeds | 3–4 |
 | 2 | Accounts, saves, personal feed, archive | 6–8 |
 | 3 | Reminders, digest, cancellation alerts | 4–5 |
-| 4 | Public pages, DJ picks, embed | 4–5 |
+| 4 | Public pages, DJ picks, wyxr.org shortcode, social sharing | 6–7 |
 | 5 | Year-end recap | 2–3 |
 
-About four to five weeks of build in total. Each phase ships on its own.
+About five weeks of build in total. Each phase ships on its own.

@@ -131,6 +131,9 @@ Run `./test_before_push.sh` (expect `26/26`) and `scripts/test_security_headers.
   of Address. Check the GA4 stream is not filtered by hostname.
 - **Everywhere else the URL lives:** wyxr.org links, the Slack app config, Mailchimp
   templates, social bios, printed material. The redirect covers what gets missed.
+- **The wyxr.org WordPress theme hardcodes the old name** (found 2026-12-15): repo
+  `wyxr-memphis/wyxr-wp-nitro`, `wp-content/themes/wyxr/shortcodes/concert_calendar.php` —
+  the "generic link" list and the homepage picks block's links. Update it in that repo.
 - Leave the old origin in `ALLOWED_ORIGINS` until nothing is served from it directly.
 
 #### Known costs
@@ -153,7 +156,8 @@ email sending domain all bake in the hostname.
 Five phases, each shippable alone: (1) follow a venue or neighborhood with no login, plus
 filtered calendar feeds; (2) magic-link accounts, saved shows, a personal feed and an
 archive — DJs and staff first; (3) reminders, a weekly digest and admin-confirmed
-cancellation alerts; (4) opt-in public pages, DJ picks and an embed for wyxr.org; (5) a
+cancellation alerts; (4) opt-in public pages, DJ picks on wyxr.org show pages and sharing to
+Instagram; (5) a
 year-end recap. WYXR Picks (`is_featured`) is unchanged.
 
 ---
