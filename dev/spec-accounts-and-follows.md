@@ -49,9 +49,9 @@ staff-only period is an allowlist on sign-up, not a different build.
 | DJ list on wyxr.org | The existing `[concert_calendar]` WordPress shortcode gains a per-DJ mode, fed by the keyed API. No iframe. |
 | Sharing to social | A listener can share their calendar: a 9:16 story card for Instagram plus a tracked link. |
 | Who moderates | All WYXR staff — anyone with admin access gets the Users tab. |
-| Admin sign-in | The shared admin password is retired. Each staff member signs in as themselves, and one sign-in covers the calendar and the admin. The audit log names the person. |
+| Admin sign-in | Magic link, same as listeners — no password. The shared admin password is retired after a side-by-side overlap. Each staff member signs in as themselves, and one sign-in covers the calendar and the admin. The audit log names the person. |
 | WordPress change | Gabe Martin (web developer) makes the `wyxr-wp-nitro` shortcode change. |
-| Notes and multiple lists | Left out. One saved list per person, no per-show notes. |
+| Lists and notes | One saved list per person. Each saved show can carry a private note. |
 | DJ badge | An admin marks an account as a DJ and attaches the show name and wyxr.org show link. |
 | Moderation | An admin can hide any public page. Station-sounding names are blocked. |
 | Cancellation alerts | Admin-confirmed only. The system flags likely cancellations for review; it never emails on its own inference. |
@@ -188,12 +188,9 @@ Picks, Edit) work. One sign-in, everything.
 - The CSRF rule is unchanged: a state-mutating route that reads form data needs
   `@require_bearer_auth` — which matters more if the session becomes a cookie (see above).
 
-⚠️ **Open: magic link or email + password for admins.** Robby asked for email and password.
-The recommendation is magic link for admins too, limited to `@wyxr.org` addresses: those
-mailboxes are the station's Google accounts, a password adds a reset-by-email flow that is
-no stronger than the mailbox, and it is one less secret to leak or reuse. If a second
-factor is wanted for admin, add it as *magic link plus* a password or authenticator code —
-not a password instead of the link.
+**Decided 2026-12-15: magic link for admins too, no password.** Admin can only be granted
+to `@wyxr.org` addresses, so admin security rests on the station's own mailboxes. If a
+second factor is ever wanted, add it as magic link *plus* a code — not a password instead.
 
 ### Data model
 
@@ -216,11 +213,24 @@ user_sessions    token_hash pk · user_id fk · created_at · expires_at · last
 saved_events
   user_id fk · event_id uuid null fk → events ON DELETE SET NULL
   saved_at · went bool null · is_favorite bool default false
+  note text null                           -- private; see below
   snap_title · snap_venue · snap_date      -- copied at save time
   unique (user_id, event_id)
 
 follows          user_id fk · kind ('venue' | 'neighborhood') · venue_id null · neighborhood null
 ```
+
+### Private notes
+
+A saved show can carry one short private note ("meeting Sam at 8", "buy tickets Friday").
+
+- Plain text, capped at 280 characters, edited from My shows and the event modal.
+- **Private always.** It appears in My shows and in the owner's personal calendar feed (in
+  the event description). It never appears on a public page, in `/u/<handle>.ics` or
+  `.xml`, in the keyed API that feeds wyxr.org, or on a story card. Add a test for each of
+  those five outputs.
+- It is untrusted text like everything else a person types: `esc()` in HTML, `_esc()` in
+  the ICS.
 
 ### ⚠️ Keeping saved shows alive
 
@@ -240,7 +250,7 @@ POST   /api/auth/request-link        POST   /api/auth/logout
 GET    /api/auth/verify              GET    /api/me
 PATCH  /api/me                       DELETE /api/me            -- self-serve deletion
 GET    /api/me/saved                 PUT    /api/me/saved/<event_id>
-DELETE /api/me/saved/<event_id>      PATCH  /api/me/saved/<event_id>   -- went / favourite
+DELETE /api/me/saved/<event_id>      PATCH  /api/me/saved/<event_id>   -- went / favourite / note
 GET    /api/me/follows               PUT    /api/me/follows    -- replaces the set
 POST   /api/me/feed-token/rotate
 GET    /u/feed/<feed_token>.ics                                -- personal calendar feed
@@ -450,8 +460,7 @@ if Render gets expensive. No written AWS plan was found in this repo.
 ## Still open
 
 1. Session storage: first-party cookie through Vercel (recommended) or bearer token.
-2. Admin sign-in method: magic link (recommended) or email + password.
-3. When Gabe's `wyxr-wp-nitro` shortcode change is scheduled relative to Phase 4.
+2. When Gabe's `wyxr-wp-nitro` shortcode change is scheduled relative to Phase 4.
 
 ## Effort summary
 
