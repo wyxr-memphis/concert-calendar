@@ -142,6 +142,22 @@ Run `./test_before_push.sh` (expect `26/26`) and `scripts/test_security_headers.
 
 ---
 
+## Follows, Listener Accounts, Saved Shows & DJ Picks
+
+**Status: 📋 Planned, not started** (written 2026-12-15). Full spec:
+[`dev/spec-accounts-and-follows.md`](dev/spec-accounts-and-follows.md).
+
+⛔ **The move to `concert.wyxr.org` (§3 above) comes first** — feed URLs, share links and the
+email sending domain all bake in the hostname.
+
+Five phases, each shippable alone: (1) follow a venue or neighborhood with no login, plus
+filtered calendar feeds; (2) magic-link accounts, saved shows, a personal feed and an
+archive — DJs and staff first; (3) reminders, a weekly digest and admin-confirmed
+cancellation alerts; (4) opt-in public pages, DJ picks and an embed for wyxr.org; (5) a
+year-end recap. WYXR Picks (`is_featured`) is unchanged.
+
+---
+
 ## 9. Venue Link Enhancement
 
 **Problem:** Venue names in the event listing don't link to the venue's own calendar. Users who want to see a venue's full schedule have no way to navigate there.
@@ -278,6 +294,7 @@ approach in its §5, Instagram feasibility in its §6). Still pending:
 | 15 | Price / ticket info | Medium | Medium | Pending |
 | 16 | Fuzzy near-duplicate merge UI | Medium | Medium | Pending — exact dedup shipped |
 | 3 | Move to `concert.wyxr.org` | Low | Medium | Planned — not scheduled |
+| — | Follows, accounts, saved shows, DJ picks | High | High | Planned — after the domain move; see `dev/spec-accounts-and-follows.md` |
 | — | New venues (Lamplighter, Young Ave Deli) | Medium | High | Pending |
 | — | "Tonight" Slack post | Low | Medium | Pending |
 | — | iCal subscribe feed | Low-Med | High | ✅ Shipped 2026-08-20 |
