@@ -188,6 +188,25 @@ Things that will break it if changed carelessly:
   say so.
 - `/e/<id>` has no button: its CSP forbids all script.
 
+## Listen live (credit strip)
+
+The credit strip carries a **Listen live** toggle (`#listenLiveBtn`) and one line of what's on
+air (`#nowPlaying`), set up in `initListenLive()`.
+
+- **Stream:** the same StreamGuys AAC stream as the Listen Live button on wyxr.org. One
+  `Audio` element, created on the first click with `preload = 'none'`, so a visit that never
+  presses play opens no stream. Pausing drops the `src`, so the next play is live rather than
+  wherever the buffer stopped.
+- **Now playing:** `nowplaying.wyxr.org/recent-tracks.json` (repo
+  `spinitron-now-playing-bridge`), polled every 30s only while the tab is visible. Shows the
+  song and artist when `nowPlaying` is set, else `On air: <show>`, else nothing. Feed fields
+  are untrusted: **`textContent` only.**
+- **CSP:** the stream host is in `media-src` and the feed host in `connect-src` (`vercel.json`).
+  If either host moves (the Lightsail consolidation), change both the URL in the page and the
+  CSP, then re-run `scripts/test_security_headers.py`.
+- **GA4:** fires `listen_live` on play only, with `event_label: 'concert_calendar'` so it can be
+  told apart from wyxr.org's header button (`event_label: 'header'`).
+
 ## Deep links
 
 The page keeps the URL in step with the modal. Three distinct paths, all covered by

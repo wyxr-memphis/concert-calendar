@@ -308,6 +308,51 @@
         .credit-sep { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
         .wtmm-short { display: none; }
 
+        /* ---- Listen live (credit strip). Plays the station's live stream and
+           shows one line of what's on air, read from nowplaying.wyxr.org.
+           Every field from that feed is untrusted text: textContent only.
+           The strip wraps, so on a narrow phone the line drops under the links. */
+        .credit-strip { flex-wrap: wrap; row-gap: 0; }
+        .listen-live-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--s-2);
+            min-width: 0;
+            max-width: 100%;
+        }
+        .listen-live {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            min-height: 28px;
+            padding: 0 12px 0 9px;
+            border: 1px solid var(--accent);
+            border-radius: var(--r-pill);
+            background: transparent;
+            color: var(--accent-text);
+            font: inherit;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .listen-live .icon { width: 1.1em; height: 1.1em; }
+        .listen-live:hover,
+        .listen-live[aria-pressed="true"] {
+            background: var(--accent);
+            color: var(--on-accent);
+        }
+        .listen-live .icon-pause,
+        .listen-live[aria-pressed="true"] .icon-play { display: none; }
+        .listen-live[aria-pressed="true"] .icon-pause { display: block; }
+        .now-playing {
+            min-width: 0;
+            max-width: 32ch;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .now-playing:empty { display: none; }
+
         /* ---- Fund drive banner (admin-toggled; percent read live from wyxr.org).
            The one dark band on the page, so the drive reads as an announcement
            and not as another sponsor slot. Oxblood is not a fill anywhere else. */
@@ -1735,6 +1780,8 @@
         <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M4 7.5h16a1.5 1.5 0 0 1 1.5 1.5v2.1a2.1 2.1 0 0 0 0 4.2V15a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 15v-1.7a2.1 2.1 0 0 0 0-4.2V9A1.5 1.5 0 0 1 4 7.5z"/><path d="M9 7.5v9" stroke-dasharray="1.6 2.1"/></symbol>
         <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l1.92-1.92a5 5 0 0 0-7.07-7.07l-1.1 1.09"/><path d="M14 11a5 5 0 0 0-7.54-.54l-1.92 1.92a5 5 0 0 0 7.07 7.07l1.1-1.09"/></symbol>
         <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+        <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5.5v13M15 5.5v13"/></symbol>
     </svg>
 
     <div class="credit-strip">
@@ -1748,6 +1795,15 @@
             <span class="wtmm-full">Where's the Music Memphis</span>
             <span class="wtmm-short">WTMM</span>
         </a>
+        <span class="credit-sep" aria-hidden="true"></span>
+        <span class="listen-live-wrap">
+            <button type="button" class="listen-live" id="listenLiveBtn" aria-pressed="false">
+                <svg class="icon icon--solid icon-play" aria-hidden="true" focusable="false"><use href="#i-play"/></svg>
+                <svg class="icon icon-pause" aria-hidden="true" focusable="false"><use href="#i-pause"/></svg>
+                Listen live
+            </button>
+            <span class="now-playing" id="nowPlaying"></span>
+        </span>
     </div>
 
     <!-- Fund Drive Banner: shown only while Admin → Sponsors → Fund Drive is
@@ -4504,6 +4560,101 @@
             eventList.focus({ preventScroll: true });
         }
         clearFiltersBtn.addEventListener('click', clearFilters);
+
+        // ---- Listen live ----
+        // The same AAC stream as the Listen Live button on wyxr.org, and the
+        // now-playing feed Robby's bridge builds from Spinitron. Both hosts are
+        // in the CSP (media-src, connect-src) in vercel.json.
+        (function initListenLive() {
+            const STREAM_URL = 'https://crosstown.streamguys1.com/live-website-aac';
+            const FEED_URL = 'https://nowplaying.wyxr.org/recent-tracks.json';
+            const POLL_MS = 30000;
+            const btn = document.getElementById('listenLiveBtn');
+            const line = document.getElementById('nowPlaying');
+            if (!btn || !line) return;
+
+            let audio = null;
+            let pollTimer = null;
+
+            function setPlaying(on) {
+                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+            }
+
+            // Pausing drops the connection so the next play is live, not
+            // wherever the buffer stopped.
+            function stop() {
+                if (!audio) return;
+                audio.pause();
+                audio.removeAttribute('src');
+                audio.load();
+                setPlaying(false);
+            }
+
+            function play() {
+                if (!audio) {
+                    audio = new Audio();
+                    audio.preload = 'none';
+                    audio.addEventListener('error', () => {
+                        if (!audio.getAttribute('src')) return; // our own stop()
+                        stop();
+                        line.textContent = "Can't reach the stream right now";
+                    });
+                }
+                audio.src = STREAM_URL;
+                setPlaying(true);
+                const p = audio.play();
+                if (p && typeof p.catch === 'function') p.catch(() => stop());
+                trackEvent('listen_live', {
+                    event_category: 'streaming',
+                    event_label: 'concert_calendar',
+                    value: 1,
+                    transport_type: 'beacon'
+                });
+            }
+
+            btn.addEventListener('click', () => {
+                if (btn.getAttribute('aria-pressed') === 'true') stop();
+                else play();
+            });
+
+            // One line: the song while one is playing, else the show on air.
+            // The feed sets nowPlaying to null while the DJ is talking.
+            function describe(data) {
+                const track = data && data.nowPlaying;
+                if (track && track.song) {
+                    const song = String(track.song).replace(/^"|"$/g, '');
+                    return track.artist ? `${song} · ${track.artist}` : song;
+                }
+                const show = data && data.onAir && data.onAir.title;
+                return show ? `On air: ${show}` : '';
+            }
+
+            async function refresh() {
+                try {
+                    const res = await fetch(FEED_URL, { cache: 'no-store' });
+                    if (!res.ok) return;
+                    const text = describe(await res.json());
+                    line.textContent = text;
+                    line.title = text;
+                } catch (e) {
+                    // Leave the last line in place; the button still works.
+                }
+            }
+
+            function startPolling() {
+                if (pollTimer) return;
+                refresh();
+                pollTimer = setInterval(refresh, POLL_MS);
+            }
+            function stopPolling() {
+                clearInterval(pollTimer);
+                pollTimer = null;
+            }
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) stopPolling(); else startPolling();
+            });
+            if (!document.hidden) startPolling();
+        })();
 
         // ---- HTML Escape ----
         // Safe for HTML *text* content only. Setting textContent and reading
