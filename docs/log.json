@@ -1,5 +1,5 @@
 {
-  "run_timestamp": "2026-12-16T00:57:28.754653+00:00",
+  "run_timestamp": "2026-12-16T07:50:11.183483+00:00",
   "date_range": {
     "start": "2026-12-16",
     "end": "2026-12-23"
@@ -25,11 +25,11 @@
       "error": "No artifacts/ folder found"
     },
     {
-      "name": "Venue: Minglewood Hall",
+      "name": "Venue: Graceland Soundstage",
       "success": true,
-      "events_found": 36,
-      "events_after_filter": 36,
-      "events_filtered": 0,
+      "events_found": 4,
+      "events_after_filter": 3,
+      "events_filtered": 1,
       "error": null
     },
     {
@@ -41,42 +41,26 @@
       "error": null
     },
     {
-      "name": "Venue: Overton Park Shell",
+      "name": "Venue: Minglewood Hall",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
-      "name": "Venue: FedExForum",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
+      "events_found": 36,
+      "events_after_filter": 36,
       "events_filtered": 0,
       "error": null
     },
     {
       "name": "Venue: Hi Tone",
       "success": true,
-      "events_found": 29,
+      "events_found": 28,
       "events_after_filter": 28,
-      "events_filtered": 1,
+      "events_filtered": 0,
       "error": null
     },
     {
-      "name": "Venue: Graceland Soundstage",
+      "name": "Venue: FedExForum",
       "success": true,
-      "events_found": 4,
-      "events_after_filter": 3,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
-      "name": "Venue: Satellite Music Hall",
-      "success": true,
-      "events_found": 24,
-      "events_after_filter": 24,
+      "events_found": 2,
+      "events_after_filter": 2,
       "events_filtered": 0,
       "error": null
     },
@@ -97,14 +81,6 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Bluesville at Horseshoe",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
       "name": "Venue: Cannon Center for the Performing Arts",
       "success": true,
       "events_found": 2,
@@ -113,11 +89,19 @@
       "error": null
     },
     {
-      "name": "Venue: Germantown Performing Arts Center",
+      "name": "Venue: Bluesville at Horseshoe",
       "success": true,
-      "events_found": 54,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
+      "name": "Venue: Satellite Music Hall",
+      "success": true,
+      "events_found": 24,
       "events_after_filter": 24,
-      "events_filtered": 30,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -137,12 +121,20 @@
       "error": null
     },
     {
-      "name": "Venue: South Main Sounds",
+      "name": "Venue: Germantown Performing Arts Center",
       "success": true,
+      "events_found": 54,
+      "events_after_filter": 24,
+      "events_filtered": 30,
+      "error": null
+    },
+    {
+      "name": "Venue: Hotel Pontotoc",
+      "success": false,
       "events_found": 0,
       "events_after_filter": 0,
       "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
+      "error": "Events Calendar API error: Expecting value: line 1 column 1 (char 0)"
     },
     {
       "name": "Venue: Nashoba",
@@ -153,6 +145,14 @@
       "error": null
     },
     {
+      "name": "Venue: Overton Park Shell",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
       "name": "Venue: Memphis Listening Lab",
       "success": true,
       "events_found": 1,
@@ -161,11 +161,19 @@
       "error": null
     },
     {
-      "name": "Venue: Orpheum Theatre",
+      "name": "Venue: South Main Sounds",
       "success": true,
-      "events_found": 20,
-      "events_after_filter": 19,
-      "events_filtered": 1,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
+      "name": "Venue: Society Memphis Skatepark and Coffee",
+      "success": true,
+      "events_found": 10,
+      "events_after_filter": 1,
+      "events_filtered": 9,
       "error": null
     },
     {
@@ -177,11 +185,11 @@
       "error": null
     },
     {
-      "name": "Venue: Society Memphis Skatepark and Coffee",
+      "name": "Venue: Orpheum Theatre",
       "success": true,
-      "events_found": 10,
-      "events_after_filter": 1,
-      "events_filtered": 9,
+      "events_found": 20,
+      "events_after_filter": 19,
+      "events_filtered": 1,
       "error": null
     },
     {
@@ -206,14 +214,6 @@
       "events_found": 15,
       "events_after_filter": 15,
       "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Hotel Pontotoc",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 1,
-      "events_filtered": 1,
       "error": null
     },
     {
@@ -243,9 +243,9 @@
     {
       "name": "Venue: Growlers",
       "success": true,
-      "events_found": 21,
+      "events_found": 20,
       "events_after_filter": 20,
-      "events_filtered": 1,
+      "events_filtered": 0,
       "error": null
     },
     {
