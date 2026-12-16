@@ -1,18 +1,18 @@
 {
-  "run_timestamp": "2026-12-15T13:06:15.734675+00:00",
+  "run_timestamp": "2026-12-16T00:57:28.754653+00:00",
   "date_range": {
-    "start": "2026-12-15",
-    "end": "2026-12-22"
+    "start": "2026-12-16",
+    "end": "2026-12-23"
   },
-  "total_events_db": 4677,
-  "total_active_display": 67,
+  "total_events_db": 4683,
+  "total_active_display": 66,
   "data_store": "postgresql",
   "sources": [
     {
       "name": "scraper:ticketmaster",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
+      "events_found": 3,
+      "events_after_filter": 3,
       "events_filtered": 0,
       "error": null
     },
@@ -25,18 +25,10 @@
       "error": "No artifacts/ folder found"
     },
     {
-      "name": "Venue: Graceland Soundstage",
-      "success": true,
-      "events_found": 4,
-      "events_after_filter": 3,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
       "name": "Venue: Minglewood Hall",
       "success": true,
-      "events_found": 35,
-      "events_after_filter": 35,
+      "events_found": 36,
+      "events_after_filter": 36,
       "events_filtered": 0,
       "error": null
     },
@@ -49,6 +41,14 @@
       "error": null
     },
     {
+      "name": "Venue: Overton Park Shell",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
       "name": "Venue: FedExForum",
       "success": true,
       "events_found": 2,
@@ -57,10 +57,26 @@
       "error": null
     },
     {
-      "name": "Venue: Cannon Center for the Performing Arts",
+      "name": "Venue: Hi Tone",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
+      "events_found": 29,
+      "events_after_filter": 28,
+      "events_filtered": 1,
+      "error": null
+    },
+    {
+      "name": "Venue: Graceland Soundstage",
+      "success": true,
+      "events_found": 4,
+      "events_after_filter": 3,
+      "events_filtered": 1,
+      "error": null
+    },
+    {
+      "name": "Venue: Satellite Music Hall",
+      "success": true,
+      "events_found": 24,
+      "events_after_filter": 24,
       "events_filtered": 0,
       "error": null
     },
@@ -71,14 +87,6 @@
       "events_after_filter": 0,
       "events_filtered": 0,
       "error": "0 events from Ticketmaster for this venue"
-    },
-    {
-      "name": "Venue: Satellite Music Hall",
-      "success": true,
-      "events_found": 22,
-      "events_after_filter": 22,
-      "events_filtered": 0,
-      "error": null
     },
     {
       "name": "Venue: Grind City Amphitheater",
@@ -97,7 +105,7 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: BankPlus Amphitheater at Snowden Grove",
+      "name": "Venue: Cannon Center for the Performing Arts",
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
@@ -113,23 +121,7 @@
       "error": null
     },
     {
-      "name": "Venue: Museum of Science & History (MoSH)",
-      "success": true,
-      "events_found": 10,
-      "events_after_filter": 1,
-      "events_filtered": 9,
-      "error": null
-    },
-    {
-      "name": "Venue: Hotel Pontotoc",
-      "success": false,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "Events Calendar API error: Expecting value: line 1 column 1 (char 0)"
-    },
-    {
-      "name": "Venue: Memphis Listening Lab",
+      "name": "Venue: BankPlus Amphitheater at Snowden Grove",
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
@@ -137,11 +129,11 @@
       "error": null
     },
     {
-      "name": "Venue: Nashoba",
+      "name": "Venue: Museum of Science & History (MoSH)",
       "success": true,
-      "events_found": 290,
-      "events_after_filter": 4,
-      "events_filtered": 286,
+      "events_found": 10,
+      "events_after_filter": 1,
+      "events_filtered": 9,
       "error": null
     },
     {
@@ -153,27 +145,35 @@
       "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
+      "name": "Venue: Nashoba",
+      "success": true,
+      "events_found": 290,
+      "events_after_filter": 4,
+      "events_filtered": 286,
+      "error": null
+    },
+    {
+      "name": "Venue: Memphis Listening Lab",
+      "success": true,
+      "events_found": 1,
+      "events_after_filter": 1,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Venue: Orpheum Theatre",
       "success": true,
       "events_found": 20,
-      "events_after_filter": 18,
-      "events_filtered": 2,
+      "events_after_filter": 19,
+      "events_filtered": 1,
       "error": null
     },
     {
       "name": "Venue: Flyway Brewing",
       "success": true,
       "events_found": 25,
-      "events_after_filter": 15,
-      "events_filtered": 10,
-      "error": null
-    },
-    {
-      "name": "Venue: Landers Center",
-      "success": true,
-      "events_found": 12,
-      "events_after_filter": 0,
-      "events_filtered": 12,
+      "events_after_filter": 14,
+      "events_filtered": 11,
       "error": null
     },
     {
@@ -185,18 +185,18 @@
       "error": null
     },
     {
+      "name": "Venue: Landers Center",
+      "success": true,
+      "events_found": 12,
+      "events_after_filter": 0,
+      "events_filtered": 12,
+      "error": null
+    },
+    {
       "name": "Venue: Huey's",
       "success": true,
       "events_found": 1,
       "events_after_filter": 1,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Hi Tone",
-      "success": true,
-      "events_found": 29,
-      "events_after_filter": 29,
       "events_filtered": 0,
       "error": null
     },
@@ -209,26 +209,10 @@
       "error": null
     },
     {
-      "name": "Venue: Overton Park Shell",
+      "name": "Venue: Hotel Pontotoc",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
-      "name": "Venue: Blues City Cafe",
-      "success": true,
-      "events_found": 31,
-      "events_after_filter": 17,
-      "events_filtered": 14,
-      "error": null
-    },
-    {
-      "name": "Venue: Hernando's Hideaway",
-      "success": true,
-      "events_found": 18,
-      "events_after_filter": 17,
+      "events_found": 2,
+      "events_after_filter": 1,
       "events_filtered": 1,
       "error": null
     },
@@ -241,58 +225,39 @@
       "error": null
     },
     {
+      "name": "Venue: Blues City Cafe",
+      "success": true,
+      "events_found": 31,
+      "events_after_filter": 16,
+      "events_filtered": 15,
+      "error": null
+    },
+    {
+      "name": "Venue: Hernando's Hideaway",
+      "success": true,
+      "events_found": 20,
+      "events_after_filter": 19,
+      "events_filtered": 1,
+      "error": null
+    },
+    {
       "name": "Venue: Growlers",
       "success": true,
       "events_found": 21,
-      "events_after_filter": 21,
-      "events_filtered": 0,
+      "events_after_filter": 20,
+      "events_filtered": 1,
       "error": null
     },
     {
       "name": "Database",
       "success": true,
-      "events_found": 67,
-      "events_after_filter": 67,
+      "events_found": 66,
+      "events_after_filter": 66,
       "events_filtered": 0,
       "error": null
     }
   ],
   "events": [
-    {
-      "artist": "Jacob Huffman",
-      "venue": "Blues City Cafe",
-      "date": "2026-12-15",
-      "time": "7:00 pm",
-      "source": "scraper:blues_city_cafe"
-    },
-    {
-      "artist": "THIS IS MUSIC- Dan Larsen",
-      "venue": "Flyway Brewing",
-      "date": "2026-12-15",
-      "time": "5 PM",
-      "source": "scraper:flyway_brewing"
-    },
-    {
-      "artist": "Jackson Travis w/ Abigail & The Starlings, Foxbody, Wilshire",
-      "venue": "Growlers",
-      "date": "2026-12-15",
-      "time": "7 PM",
-      "source": "scraper:growlers"
-    },
-    {
-      "artist": "Open Mic Comedy Night [small room-downstairs]",
-      "venue": "Hi Tone",
-      "date": "2026-12-15",
-      "time": null,
-      "source": "scraper:hi_tone"
-    },
-    {
-      "artist": "Listen Up Session \u2013 DMG PRESENTS: YOU DON\u2019T KNOW JACK \u2013 SUPA HENDO",
-      "venue": "Memphis Listening Lab",
-      "date": "2026-12-15",
-      "time": "6 PM",
-      "source": "scraper:memphis_listening_lab"
-    },
     {
       "artist": "Alice Hasen's \"Fiddle Christmas\"",
       "venue": "Crosstown Arts",
@@ -539,11 +504,11 @@
       "source": "artifact"
     },
     {
-      "artist": "Spence Bailey\u2019s \u201cSecond Life,\u201d with Ibex Clone, and Late Night Cardigan",
+      "artist": "Second Life Release Show: Spence Bailey, Ibex Clone, Late Night Cardigan",
       "venue": "Lamplighter Lounge",
       "date": "2026-12-19",
-      "time": "9 PM",
-      "source": "manual"
+      "time": "Doors 8 PM, Music 9 PM",
+      "source": "artifact"
     },
     {
       "artist": "The Long Play #006: D\u2019Angelo \u2013 Voodoo",
@@ -600,13 +565,6 @@
       "date": "2026-12-19",
       "time": "5 PM",
       "source": "scraper:lafayette_s_music_room"
-    },
-    {
-      "artist": "Second Life Release Show: Spence Bailey, Ibex Clone, Late Night Cardigan",
-      "venue": "Lamplighter Lounge",
-      "date": "2026-12-19",
-      "time": "Doors 8 PM, Music 9 PM",
-      "source": "artifact"
     },
     {
       "artist": "Emo Nite",
@@ -696,8 +654,8 @@
       "artist": "Drew & Ellie Holcomb's Neighborly Christmas",
       "venue": "Orpheum Theatre",
       "date": "2026-12-22",
-      "time": null,
-      "source": "scraper:orpheum_theatre"
+      "time": "7:30 PM",
+      "source": "scraper:ticketmaster"
     },
     {
       "artist": "LL Cates",
@@ -726,6 +684,41 @@
       "date": "2026-12-22",
       "time": null,
       "source": "scraper:hi_tone"
+    },
+    {
+      "artist": "Ghost Town Blues Band",
+      "venue": "Blues City Cafe",
+      "date": "2026-12-23",
+      "time": "7:00 pm",
+      "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "WINTER PARADOX",
+      "venue": "Growlers",
+      "date": "2026-12-23",
+      "time": "8 PM",
+      "source": "scraper:growlers"
+    },
+    {
+      "artist": "Things to do in Memphis when you\u2019re dead [Small Room-Downstairs]",
+      "venue": "Hi Tone",
+      "date": "2026-12-23",
+      "time": null,
+      "source": "scraper:hi_tone"
+    },
+    {
+      "artist": "Merry Melodies on Main: A Wurlitzer Holiday Celebration",
+      "venue": "Orpheum Theatre",
+      "date": "2026-12-23",
+      "time": null,
+      "source": "scraper:orpheum_theatre"
+    },
+    {
+      "artist": "Handel\u2019s Messiah",
+      "venue": "St. Paul United Methodist Church",
+      "date": "2026-12-23",
+      "time": "7:30 PM",
+      "source": "scraper:memphis_symphony_orchestra"
     }
   ]
 }
