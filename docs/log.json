@@ -1,10 +1,10 @@
 {
-  "run_timestamp": "2026-12-17T11:30:06.529809+00:00",
+  "run_timestamp": "2026-12-17T20:53:08.784817+00:00",
   "date_range": {
     "start": "2026-12-17",
     "end": "2026-12-24"
   },
-  "total_events_db": 4690,
+  "total_events_db": 4695,
   "total_active_display": 64,
   "data_store": "postgresql",
   "sources": [
@@ -25,6 +25,14 @@
       "error": "No artifacts/ folder found"
     },
     {
+      "name": "Venue: Minglewood Hall",
+      "success": true,
+      "events_found": 36,
+      "events_after_filter": 36,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Venue: Hi Tone",
       "success": true,
       "events_found": 27,
@@ -38,14 +46,6 @@
       "events_found": 349,
       "events_after_filter": 19,
       "events_filtered": 330,
-      "error": null
-    },
-    {
-      "name": "Venue: Minglewood Hall",
-      "success": true,
-      "events_found": 36,
-      "events_after_filter": 36,
-      "events_filtered": 0,
       "error": null
     },
     {
@@ -81,14 +81,6 @@
       "error": null
     },
     {
-      "name": "Venue: Grind City Amphitheater",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
       "name": "Venue: Bluesville at Horseshoe",
       "success": true,
       "events_found": 0,
@@ -97,20 +89,20 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: BankPlus Amphitheater at Snowden Grove",
+      "name": "Venue: Satellite Music Hall",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
+      "events_found": 25,
+      "events_after_filter": 25,
       "events_filtered": 0,
       "error": null
     },
     {
-      "name": "Venue: Satellite Music Hall",
+      "name": "Venue: Grind City Amphitheater",
       "success": true,
-      "events_found": 24,
-      "events_after_filter": 24,
+      "events_found": 0,
+      "events_after_filter": 0,
       "events_filtered": 0,
-      "error": null
+      "error": "0 events from Ticketmaster for this venue"
     },
     {
       "name": "Venue: Germantown Performing Arts Center",
@@ -118,6 +110,14 @@
       "events_found": 54,
       "events_after_filter": 23,
       "events_filtered": 31,
+      "error": null
+    },
+    {
+      "name": "Venue: BankPlus Amphitheater at Snowden Grove",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -129,12 +129,12 @@
       "error": null
     },
     {
-      "name": "Venue: Overton Park Shell",
+      "name": "Venue: Hotel Pontotoc",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
+      "events_found": 2,
+      "events_after_filter": 1,
+      "events_filtered": 1,
+      "error": null
     },
     {
       "name": "Venue: Nashoba",
@@ -153,18 +153,26 @@
       "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
-      "name": "Venue: Memphis Listening Lab",
+      "name": "Venue: Orpheum Theatre",
       "success": true,
-      "events_found": 1,
-      "events_after_filter": 1,
+      "events_found": 20,
+      "events_after_filter": 20,
       "events_filtered": 0,
       "error": null
     },
     {
-      "name": "Venue: Flyway Brewing",
+      "name": "Venue: Overton Park Shell",
       "success": true,
-      "events_found": 25,
-      "events_after_filter": 13,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
+      "name": "Venue: Landers Center",
+      "success": true,
+      "events_found": 12,
+      "events_after_filter": 0,
       "events_filtered": 12,
       "error": null
     },
@@ -177,23 +185,7 @@
       "error": null
     },
     {
-      "name": "Venue: Landers Center",
-      "success": true,
-      "events_found": 12,
-      "events_after_filter": 0,
-      "events_filtered": 12,
-      "error": null
-    },
-    {
-      "name": "Venue: Orpheum Theatre",
-      "success": true,
-      "events_found": 20,
-      "events_after_filter": 19,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
-      "name": "Venue: Huey's",
+      "name": "Venue: Memphis Listening Lab",
       "success": true,
       "events_found": 1,
       "events_after_filter": 1,
@@ -209,11 +201,19 @@
       "error": null
     },
     {
-      "name": "Venue: Hotel Pontotoc",
+      "name": "Venue: Huey's",
       "success": true,
-      "events_found": 2,
+      "events_found": 1,
       "events_after_filter": 1,
-      "events_filtered": 1,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Flyway Brewing",
+      "success": true,
+      "events_found": 26,
+      "events_after_filter": 14,
+      "events_filtered": 12,
       "error": null
     },
     {
@@ -235,8 +235,8 @@
     {
       "name": "Venue: Hernando's Hideaway",
       "success": true,
-      "events_found": 21,
-      "events_after_filter": 20,
+      "events_found": 23,
+      "events_after_filter": 22,
       "events_filtered": 1,
       "error": null
     },
@@ -263,7 +263,7 @@
       "venue": "Bar DKDC",
       "date": "2026-12-17",
       "time": null,
-      "source": "artifact"
+      "source": "manual"
     },
     {
       "artist": "Dale Watson Swang Thang With Twang - Christmas Edition",
