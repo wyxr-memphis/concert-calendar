@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-12-16T23:17:37.659439+00:00",
+  "run_timestamp": "2026-12-17T11:30:06.529809+00:00",
   "date_range": {
-    "start": "2026-12-16",
-    "end": "2026-12-23"
+    "start": "2026-12-17",
+    "end": "2026-12-24"
   },
-  "total_events_db": 4688,
-  "total_active_display": 69,
+  "total_events_db": 4690,
+  "total_active_display": 64,
   "data_store": "postgresql",
   "sources": [
     {
@@ -25,11 +25,19 @@
       "error": "No artifacts/ folder found"
     },
     {
-      "name": "Venue: Graceland Soundstage",
+      "name": "Venue: Hi Tone",
       "success": true,
-      "events_found": 4,
-      "events_after_filter": 3,
-      "events_filtered": 1,
+      "events_found": 27,
+      "events_after_filter": 27,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Lafayette's Music Room",
+      "success": true,
+      "events_found": 349,
+      "events_after_filter": 19,
+      "events_filtered": 330,
       "error": null
     },
     {
@@ -41,11 +49,11 @@
       "error": null
     },
     {
-      "name": "Venue: Lafayette's Music Room",
+      "name": "Venue: Graceland Soundstage",
       "success": true,
-      "events_found": 349,
-      "events_after_filter": 19,
-      "events_filtered": 330,
+      "events_found": 4,
+      "events_after_filter": 3,
+      "events_filtered": 1,
       "error": null
     },
     {
@@ -81,14 +89,6 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Satellite Music Hall",
-      "success": true,
-      "events_found": 24,
-      "events_after_filter": 24,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
       "name": "Venue: Bluesville at Horseshoe",
       "success": true,
       "events_found": 0,
@@ -105,11 +105,27 @@
       "error": null
     },
     {
+      "name": "Venue: Satellite Music Hall",
+      "success": true,
+      "events_found": 24,
+      "events_after_filter": 24,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Venue: Germantown Performing Arts Center",
       "success": true,
       "events_found": 54,
-      "events_after_filter": 24,
-      "events_filtered": 30,
+      "events_after_filter": 23,
+      "events_filtered": 31,
+      "error": null
+    },
+    {
+      "name": "Venue: Museum of Science & History (MoSH)",
+      "success": true,
+      "events_found": 9,
+      "events_after_filter": 1,
+      "events_filtered": 8,
       "error": null
     },
     {
@@ -121,35 +137,11 @@
       "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
-      "name": "Venue: Museum of Science & History (MoSH)",
-      "success": true,
-      "events_found": 10,
-      "events_after_filter": 1,
-      "events_filtered": 9,
-      "error": null
-    },
-    {
-      "name": "Venue: Memphis Listening Lab",
-      "success": true,
-      "events_found": 1,
-      "events_after_filter": 1,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
       "name": "Venue: Nashoba",
       "success": true,
       "events_found": 290,
       "events_after_filter": 4,
       "events_filtered": 286,
-      "error": null
-    },
-    {
-      "name": "Venue: Orpheum Theatre",
-      "success": true,
-      "events_found": 20,
-      "events_after_filter": 19,
-      "events_filtered": 1,
       "error": null
     },
     {
@@ -161,10 +153,18 @@
       "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
-      "name": "Venue: Landers Center",
+      "name": "Venue: Memphis Listening Lab",
       "success": true,
-      "events_found": 12,
-      "events_after_filter": 0,
+      "events_found": 1,
+      "events_after_filter": 1,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Flyway Brewing",
+      "success": true,
+      "events_found": 25,
+      "events_after_filter": 13,
       "events_filtered": 12,
       "error": null
     },
@@ -177,10 +177,18 @@
       "error": null
     },
     {
-      "name": "Venue: Hotel Pontotoc",
+      "name": "Venue: Landers Center",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 1,
+      "events_found": 12,
+      "events_after_filter": 0,
+      "events_filtered": 12,
+      "error": null
+    },
+    {
+      "name": "Venue: Orpheum Theatre",
+      "success": true,
+      "events_found": 20,
+      "events_after_filter": 19,
       "events_filtered": 1,
       "error": null
     },
@@ -201,43 +209,35 @@
       "error": null
     },
     {
-      "name": "Venue: Flyway Brewing",
+      "name": "Venue: Hotel Pontotoc",
       "success": true,
-      "events_found": 25,
-      "events_after_filter": 14,
-      "events_filtered": 11,
+      "events_found": 2,
+      "events_after_filter": 1,
+      "events_filtered": 1,
       "error": null
     },
     {
-      "name": "Venue: Hi Tone",
+      "name": "Venue: Crosstown Arts",
       "success": true,
-      "events_found": 28,
-      "events_after_filter": 28,
-      "events_filtered": 0,
+      "events_found": 21,
+      "events_after_filter": 19,
+      "events_filtered": 2,
       "error": null
     },
     {
       "name": "Venue: Blues City Cafe",
       "success": true,
       "events_found": 31,
-      "events_after_filter": 16,
-      "events_filtered": 15,
-      "error": null
-    },
-    {
-      "name": "Venue: Crosstown Arts",
-      "success": true,
-      "events_found": 22,
-      "events_after_filter": 20,
-      "events_filtered": 2,
+      "events_after_filter": 15,
+      "events_filtered": 16,
       "error": null
     },
     {
       "name": "Venue: Hernando's Hideaway",
       "success": true,
       "events_found": 21,
-      "events_after_filter": 21,
-      "events_filtered": 0,
+      "events_after_filter": 20,
+      "events_filtered": 1,
       "error": null
     },
     {
@@ -251,76 +251,13 @@
     {
       "name": "Database",
       "success": true,
-      "events_found": 69,
-      "events_after_filter": 69,
+      "events_found": 64,
+      "events_after_filter": 64,
       "events_filtered": 0,
       "error": null
     }
   ],
   "events": [
-    {
-      "artist": "Alice Hasen's \"Fiddle Christmas\"",
-      "venue": "Crosstown Arts",
-      "date": "2026-12-16",
-      "time": "7:30 PM",
-      "source": "scraper:crosstown_arts"
-    },
-    {
-      "artist": "Soundhaus",
-      "venue": "B-Side Memphis",
-      "date": "2026-12-16",
-      "time": "7:00 PM",
-      "source": "artifact"
-    },
-    {
-      "artist": "Sophie's Birthday: The Narrows",
-      "venue": "Bar DKDC",
-      "date": "2026-12-16",
-      "time": null,
-      "source": "artifact"
-    },
-    {
-      "artist": "Brad Birkedahl",
-      "venue": "Blues City Cafe",
-      "date": "2026-12-16",
-      "time": "7:00 pm",
-      "source": "scraper:blues_city_cafe"
-    },
-    {
-      "artist": "Bluegrass Jam Session",
-      "venue": "Flyway Brewing",
-      "date": "2026-12-16",
-      "time": "7 PM",
-      "source": "scraper:flyway_brewing"
-    },
-    {
-      "artist": "When You Believe: A Madonna Christmas Story",
-      "venue": "Germantown Performing Arts Center",
-      "date": "2026-12-16",
-      "time": "7:00\u202fPM",
-      "source": "scraper:germantown_performing_arts_center"
-    },
-    {
-      "artist": "Open Jam Night - NO COVER",
-      "venue": "Hernando's Hideaway",
-      "date": "2026-12-16",
-      "time": null,
-      "source": "scraper:hernando_s_hideaway"
-    },
-    {
-      "artist": "Memphis Rise Academy [Big Room-Upstairs]",
-      "venue": "Hi Tone",
-      "date": "2026-12-16",
-      "time": null,
-      "source": "scraper:hi_tone"
-    },
-    {
-      "artist": "Waking April & more [Small Room-Downstairs]",
-      "venue": "Hi Tone",
-      "date": "2026-12-16",
-      "time": null,
-      "source": "scraper:hi_tone"
-    },
     {
       "artist": "Suroor w/ Keer, DJ Superstar Sipa",
       "venue": "Bar DKDC",
@@ -740,6 +677,34 @@
       "date": "2026-12-23",
       "time": "7:30 PM",
       "source": "scraper:memphis_symphony_orchestra"
+    },
+    {
+      "artist": "Devil Train",
+      "venue": "B-Side Memphis",
+      "date": "2026-12-24",
+      "time": "9:30 PM",
+      "source": "artifact"
+    },
+    {
+      "artist": "Christmas Eve",
+      "venue": "Blues City Cafe",
+      "date": "2026-12-24",
+      "time": "11:00 am",
+      "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "Christmas with The Paiges",
+      "venue": "Lafayette's Music Room",
+      "date": "2026-12-24",
+      "time": "6 PM",
+      "source": "scraper:lafayette_s_music_room"
+    },
+    {
+      "artist": "Kevin & Bethany (Full Band)",
+      "venue": "Lafayette's Music Room",
+      "date": "2026-12-24",
+      "time": "6 PM",
+      "source": "scraper:lafayette_s_music_room"
     }
   ]
 }
