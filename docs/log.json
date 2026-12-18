@@ -1,10 +1,10 @@
 {
-  "run_timestamp": "2026-12-18T10:59:55.062418+00:00",
+  "run_timestamp": "2026-12-18T20:54:13.296858+00:00",
   "date_range": {
     "start": "2026-12-18",
     "end": "2026-12-25"
   },
-  "total_events_db": 4698,
+  "total_events_db": 4703,
   "total_active_display": 57,
   "data_store": "postgresql",
   "sources": [
@@ -25,11 +25,19 @@
       "error": "No artifacts/ folder found"
     },
     {
+      "name": "Venue: Hi Tone",
+      "success": true,
+      "events_found": 26,
+      "events_after_filter": 26,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Venue: Minglewood Hall",
       "success": true,
-      "events_found": 36,
+      "events_found": 35,
       "events_after_filter": 35,
-      "events_filtered": 1,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -57,6 +65,14 @@
       "error": null
     },
     {
+      "name": "Venue: Radians Amphitheater",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
       "name": "Venue: Cannon Center for the Performing Arts",
       "success": true,
       "events_found": 2,
@@ -65,7 +81,7 @@
       "error": null
     },
     {
-      "name": "Venue: Radians Amphitheater",
+      "name": "Venue: Grind City Amphitheater",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -79,14 +95,6 @@
       "events_after_filter": 25,
       "events_filtered": 0,
       "error": null
-    },
-    {
-      "name": "Venue: Grind City Amphitheater",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
     },
     {
       "name": "Venue: Bluesville at Horseshoe",
@@ -105,14 +113,6 @@
       "error": null
     },
     {
-      "name": "Venue: Overton Park Shell",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
       "name": "Venue: Germantown Performing Arts Center",
       "success": true,
       "events_found": 53,
@@ -126,14 +126,6 @@
       "events_found": 8,
       "events_after_filter": 1,
       "events_filtered": 7,
-      "error": null
-    },
-    {
-      "name": "Venue: Hotel Pontotoc",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 1,
-      "events_filtered": 1,
       "error": null
     },
     {
@@ -153,12 +145,20 @@
       "error": null
     },
     {
-      "name": "Venue: Flyway Brewing",
+      "name": "Venue: Overton Park Shell",
       "success": true,
-      "events_found": 26,
-      "events_after_filter": 14,
-      "events_filtered": 12,
-      "error": null
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
+      "name": "Venue: South Main Sounds",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
       "name": "Venue: Orpheum Theatre",
@@ -169,12 +169,20 @@
       "error": null
     },
     {
-      "name": "Venue: South Main Sounds",
+      "name": "Venue: Flyway Brewing",
       "success": true,
-      "events_found": 0,
+      "events_found": 26,
+      "events_after_filter": 14,
+      "events_filtered": 12,
+      "error": null
+    },
+    {
+      "name": "Venue: Society Memphis Skatepark and Coffee",
+      "success": true,
+      "events_found": 10,
       "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
+      "events_filtered": 10,
+      "error": null
     },
     {
       "name": "Venue: Landers Center",
@@ -193,11 +201,11 @@
       "error": null
     },
     {
-      "name": "Venue: Hi Tone",
+      "name": "Venue: Hotel Pontotoc",
       "success": true,
-      "events_found": 26,
-      "events_after_filter": 26,
-      "events_filtered": 0,
+      "events_found": 2,
+      "events_after_filter": 1,
+      "events_filtered": 1,
       "error": null
     },
     {
@@ -209,18 +217,10 @@
       "error": null
     },
     {
-      "name": "Venue: Society Memphis Skatepark and Coffee",
-      "success": true,
-      "events_found": 10,
-      "events_after_filter": 0,
-      "events_filtered": 10,
-      "error": null
-    },
-    {
       "name": "Venue: Crosstown Arts",
       "success": true,
-      "events_found": 21,
-      "events_after_filter": 19,
+      "events_found": 23,
+      "events_after_filter": 21,
       "events_filtered": 2,
       "error": null
     },
@@ -233,19 +233,19 @@
       "error": null
     },
     {
-      "name": "Venue: Growlers",
-      "success": true,
-      "events_found": 22,
-      "events_after_filter": 22,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
       "name": "Venue: Hernando's Hideaway",
       "success": true,
       "events_found": 23,
       "events_after_filter": 22,
       "events_filtered": 1,
+      "error": null
+    },
+    {
+      "name": "Venue: Growlers",
+      "success": true,
+      "events_found": 25,
+      "events_after_filter": 25,
+      "events_filtered": 0,
       "error": null
     },
     {
