@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-12-18T23:24:36.440962+00:00",
+  "run_timestamp": "2026-12-19T10:31:03.031329+00:00",
   "date_range": {
-    "start": "2026-12-18",
-    "end": "2026-12-25"
+    "start": "2026-12-19",
+    "end": "2026-12-26"
   },
-  "total_events_db": 4705,
-  "total_active_display": 58,
+  "total_events_db": 4706,
+  "total_active_display": 56,
   "data_store": "postgresql",
   "sources": [
     {
@@ -25,18 +25,10 @@
       "error": "No artifacts/ folder found"
     },
     {
-      "name": "Venue: Hi Tone",
-      "success": true,
-      "events_found": 26,
-      "events_after_filter": 26,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
       "name": "Venue: Minglewood Hall",
       "success": true,
-      "events_found": 35,
-      "events_after_filter": 35,
+      "events_found": 34,
+      "events_after_filter": 34,
       "events_filtered": 0,
       "error": null
     },
@@ -44,8 +36,16 @@
       "name": "Venue: Lafayette's Music Room",
       "success": true,
       "events_found": 349,
-      "events_after_filter": 18,
-      "events_filtered": 331,
+      "events_after_filter": 17,
+      "events_filtered": 332,
+      "error": null
+    },
+    {
+      "name": "Venue: Hi Tone",
+      "success": true,
+      "events_found": 24,
+      "events_after_filter": 24,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -65,7 +65,7 @@
       "error": null
     },
     {
-      "name": "Venue: Radians Amphitheater",
+      "name": "Venue: Grind City Amphitheater",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -73,7 +73,15 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Grind City Amphitheater",
+      "name": "Venue: Satellite Music Hall",
+      "success": true,
+      "events_found": 25,
+      "events_after_filter": 25,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Radians Amphitheater",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -85,14 +93,6 @@
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Satellite Music Hall",
-      "success": true,
-      "events_found": 25,
-      "events_after_filter": 25,
       "events_filtered": 0,
       "error": null
     },
@@ -113,91 +113,19 @@
       "error": null
     },
     {
+      "name": "Venue: Museum of Science & History (MoSH)",
+      "success": true,
+      "events_found": 5,
+      "events_after_filter": 0,
+      "events_filtered": 5,
+      "error": null
+    },
+    {
       "name": "Venue: Germantown Performing Arts Center",
       "success": true,
       "events_found": 52,
       "events_after_filter": 22,
       "events_filtered": 30,
-      "error": null
-    },
-    {
-      "name": "Venue: Museum of Science & History (MoSH)",
-      "success": true,
-      "events_found": 8,
-      "events_after_filter": 1,
-      "events_filtered": 7,
-      "error": null
-    },
-    {
-      "name": "Venue: Hotel Pontotoc",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 1,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
-      "name": "Venue: Nashoba",
-      "success": true,
-      "events_found": 290,
-      "events_after_filter": 4,
-      "events_filtered": 286,
-      "error": null
-    },
-    {
-      "name": "Venue: Orpheum Theatre",
-      "success": true,
-      "events_found": 20,
-      "events_after_filter": 20,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Landers Center",
-      "success": true,
-      "events_found": 12,
-      "events_after_filter": 0,
-      "events_filtered": 12,
-      "error": null
-    },
-    {
-      "name": "Venue: Memphis Listening Lab",
-      "success": true,
-      "events_found": 1,
-      "events_after_filter": 1,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: South Main Sounds",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
-      "name": "Venue: Flyway Brewing",
-      "success": true,
-      "events_found": 26,
-      "events_after_filter": 14,
-      "events_filtered": 12,
-      "error": null
-    },
-    {
-      "name": "Venue: Society Memphis Skatepark and Coffee",
-      "success": true,
-      "events_found": 10,
-      "events_after_filter": 0,
-      "events_filtered": 10,
-      "error": null
-    },
-    {
-      "name": "Venue: Huey's",
-      "success": true,
-      "events_found": 1,
-      "events_after_filter": 1,
-      "events_filtered": 0,
       "error": null
     },
     {
@@ -209,6 +137,62 @@
       "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
+      "name": "Venue: Memphis Listening Lab",
+      "success": true,
+      "events_found": 1,
+      "events_after_filter": 1,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Nashoba",
+      "success": true,
+      "events_found": 290,
+      "events_after_filter": 4,
+      "events_filtered": 286,
+      "error": null
+    },
+    {
+      "name": "Venue: Hotel Pontotoc",
+      "success": true,
+      "events_found": 1,
+      "events_after_filter": 0,
+      "events_filtered": 1,
+      "error": null
+    },
+    {
+      "name": "Venue: South Main Sounds",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
+      "name": "Venue: Landers Center",
+      "success": true,
+      "events_found": 12,
+      "events_after_filter": 0,
+      "events_filtered": 12,
+      "error": null
+    },
+    {
+      "name": "Venue: Orpheum Theatre",
+      "success": true,
+      "events_found": 20,
+      "events_after_filter": 20,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Huey's",
+      "success": true,
+      "events_found": 1,
+      "events_after_filter": 1,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Venue: Memphis Symphony Orchestra",
       "success": true,
       "events_found": 15,
@@ -217,10 +201,26 @@
       "error": null
     },
     {
+      "name": "Venue: Flyway Brewing",
+      "success": true,
+      "events_found": 26,
+      "events_after_filter": 13,
+      "events_filtered": 13,
+      "error": null
+    },
+    {
+      "name": "Venue: Society Memphis Skatepark and Coffee",
+      "success": true,
+      "events_found": 10,
+      "events_after_filter": 0,
+      "events_filtered": 10,
+      "error": null
+    },
+    {
       "name": "Venue: Crosstown Arts",
       "success": true,
-      "events_found": 24,
-      "events_after_filter": 22,
+      "events_found": 23,
+      "events_after_filter": 21,
       "events_filtered": 2,
       "error": null
     },
@@ -228,155 +228,36 @@
       "name": "Venue: Blues City Cafe",
       "success": true,
       "events_found": 31,
-      "events_after_filter": 14,
-      "events_filtered": 17,
+      "events_after_filter": 13,
+      "events_filtered": 18,
       "error": null
     },
     {
       "name": "Venue: Hernando's Hideaway",
       "success": true,
-      "events_found": 23,
-      "events_after_filter": 22,
+      "events_found": 22,
+      "events_after_filter": 21,
       "events_filtered": 1,
       "error": null
     },
     {
       "name": "Venue: Growlers",
       "success": true,
-      "events_found": 25,
-      "events_after_filter": 25,
+      "events_found": 24,
+      "events_after_filter": 24,
       "events_filtered": 0,
       "error": null
     },
     {
       "name": "Database",
       "success": true,
-      "events_found": 58,
-      "events_after_filter": 58,
+      "events_found": 56,
+      "events_after_filter": 56,
       "events_filtered": 0,
       "error": null
     }
   ],
   "events": [
-    {
-      "artist": "\"Holiday Extravaganza\": Jeff Hulett & The Hand Me Downs feat. Me & Leah: Jeff Hulett, The Hand Me Downs, Me & Leah",
-      "venue": "Crosstown Arts",
-      "date": "2026-12-18",
-      "time": null,
-      "source": "artifact"
-    },
-    {
-      "artist": "Jeff Hulett & The Hand Me Downs",
-      "venue": "Crosstown Arts",
-      "date": "2026-12-18",
-      "time": "7:30 PM",
-      "source": "submission"
-    },
-    {
-      "artist": "Cel Shade, Noir Walls, Exit_Node and LIARSSERUM, Overflow Gently, Magic Mirror",
-      "venue": "Lamplighter Lounge",
-      "date": "2026-12-18",
-      "time": "7:30 PM",
-      "source": "manual"
-    },
-    {
-      "artist": "Val Martino",
-      "venue": "B-Side Memphis",
-      "date": "2026-12-18",
-      "time": "8:00 PM",
-      "source": "artifact"
-    },
-    {
-      "artist": "Too Small w/ Jeremy & The Clones, Louise Page",
-      "venue": "Bar DKDC",
-      "date": "2026-12-18",
-      "time": "8:00",
-      "source": "artifact"
-    },
-    {
-      "artist": "Will Tucker Band",
-      "venue": "Blues City Cafe",
-      "date": "2026-12-18",
-      "time": "8:00 pm",
-      "source": "scraper:blues_city_cafe"
-    },
-    {
-      "artist": "THIS IS MUSIC - Jack Elrod",
-      "venue": "Flyway Brewing",
-      "date": "2026-12-18",
-      "time": "4 PM",
-      "source": "scraper:flyway_brewing"
-    },
-    {
-      "artist": "Yheti x Toadface \"Sleight of Sound Tour\"",
-      "venue": "Growlers",
-      "date": "2026-12-18",
-      "time": "9 PM",
-      "source": "scraper:growlers"
-    },
-    {
-      "artist": "Rodders Memphis Hot Rod Christmas Party",
-      "venue": "Hernando's Hideaway",
-      "date": "2026-12-18",
-      "time": "7 PM",
-      "source": "scraper:hernando_s_hideaway"
-    },
-    {
-      "artist": "Academy Order [Small Room-Downstairs]",
-      "venue": "Hi Tone",
-      "date": "2026-12-18",
-      "time": null,
-      "source": "scraper:hi_tone"
-    },
-    {
-      "artist": "Memphis Goth Night: Academy Order, DJ Kid Mestizo, DJ Ordo Amoris",
-      "venue": "Hi Tone",
-      "date": "2026-12-18",
-      "time": "8 PM",
-      "source": "manual"
-    },
-    {
-      "artist": "Merry Kinkmas [Big Room-Upstairs]",
-      "venue": "Hi Tone",
-      "date": "2026-12-18",
-      "time": null,
-      "source": "scraper:hi_tone"
-    },
-    {
-      "artist": "PushBack",
-      "venue": "Hotel Pontotoc",
-      "date": "2026-12-18",
-      "time": "7:30 PM",
-      "source": "scraper:hotel_pontotoc"
-    },
-    {
-      "artist": "Almost Elton John",
-      "venue": "Lafayette's Music Room",
-      "date": "2026-12-18",
-      "time": "7 PM",
-      "source": "scraper:lafayette_s_music_room"
-    },
-    {
-      "artist": "Don Trip - Live in Memphis",
-      "venue": "Minglewood Hall",
-      "date": "2026-12-18",
-      "time": "8 PM",
-      "source": "scraper:ticketmaster"
-    },
-    {
-      "artist": "Laser Rock: Holidays",
-      "venue": "Museum of Science & History (MoSH)",
-      "date": "2026-12-18",
-      "time": "7 PM",
-      "source": "scraper:museum_of_science_history_mosh"
-    },
-    {
-      "artist": "Hammy Holidays: The Sissy Dicks, DJ Amy from Finance, Bela d'Ball, Goldie Dee Collins",
-      "venue": "Pumping Station",
-      "date": "2026-12-18",
-      "time": "8:00 PM til Late",
-      "source": "artifact"
-    },
     {
       "artist": "Night of the Sagittarius: DJ Larry, Digitech, Frank Marcel, DJ Monstera",
       "venue": "Bar DKDC",
@@ -663,6 +544,111 @@
       "date": "2026-12-25",
       "time": null,
       "source": "artifact"
+    },
+    {
+      "artist": "David Brookings and the Average Lookings",
+      "venue": "B-Side Memphis",
+      "date": "2026-12-26",
+      "time": null,
+      "source": "manual"
+    },
+    {
+      "artist": "Noisy Cats Are We",
+      "venue": "B-Side Memphis",
+      "date": "2026-12-26",
+      "time": "8:00 PM",
+      "source": "artifact"
+    },
+    {
+      "artist": "Sonidero G\u00f3tico: Kid Mestizo, Mala Leche",
+      "venue": "Bar DKDC",
+      "date": "2026-12-26",
+      "time": null,
+      "source": "artifact"
+    },
+    {
+      "artist": "Alex Chilton\u2019s birthday Bash with Turnt, Van Duren, and Sophie Chertow",
+      "venue": "Lamplighter Lounge",
+      "date": "2026-12-26",
+      "time": "8:07 PM",
+      "source": "manual"
+    },
+    {
+      "artist": "Jacob Huffman",
+      "venue": "Blues City Cafe",
+      "date": "2026-12-26",
+      "time": "8:00 pm",
+      "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "THIS IS MUSIC - Punk Rock SHOW!!!",
+      "venue": "Flyway Brewing",
+      "date": "2026-12-26",
+      "time": "7 PM",
+      "source": "scraper:flyway_brewing"
+    },
+    {
+      "artist": "THIS IS MUSIC- Harris & Fitz",
+      "venue": "Flyway Brewing",
+      "date": "2026-12-26",
+      "time": "4 PM",
+      "source": "scraper:flyway_brewing"
+    },
+    {
+      "artist": "Kairo\u2019s Day After Christmas",
+      "venue": "Growlers",
+      "date": "2026-12-26",
+      "time": "9 PM",
+      "source": "scraper:growlers"
+    },
+    {
+      "artist": "CREEDMAS [Small Room-Downstairs]",
+      "venue": "Hi Tone",
+      "date": "2026-12-26",
+      "time": null,
+      "source": "scraper:hi_tone"
+    },
+    {
+      "artist": "Freedman\u2019s [Small Room-Downstairs]",
+      "venue": "Hi Tone",
+      "date": "2026-12-26",
+      "time": null,
+      "source": "scraper:hi_tone"
+    },
+    {
+      "artist": "Baunie & Soul",
+      "venue": "Lafayette's Music Room",
+      "date": "2026-12-26",
+      "time": "5 PM",
+      "source": "scraper:lafayette_s_music_room"
+    },
+    {
+      "artist": "Pulse",
+      "venue": "Lafayette's Music Room",
+      "date": "2026-12-26",
+      "time": "8 PM",
+      "source": "scraper:lafayette_s_music_room"
+    },
+    {
+      "artist": "FreeWorld",
+      "venue": "Nashoba",
+      "date": "2026-12-26",
+      "time": "8 PM",
+      "source": "scraper:nashoba"
+    },
+    {
+      "artist": "Live Nation Presents Mannheim Steamroller by Chip Davis",
+      "venue": "Orpheum Theatre",
+      "date": "2026-12-26",
+      "time": null,
+      "source": "scraper:orpheum_theatre"
+    },
+    {
+      "artist": "Mannheim Steamroller",
+      "venue": "Orpheum Theatre",
+      "date": "2026-12-26",
+      "time": "3 PM",
+      "source": "scraper:ticketmaster"
     }
   ]
 }
