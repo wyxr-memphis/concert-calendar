@@ -1,5 +1,5 @@
 {
-  "run_timestamp": "2026-12-20T10:39:13.278721+00:00",
+  "run_timestamp": "2026-12-20T20:23:10.996480+00:00",
   "date_range": {
     "start": "2026-12-20",
     "end": "2026-12-27"
@@ -25,19 +25,11 @@
       "error": "No artifacts/ folder found"
     },
     {
-      "name": "Venue: Lafayette's Music Room",
+      "name": "Venue: Hi Tone",
       "success": true,
-      "events_found": 349,
-      "events_after_filter": 15,
-      "events_filtered": 334,
-      "error": null
-    },
-    {
-      "name": "Venue: Graceland Soundstage",
-      "success": true,
-      "events_found": 4,
-      "events_after_filter": 3,
-      "events_filtered": 1,
+      "events_found": 25,
+      "events_after_filter": 25,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -49,27 +41,19 @@
       "error": null
     },
     {
-      "name": "Venue: FedExForum",
+      "name": "Venue: Graceland Soundstage",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
-      "events_filtered": 0,
+      "events_found": 4,
+      "events_after_filter": 3,
+      "events_filtered": 1,
       "error": null
     },
     {
-      "name": "Venue: Hi Tone",
+      "name": "Venue: Lafayette's Music Room",
       "success": true,
-      "events_found": 25,
-      "events_after_filter": 25,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Cannon Center for the Performing Arts",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
-      "events_filtered": 0,
+      "events_found": 349,
+      "events_after_filter": 15,
+      "events_filtered": 334,
       "error": null
     },
     {
@@ -81,12 +65,20 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Overton Park Shell",
+      "name": "Venue: Cannon Center for the Performing Arts",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
+      "events_found": 2,
+      "events_after_filter": 2,
       "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
+      "error": null
+    },
+    {
+      "name": "Venue: FedExForum",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
+      "error": null
     },
     {
       "name": "Venue: Satellite Music Hall",
@@ -105,19 +97,27 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Bluesville at Horseshoe",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
       "name": "Venue: BankPlus Amphitheater at Snowden Grove",
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
       "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Overton Park Shell",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
+      "name": "Venue: Germantown Performing Arts Center",
+      "success": true,
+      "events_found": 52,
+      "events_after_filter": 22,
+      "events_filtered": 30,
       "error": null
     },
     {
@@ -129,22 +129,6 @@
       "error": null
     },
     {
-      "name": "Venue: Germantown Performing Arts Center",
-      "success": true,
-      "events_found": 52,
-      "events_after_filter": 22,
-      "events_filtered": 30,
-      "error": null
-    },
-    {
-      "name": "Venue: Nashoba",
-      "success": true,
-      "events_found": 290,
-      "events_after_filter": 4,
-      "events_filtered": 286,
-      "error": null
-    },
-    {
       "name": "Venue: Hotel Pontotoc",
       "success": true,
       "events_found": 0,
@@ -153,11 +137,11 @@
       "error": "0 events returned \u2014 Events Calendar API may have moved"
     },
     {
-      "name": "Venue: Flyway Brewing",
+      "name": "Venue: Nashoba",
       "success": true,
-      "events_found": 26,
-      "events_after_filter": 12,
-      "events_filtered": 14,
+      "events_found": 290,
+      "events_after_filter": 4,
+      "events_filtered": 286,
       "error": null
     },
     {
@@ -169,12 +153,12 @@
       "error": "0 events returned \u2014 Events Calendar API may have moved"
     },
     {
-      "name": "Venue: Landers Center",
+      "name": "Venue: South Main Sounds",
       "success": true,
-      "events_found": 12,
+      "events_found": 0,
       "events_after_filter": 0,
-      "events_filtered": 12,
-      "error": null
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
       "name": "Venue: Orpheum Theatre",
@@ -182,6 +166,14 @@
       "events_found": 20,
       "events_after_filter": 20,
       "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Flyway Brewing",
+      "success": true,
+      "events_found": 26,
+      "events_after_filter": 12,
+      "events_filtered": 14,
       "error": null
     },
     {
@@ -193,19 +185,11 @@
       "error": null
     },
     {
-      "name": "Venue: South Main Sounds",
+      "name": "Venue: Landers Center",
       "success": true,
-      "events_found": 0,
+      "events_found": 12,
       "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
-      "name": "Venue: Huey's",
-      "success": true,
-      "events_found": 1,
-      "events_after_filter": 1,
-      "events_filtered": 0,
+      "events_filtered": 12,
       "error": null
     },
     {
@@ -217,12 +201,20 @@
       "error": null
     },
     {
-      "name": "Venue: Blues City Cafe",
+      "name": "Venue: Huey's",
       "success": true,
-      "events_found": 31,
-      "events_after_filter": 12,
-      "events_filtered": 19,
+      "events_found": 1,
+      "events_after_filter": 1,
+      "events_filtered": 0,
       "error": null
+    },
+    {
+      "name": "Venue: Bluesville at Horseshoe",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
     },
     {
       "name": "Venue: Crosstown Arts",
@@ -233,11 +225,11 @@
       "error": null
     },
     {
-      "name": "Venue: Hernando's Hideaway",
+      "name": "Venue: Blues City Cafe",
       "success": true,
-      "events_found": 22,
-      "events_after_filter": 20,
-      "events_filtered": 2,
+      "events_found": 31,
+      "events_after_filter": 12,
+      "events_filtered": 19,
       "error": null
     },
     {
@@ -246,6 +238,14 @@
       "events_found": 23,
       "events_after_filter": 23,
       "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Hernando's Hideaway",
+      "success": true,
+      "events_found": 22,
+      "events_after_filter": 20,
+      "events_filtered": 2,
       "error": null
     },
     {
