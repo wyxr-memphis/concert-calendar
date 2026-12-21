@@ -1,5 +1,5 @@
 {
-  "run_timestamp": "2026-12-21T12:45:32.857408+00:00",
+  "run_timestamp": "2026-12-21T13:53:38.954567+00:00",
   "date_range": {
     "start": "2026-12-21",
     "end": "2026-12-28"
@@ -25,14 +25,6 @@
       "error": "No artifacts/ folder found"
     },
     {
-      "name": "Venue: Minglewood Hall",
-      "success": true,
-      "events_found": 33,
-      "events_after_filter": 32,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
       "name": "Venue: Graceland Soundstage",
       "success": true,
       "events_found": 4,
@@ -41,20 +33,12 @@
       "error": null
     },
     {
-      "name": "Venue: Hi Tone",
+      "name": "Venue: Minglewood Hall",
       "success": true,
-      "events_found": 24,
-      "events_after_filter": 24,
-      "events_filtered": 0,
+      "events_found": 33,
+      "events_after_filter": 32,
+      "events_filtered": 1,
       "error": null
-    },
-    {
-      "name": "Venue: Overton Park Shell",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
       "name": "Venue: Lafayette's Music Room",
@@ -73,20 +57,12 @@
       "error": null
     },
     {
-      "name": "Venue: Bluesville at Horseshoe",
+      "name": "Venue: Overton Park Shell",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
       "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
-      "name": "Venue: Grind City Amphitheater",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
+      "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
       "name": "Venue: Radians Amphitheater",
@@ -105,26 +81,34 @@
       "error": null
     },
     {
-      "name": "Venue: BankPlus Amphitheater at Snowden Grove",
+      "name": "Venue: Bluesville at Horseshoe",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
+      "events_found": 0,
+      "events_after_filter": 0,
       "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Germantown Performing Arts Center",
-      "success": true,
-      "events_found": 52,
-      "events_after_filter": 22,
-      "events_filtered": 30,
-      "error": null
+      "error": "0 events from Ticketmaster for this venue"
     },
     {
       "name": "Venue: Satellite Music Hall",
       "success": true,
       "events_found": 25,
       "events_after_filter": 25,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Grind City Amphitheater",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
+      "name": "Venue: BankPlus Amphitheater at Snowden Grove",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
       "events_filtered": 0,
       "error": null
     },
@@ -137,12 +121,20 @@
       "error": null
     },
     {
-      "name": "Venue: South Main Sounds",
-      "success": true,
+      "name": "Venue: Hotel Pontotoc",
+      "success": false,
       "events_found": 0,
       "events_after_filter": 0,
       "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
+      "error": "Events Calendar API error: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "name": "Venue: Germantown Performing Arts Center",
+      "success": true,
+      "events_found": 52,
+      "events_after_filter": 22,
+      "events_filtered": 30,
+      "error": null
     },
     {
       "name": "Venue: Nashoba",
@@ -161,12 +153,12 @@
       "error": "0 events returned \u2014 Events Calendar API may have moved"
     },
     {
-      "name": "Venue: Orpheum Theatre",
+      "name": "Venue: South Main Sounds",
       "success": true,
-      "events_found": 20,
-      "events_after_filter": 20,
+      "events_found": 0,
+      "events_after_filter": 0,
       "events_filtered": 0,
-      "error": null
+      "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
       "name": "Venue: Flyway Brewing",
@@ -174,6 +166,22 @@
       "events_found": 26,
       "events_after_filter": 11,
       "events_filtered": 15,
+      "error": null
+    },
+    {
+      "name": "Venue: Society Memphis Skatepark and Coffee",
+      "success": true,
+      "events_found": 10,
+      "events_after_filter": 0,
+      "events_filtered": 10,
+      "error": null
+    },
+    {
+      "name": "Venue: Orpheum Theatre",
+      "success": true,
+      "events_found": 20,
+      "events_after_filter": 20,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -193,22 +201,6 @@
       "error": "0 events from SiteWrench API"
     },
     {
-      "name": "Venue: Society Memphis Skatepark and Coffee",
-      "success": true,
-      "events_found": 10,
-      "events_after_filter": 0,
-      "events_filtered": 10,
-      "error": null
-    },
-    {
-      "name": "Venue: Hotel Pontotoc",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events returned \u2014 Events Calendar API may have moved"
-    },
-    {
       "name": "Venue: Memphis Symphony Orchestra",
       "success": true,
       "events_found": 15,
@@ -217,11 +209,11 @@
       "error": null
     },
     {
-      "name": "Venue: Crosstown Arts",
+      "name": "Venue: Hi Tone",
       "success": true,
       "events_found": 24,
-      "events_after_filter": 22,
-      "events_filtered": 2,
+      "events_after_filter": 24,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -230,6 +222,14 @@
       "events_found": 31,
       "events_after_filter": 11,
       "events_filtered": 20,
+      "error": null
+    },
+    {
+      "name": "Venue: Crosstown Arts",
+      "success": true,
+      "events_found": 24,
+      "events_after_filter": 22,
+      "events_filtered": 2,
       "error": null
     },
     {
@@ -339,7 +339,7 @@
       "artist": "As We Near the Exit: Outside Source, Ben Callicott, Old News, Digital Tech",
       "venue": "Memphis Print Shop",
       "date": "2026-12-23",
-      "time": "Doors 8:30 PM, Music at 9 PM",
+      "time": "9 PM",
       "source": "artifact"
     },
     {
@@ -409,7 +409,7 @@
       "artist": "Sonidero G\u00f3tico: Kid Mestizo, Mala Leche",
       "venue": "Bar DKDC",
       "date": "2026-12-26",
-      "time": null,
+      "time": "9 PM",
       "source": "artifact"
     },
     {
