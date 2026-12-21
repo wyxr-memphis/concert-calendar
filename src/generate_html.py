@@ -11,6 +11,7 @@ from .time_format import (
     DEFAULT_DURATION_HOURS,
     parse_start_time,
     strftime_nopad,
+    tidy_start_time,
 )
 
 SITE_BASE = "https://concert-calendar.wyxr.org"
@@ -616,17 +617,19 @@ def _time_cell(raw) -> str:
     """A start time typeset for the tabular time column.
 
     "7:30 PM" becomes 7:30 with a small pm and ":00" is dropped, as on the home
-    page (``timeCell`` in docs/index.html). Presentation only: anything that is
-    not a plain clock time ("Doors 7, Show 8", "Late") is shown exactly as
+    page (``timeCell`` in docs/index.html). Long text is read by
+    ``time_format.tidy_start_time`` first, so "Doors 8:30 PM, Music at 9 PM"
+    shows 9 pm and "4-6pm" shows 4 pm; a short word ("Late") is shown as
     written, escaped. Turning a time into a value still happens in one place,
     ``time_format.parse_start_time``.
     """
-    text = (raw or "").replace("\u202f", " ").replace("\u00a0", " ").strip()
-    if not text:
-        return '<span class="row-time"></span>'
-    m = _CLOCK_RE.fullmatch(text)
+    t = tidy_start_time(raw)
+    clock = t.start or t.doors
+    m = _CLOCK_RE.fullmatch(clock) if clock else None
     if not m:
-        return f'<span class="row-time row-time--words">{_esc(text)}</span>'
+        if t.label:
+            return f'<span class="row-time row-time--words">{_esc(t.label)}</span>'
+        return '<span class="row-time"></span>'
     minutes = f":{m.group(2)}" if m.group(2) and m.group(2) != "00" else ""
     # m.group(1) and (2) are \d only, and (3) is a letter: nothing to escape.
     return (

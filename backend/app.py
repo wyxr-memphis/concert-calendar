@@ -107,7 +107,7 @@ from backend.db import (
     health_submissions,
     health_ticketmaster,
 )
-from src.time_format import format_event_time, format_time_of_day, strftime_nopad
+from src.time_format import format_event_time, format_time_of_day, split_start_time, strftime_nopad
 from backend.auth import (
     ADMIN_PASSWORD,
     SECRET_KEY_IS_EPHEMERAL,
@@ -2231,7 +2231,12 @@ def _process_slack_image(file_id: str, channel_id: str):
                 "is_featured": False,
             }
             if e.time:
-                d["start_time"] = e.time
+                # "Doors 8 PM, Show 9 PM" off a flyer is stored as start
+                # "9 PM" plus doors "8 PM" (time_format.split_start_time).
+                start, doors = split_start_time(e.time)
+                d["start_time"] = start
+                if doors:
+                    d["doors_time"] = doors
             if hosted_url:
                 d["image_url"] = hosted_url
             if e.lineup:

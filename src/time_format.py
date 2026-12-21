@@ -82,47 +82,215 @@ DEFAULT_START_HOUR = 20
 DEFAULT_DURATION_HOURS = 3
 
 
+_TIME_TOKEN = re.compile(
+    r"(?<![\d:])(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*(a\.?\s?m\.?|p\.?\s?m\.?)?(?!\d)",
+    re.IGNORECASE,
+)
+# Words that say a time is NOT when the music starts.
+_PRE_LABEL = re.compile(r"\b(doors?|sign[\s-]?ups?)\b", re.IGNORECASE)
+# Words that say a time IS when the music starts.
+_MAIN_LABEL = re.compile(
+    r"\b(show|music|bands?|performances?|mic|sets?|starts?|concert|live)\b", re.IGNORECASE
+)
+# "7 PM (doors)" / "6 PM doors": a label written after the time.
+_PRE_SUFFIX = re.compile(r"^\s*\(?\s*doors?(?:\s+open)?\s*\)?\s*(?:$|[,;|])", re.IGNORECASE)
+_RANGE_JOIN = re.compile(r"^\s*(?:-|\u2013|\u2014|to|til+|until|thru|through)\s*$", re.IGNORECASE)
+_RANGE_OPEN_END = re.compile(
+    r"^\s*(?:-|\u2013|\u2014|to|til+|until)\s*(late|close)\b", re.IGNORECASE
+)
+_SEPARATORS = ",;|(/"
+_SHORT_WORDS_MAX = 12
+
+
+class TidyTime(tuple):
+    """What a free-text start time says, split into parts.
+
+    ``start``  the one clock time to show for the show ("9 PM"), or None
+    ``doors``  doors time ("8:30 PM"), or None
+    ``until``  end of a range ("6 PM", "late", "close"), or None
+    ``label``  a short word written instead of a time ("Late", "Early")
+    ``note``   anything else worth keeping ("Sign-up 7:30 PM", "Doors at dusk")
+    ``start_hm`` / ``doors_hm``  (hour, minute) on a 24-hour clock
+    """
+
+    __slots__ = ()
+    _fields = ("start", "doors", "until", "label", "note", "start_hm", "doors_hm")
+
+    def __new__(cls, start=None, doors=None, until=None, label=None, note=None,
+                start_hm=None, doors_hm=None):
+        return tuple.__new__(cls, (start, doors, until, label, note, start_hm, doors_hm))
+
+    start = property(lambda self: self[0])
+    doors = property(lambda self: self[1])
+    until = property(lambda self: self[2])
+    label = property(lambda self: self[3])
+    note = property(lambda self: self[4])
+    start_hm = property(lambda self: self[5])
+    doors_hm = property(lambda self: self[6])
+
+
+def _clock(hour: int, minute: int) -> str:
+    meridiem = "AM" if hour < 12 else "PM"
+    h12 = hour % 12 or 12
+    return f"{h12} {meridiem}" if minute == 0 else f"{h12}:{minute:02d} {meridiem}"
+
+
+def _to_24(hour, meridiem):
+    if meridiem == "am":
+        return 0 if hour == 12 else hour
+    if meridiem == "pm":
+        return hour if hour == 12 else hour + 12
+    # No meridiem: a bare number on a concert listing is the evening.
+    return hour + 12 if hour < 12 else hour
+
+
+def tidy_start_time(value) -> TidyTime:
+    """Read a free-text start time into one clean show time plus its extras.
+
+    Scrapers, flyer reads and community submissions hand us text like
+    "Doors 8:30 PM, Music at 9 PM", "4-6pm", "8 PM (Doors 7:30 PM)" or
+    "9 PM - Late". The calendar shows one short time per row, so:
+
+    - when doors and the music are both given, the music/show time wins and
+      the doors time is kept as ``doors``;
+    - a range starts at its first time ("4-6pm" is 4 PM, ending 6 PM), and a
+      start written without am/pm takes the end's ("4-6pm") unless that would
+      put the start after the end ("11-2pm" is 11 AM);
+    - a lone doors time ("Doors @ 7", "7 PM (doors)") is kept as ``doors``
+      with no ``start``;
+    - a time with no am/pm is the evening, as ``parse_start_time`` always has.
+
+    Mirrors ``_tidyStartTime`` in ``docs/index.html``; keep the two in step.
+    """
+    if not value:
+        return TidyTime()
+    text = str(value).replace("\u202f", " ").replace("\u00a0", " ").strip()
+    if not text:
+        return TidyTime()
+
+    tokens = []
+    for m in _TIME_TOKEN.finditer(text):
+        hour = int(m.group(1))
+        minute = int(m.group(2) or 0)
+        mer = (m.group(3) or "").lower().replace(".", "").replace(" ", "") or None
+        if minute > 59 or hour > 23 or (mer and not 1 <= hour <= 12):
+            continue
+        tokens.append({"h": hour, "m": minute, "mer": mer, "s": m.start(), "e": m.end(),
+                       "kind": None, "end_of": None, "range_end": None, "open_end": None})
+
+    if not tokens:
+        words = text.strip(" .")
+        if words and len(words) <= _SHORT_WORDS_MAX:
+            return TidyTime(label=words[0].upper() + words[1:])
+        return TidyTime(note=text)
+
+    # Labels and ranges.
+    for i, tok in enumerate(tokens):
+        prev_end = tokens[i - 1]["e"] if i else 0
+        before = text[prev_end:tok["s"]]
+        cut = max(before.rfind(c) for c in _SEPARATORS)
+        lead = before[cut + 1:] if cut >= 0 else before
+        nxt = tokens[i + 1] if i + 1 < len(tokens) else None
+        after = text[tok["e"]:nxt["s"] if nxt else len(text)]
+
+        if i and tokens[i - 1]["range_end"] is tok:
+            continue
+        pre = _PRE_LABEL.search(lead)
+        if pre:
+            tok["kind"] = "signup" if pre.group(1).lower().startswith("sign") else "doors"
+        elif _MAIN_LABEL.search(lead):
+            tok["kind"] = "main"
+        elif _PRE_SUFFIX.match(text[tok["e"]:]):
+            tok["kind"] = "doors"
+
+        if nxt is not None and _RANGE_JOIN.match(after):
+            tok["range_end"] = nxt
+            nxt["end_of"] = tok
+        else:
+            open_end = _RANGE_OPEN_END.match(after)
+            if open_end:
+                tok["open_end"] = open_end.group(1).lower()
+
+    # Hours on a 24-hour clock.
+    for tok in tokens:
+        if tok["end_of"] is not None:
+            continue
+        end = tok["range_end"]
+        mer = tok["mer"]
+        if mer is None and end is not None and end["mer"]:
+            mer = end["mer"]
+            start24 = _to_24(tok["h"], mer)
+            end24 = _to_24(end["h"], end["mer"])
+            if start24 * 60 + tok["m"] > end24 * 60 + end["m"]:
+                mer = "am" if mer == "pm" else "pm"
+        tok["h24"] = _to_24(tok["h"], mer)
+        if end is not None:
+            e24 = _to_24(end["h"], end["mer"])
+            if end["mer"] is None and e24 * 60 + end["m"] <= tok["h24"] * 60 + tok["m"]:
+                e24 = (e24 + 12) % 24
+            end["h24"] = e24
+
+    heads = [t for t in tokens if t["end_of"] is None]
+    main = next((t for t in heads if t["kind"] == "main"), None) \
+        or next((t for t in heads if t["kind"] is None), None)
+    doors = next((t for t in heads if t["kind"] == "doors"), None)
+    signup = next((t for t in heads if t["kind"] == "signup"), None)
+
+    start = _clock(main["h24"], main["m"]) if main else None
+    until = None
+    if main is not None:
+        if main["range_end"] is not None:
+            until = _clock(main["range_end"]["h24"], main["range_end"]["m"])
+        elif main["open_end"]:
+            until = main["open_end"]
+    note = f"Sign-up {_clock(signup['h24'], signup['m'])}" if signup else None
+    return TidyTime(
+        start=start,
+        doors=_clock(doors["h24"], doors["m"]) if doors else None,
+        until=until,
+        note=note,
+        start_hm=(main["h24"], main["m"]) if main else None,
+        doors_hm=(doors["h24"], doors["m"]) if doors else None,
+    )
+
+
+def split_start_time(start_time, doors_time=None):
+    """The (start_time, doors_time) to store for an incoming listing.
+
+    Only rewrites what is unambiguous: a doors time and a show time written
+    together ("Doors 8:30 PM, Music at 9 PM") become start "9 PM" and doors
+    "8:30 PM", and a 24-hour clock ("13:00:00") becomes "1 PM". Ranges and
+    words are stored as written; the page tidies those when it shows them, so
+    nothing a listing said is thrown away. An existing doors_time is kept.
+    """
+    if not start_time:
+        return start_time, doors_time
+    raw = str(start_time).strip()
+    t = tidy_start_time(raw)
+    if t.start and t.doors:
+        return t.start, doors_time or t.doors
+    if t.start and re.fullmatch(r"\d{1,2}:\d{2}:\d{2}", raw):
+        return t.start, doors_time
+    return start_time, doors_time
+
+
 def parse_start_time(value):
     """Best-effort "7:30 PM" -> (19, 30). Falls back to the default hour.
 
-    Tolerant of the shapes that actually appear in the database: narrow
-    no-break spaces, ranges like "6:30 PM - 8:30 PM" (the start wins) and bare
-    hours. A bad parse must never move a show to the wrong day, so anything
-    that does not yield a valid hour returns the default rather than guessing.
+    Reads the time through ``tidy_start_time``, so a range starts at its first
+    time ("4-6pm" is 16:00), a listing with doors and a show time is the show
+    time, and a lone doors time is the doors time. A bad parse must never move
+    a show to the wrong day, so anything that does not yield a valid hour
+    returns the default rather than guessing.
 
     Mirrors ``_parseEventStartTime`` in ``docs/index.html``; keep the two in
     step, including the "a bare number on a concert listing is the evening"
     rule.
     """
-    if not value:
-        return DEFAULT_START_HOUR, 0
-
-    text = str(value).replace("\u202f", " ").replace("\u00a0", " ").strip().lower()
-
-    m = re.search(r"(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)", text)
-    if m:
-        hour = int(m.group(1))
-        minute = int(m.group(2) or 0)
-        meridiem = m.group(3).replace(".", "")
-        if meridiem == "am":
-            if hour == 12:
-                hour = 0
-        else:
-            if hour != 12:
-                hour += 12
-        if 0 <= hour < 24 and 0 <= minute < 60:
-            return hour, minute
-        return DEFAULT_START_HOUR, 0
-
-    m = re.search(r"(\d{1,2})(?::(\d{2}))?", text)
-    if m:
-        hour = int(m.group(1))
-        minute = int(m.group(2) or 0)
-        if hour < 12:
-            hour += 12
-        if 0 <= hour < 24 and 0 <= minute < 60:
-            return hour, minute
-
+    t = tidy_start_time(value)
+    hm = t.start_hm or t.doors_hm
+    if hm:
+        return hm
     return DEFAULT_START_HOUR, 0
 
 

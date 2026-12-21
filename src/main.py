@@ -33,7 +33,7 @@ from src.generate_rss import generate_rss, generate_picks_rss, is_wyxr_pick
 from src.generate_ics import generate_ics
 from src.generate_sitemap import generate_sitemap, ROBOTS_TXT
 from src.config import START_DATE, END_DATE, normalize_venue_name
-from src.time_format import strftime_nopad
+from src.time_format import split_start_time, strftime_nopad
 from src.sources.events_json import (
     EVENTS_JSON_PATH,
     load_events_json,
@@ -289,6 +289,12 @@ def _save_events_to_db(merged: List[dict], run_timestamp: datetime) -> dict:
             # the key the row will be stored under.
             key = _normalized_key(title, venue, date_str)
 
+            # "Doors 8:30 PM, Music at 9 PM" is stored as start "9 PM" plus
+            # doors "8:30 PM", so the page has one short time to show. Ranges
+            # and words are kept as written (time_format.split_start_time).
+            start_time, doors_time = split_start_time(
+                entry.get("start_time"), entry.get("doors_time"))
+
             # Each row is written inside its own SAVEPOINT. Without this, a single
             # failing row — e.g. a dedup_key unique-violation surfaced when a
             # concurrent build races the ON CONFLICT arbiter — poisons the whole
@@ -316,6 +322,7 @@ def _save_events_to_db(merged: List[dict], run_timestamp: datetime) -> dict:
                             title = COALESCE(%s, title),
                             venue = COALESCE(%s, venue),
                             start_time = COALESCE(%s, start_time),
+                            doors_time = COALESCE(doors_time, %s),
                             ticket_url = COALESCE(%s, ticket_url),
                             image_url = COALESCE(image_url, %s),
                             source = COALESCE(%s, source),
@@ -326,7 +333,8 @@ def _save_events_to_db(merged: List[dict], run_timestamp: datetime) -> dict:
                         (
                             title,
                             venue,
-                            entry.get("start_time"),
+                            start_time,
+                            doors_time,
                             entry.get("ticket_url"),
                             entry.get("image_url"),
                             incoming_source,
@@ -342,14 +350,16 @@ def _save_events_to_db(merged: List[dict], run_timestamp: datetime) -> dict:
                     # a structural backstop: even if db_key_to_row missed a row,
                     # the DB refuses to create a duplicate active event.
                     cur.execute(
-                        """INSERT INTO events (title, venue, date, start_time, ticket_url,
-                           image_url, source, neighborhood, is_featured, is_active, dedup_key)
-                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                        """INSERT INTO events (title, venue, date, start_time, doors_time,
+                           ticket_url, image_url, source, neighborhood, is_featured,
+                           is_active, dedup_key)
+                        VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                         ON CONFLICT (dedup_key) WHERE is_active DO NOTHING
                         RETURNING id""",
                         (
                             title, venue, date_str,
-                            entry.get("start_time"),
+                            start_time,
+                            doors_time,
                             entry.get("ticket_url"),
                             entry.get("image_url"),
                             incoming_source,
