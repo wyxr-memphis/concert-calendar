@@ -180,6 +180,16 @@ python scripts/backfill_dedup_key.py --create-index
   reads a bare `7:30` as the evening, correct for a scraped flyer and wrong for a form field
   where `07:30` is the morning. Used by the Slack submission notification, the event created
   on approve, and (as `formatTime`) the admin Edit & Approve link.
+- **Free-text start times are read by `time_format.tidy_start_time`** (mirrored by
+  `_tidyStartTime` in `docs/index.html`; change both or neither). It splits text like
+  "Doors 8:30 PM, Music at 9 PM" or "4-6pm" into one show time plus doors, end and a note.
+  Rules: the show/music time beats the doors time; a range starts at its first time and takes
+  the end's am/pm unless that puts it after the end ("11-2pm" is 11 AM); a lone doors time is
+  kept as doors. On the way in, `split_start_time` stores doors+show listings as
+  `start_time` + `doors_time` (fill-only for doors) and 24-hour clocks as "1 PM"; ranges and
+  words are stored as written and tidied only when shown. **Why (2026-12-21):** a flyer read
+  of "Doors 8:30 PM, Music at 9 PM" rendered as a six-line column in the time slot, and
+  "4-6pm" sorted and exported as 6 PM.
 - **`start_time` is parsed in exactly one place: `time_format.parse_start_time`.** The ICS
   feed, the `/e/<id>` page and `thisweek.html` all call it, and `_parseEventStartTime` in
   `docs/index.html` mirrors it. `DEFAULT_START_HOUR` (20) and `DEFAULT_DURATION_HOURS` (3)

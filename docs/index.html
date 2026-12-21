@@ -779,7 +779,8 @@
             cursor: pointer;
             transition: background-color var(--t-fast) ease-out;
         }
-        .day-list > .event-row:last-child, .day-list > .venue-group:last-child { border-bottom: 0; }
+        .day-list > .event-row:last-child, .day-list > .venue-group:last-child,
+        .day-list > .time-group:last-child { border-bottom: 0; }
         [data-event-id]:hover { background: var(--surface); }
         [data-event-id]:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: var(--r-s); }
         .row-time {
@@ -800,6 +801,17 @@
             letter-spacing: 0.04em;
             text-transform: uppercase;
         }
+        /* A lone doors time: the clock, then a small "doors" under it. */
+        .row-time-sub {
+            display: block;
+            font-size: 0.625rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-soft);
+        }
+        /* Doors, end time and other extras: one small line under the venue. */
+        .row-extra { font-size: 0.75rem; line-height: 1.35; color: var(--text-soft); }
         .row-time--words {
             font-size: 0.6875rem;
             font-weight: 600;
@@ -844,6 +856,26 @@
            last act. Same venue at different times is separate ordinary rows. */
         .venue-group { border-bottom: 1px solid var(--rule); }
         .venue-artists .event-row { min-height: var(--tap); padding-block: var(--s-2); border-bottom: 0; }
+
+        /* Shows that start at the same time: the time once on the first row,
+           and a thin rail in the gutter beside the time column running down
+           the rest, so a run of 8 PM shows reads as one group. Rules between
+           the rows stay; the rail is the only addition. */
+        .time-group { position: relative; border-bottom: 1px solid var(--rule); }
+        .time-group-list > .event-row:last-child,
+        .time-group-list > .venue-group:last-child { border-bottom: 0; }
+        .time-group::before {
+            content: "";
+            position: absolute;
+            left: calc(var(--s-2) + var(--time-col) - 2px);
+            top: calc(10px + 1.6rem);
+            bottom: 18px;
+            width: 2px;
+            border-radius: 1px;
+            background: var(--accent-text);
+            opacity: 0.3;
+            pointer-events: none;
+        }
 
         /* WYXR Picks: a ticket, in the one colour reserved for lit things. */
         .featured-group {
@@ -2421,24 +2453,132 @@
             return u ? u.hostname.replace(/^www\./, '') : '';
         }
 
-        function _parseEventStartTime(timeStr) {
-            if (!timeStr) return null;
-            const m = timeStr.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)/i);
-            if (m) {
-                let h = parseInt(m[1], 10);
+        // Reads a free-text start time into one clean show time plus its
+        // extras: "Doors 8:30 PM, Music at 9 PM" is start 9 PM with doors
+        // 8:30 PM; "4-6pm" is 4 PM until 6 PM; "Doors @ 7" is doors only.
+        // Mirrors tidy_start_time in src/time_format.py; change both or
+        // neither. Returns { start, doors, until, label, note, startHM, doorsHM }.
+        const _TT_TOKEN = /(?<![\d:])(\d{1,2})(?::(\d{2}))?(?::\d{2})?\s*(a\.?\s?m\.?|p\.?\s?m\.?)?(?!\d)/gi;
+        const _TT_PRE = /\b(doors?|sign[\s-]?ups?)\b/i;
+        const _TT_MAIN = /\b(show|music|bands?|performances?|mic|sets?|starts?|concert|live)\b/i;
+        const _TT_PRE_SUFFIX = /^\s*\(?\s*doors?(?:\s+open)?\s*\)?\s*(?:$|[,;|])/i;
+        const _TT_RANGE = /^\s*(?:-|\u2013|\u2014|to|til+|until|thru|through)\s*$/i;
+        const _TT_OPEN_END = /^\s*(?:-|\u2013|\u2014|to|til+|until)\s*(late|close)\b/i;
+        function _ttClock(h, m) {
+            const mer = h < 12 ? 'AM' : 'PM';
+            const h12 = (h % 12) || 12;
+            return m === 0 ? `${h12} ${mer}` : `${h12}:${_padZ(m)} ${mer}`;
+        }
+        function _ttTo24(h, mer) {
+            if (mer === 'am') return h === 12 ? 0 : h;
+            if (mer === 'pm') return h === 12 ? h : h + 12;
+            return h < 12 ? h + 12 : h;  // a bare number on a concert listing is the evening
+        }
+        function _tidyStartTime(value) {
+            const out = { start: null, doors: null, until: null, label: null, note: null, startHM: null, doorsHM: null };
+            if (value == null) return out;
+            const text = String(value).replace(/[\u202f\u00a0]/g, ' ').trim();
+            if (!text) return out;
+
+            const toks = [];
+            for (const m of text.matchAll(_TT_TOKEN)) {
+                const h = parseInt(m[1], 10);
                 const min = m[2] ? parseInt(m[2], 10) : 0;
-                if (m[3].toLowerCase() === 'am') { if (h === 12) h = 0; }
-                else { if (h !== 12) h += 12; }
-                return h < 24 ? { hour: h, minute: min } : null;
+                const mer = m[3] ? m[3].toLowerCase().replace(/[.\s]/g, '') : null;
+                if (min > 59 || h > 23 || (mer && (h < 1 || h > 12))) continue;
+                toks.push({ h, m: min, mer, s: m.index, e: m.index + m[0].length, kind: null, endOf: null, rangeEnd: null, openEnd: null });
             }
-            const m2 = timeStr.match(/(\d{1,2})(?::(\d{2}))?/);
-            if (m2) {
-                let h = parseInt(m2[1], 10);
-                if (h < 12) h += 12;
-                const min = m2[2] ? parseInt(m2[2], 10) : 0;
-                return h < 24 ? { hour: h, minute: min } : null;
+            if (!toks.length) {
+                const words = text.replace(/^[\s.]+|[\s.]+$/g, '');
+                if (words && words.length <= 12) out.label = words[0].toUpperCase() + words.slice(1);
+                else out.note = text;
+                return out;
             }
-            return null;
+
+            toks.forEach((t, i) => {
+                const before = text.slice(i ? toks[i - 1].e : 0, t.s);
+                const cut = Math.max(...[',', ';', '|', '(', '/'].map(c => before.lastIndexOf(c)));
+                const lead = cut >= 0 ? before.slice(cut + 1) : before;
+                const nxt = toks[i + 1] || null;
+                const after = text.slice(t.e, nxt ? nxt.s : text.length);
+                if (i && toks[i - 1].rangeEnd === t) return;
+                const pre = lead.match(_TT_PRE);
+                if (pre) t.kind = pre[1].toLowerCase().startsWith('sign') ? 'signup' : 'doors';
+                else if (_TT_MAIN.test(lead)) t.kind = 'main';
+                else if (_TT_PRE_SUFFIX.test(text.slice(t.e))) t.kind = 'doors';
+                if (nxt && _TT_RANGE.test(after)) { t.rangeEnd = nxt; nxt.endOf = t; }
+                else {
+                    const oe = after.match(_TT_OPEN_END);
+                    if (oe) t.openEnd = oe[1].toLowerCase();
+                }
+            });
+
+            toks.forEach(t => {
+                if (t.endOf) return;
+                const end = t.rangeEnd;
+                let mer = t.mer;
+                if (!mer && end && end.mer) {
+                    mer = end.mer;
+                    if (_ttTo24(t.h, mer) * 60 + t.m > _ttTo24(end.h, end.mer) * 60 + end.m) mer = mer === 'pm' ? 'am' : 'pm';
+                }
+                t.h24 = _ttTo24(t.h, mer);
+                if (end) {
+                    let e24 = _ttTo24(end.h, end.mer);
+                    if (!end.mer && e24 * 60 + end.m <= t.h24 * 60 + t.m) e24 = (e24 + 12) % 24;
+                    end.h24 = e24;
+                }
+            });
+
+            const heads = toks.filter(t => !t.endOf);
+            const main = heads.find(t => t.kind === 'main') || heads.find(t => t.kind === null) || null;
+            const doors = heads.find(t => t.kind === 'doors') || null;
+            const signup = heads.find(t => t.kind === 'signup') || null;
+            if (main) {
+                out.start = _ttClock(main.h24, main.m);
+                out.startHM = { hour: main.h24, minute: main.m };
+                if (main.rangeEnd) out.until = _ttClock(main.rangeEnd.h24, main.rangeEnd.m);
+                else if (main.openEnd) out.until = main.openEnd;
+            }
+            if (doors) {
+                out.doors = _ttClock(doors.h24, doors.m);
+                out.doorsHM = { hour: doors.h24, minute: doors.m };
+            }
+            if (signup) out.note = `Sign-up ${_ttClock(signup.h24, signup.m)}`;
+            return out;
+        }
+
+        // The one place a start time becomes a value. Mirrors
+        // time_format.parse_start_time: the show time, else the doors time.
+        function _parseEventStartTime(timeStr) {
+            const t = _tidyStartTime(timeStr);
+            return t.startHM || t.doorsHM || null;
+        }
+
+        // An event's times for people: the show time, the doors time (from
+        // the doors_time column, else read out of start_time), and a line of
+        // extras. Presentation only.
+        function eventTimes(ev) {
+            const t = _tidyStartTime(ev && ev.start_time);
+            const doorsCol = ev && ev.doors_time ? _tidyStartTime(ev.doors_time) : null;
+            const doors = (doorsCol && (doorsCol.start || doorsCol.doors)) || t.doors;
+            const until = t.until === 'late' ? 'Till late'
+                : t.until === 'close' ? 'Till close'
+                : t.until ? `Ends ${t.until}` : null;
+            return { start: t.start, doors, until, label: t.label, note: t.note };
+        }
+
+        // "Doors 8:30 PM · Show 9 PM" — the modal, the story card and the
+        // Presents list.
+        function eventTimeText(ev) {
+            const t = eventTimes(ev);
+            const parts = [];
+            if (t.doors && t.start) parts.push(`Doors ${t.doors}`, `Show ${t.start}`);
+            else if (t.doors) parts.push(`Doors ${t.doors}`);
+            else if (t.start) parts.push(t.start);
+            else if (t.label) parts.push(t.label);
+            if (t.until) parts.push(t.until);
+            if (t.note) parts.push(t.note);
+            return parts.join(' \u00B7 ');
         }
 
         function _padZ(n) { return String(n).padStart(2, '0'); }
@@ -2651,10 +2791,7 @@
         // inert whatever it contains.
         function _storyText(ctx, ev, fonts, maxW) {
             const leaf = _leafParts(ev.date);
-            let time = '';
-            if (ev.doors_time && ev.start_time) time = `Doors ${ev.doors_time} / Show ${ev.start_time}`;
-            else if (ev.doors_time) time = `Doors ${ev.doors_time}`;
-            else if (ev.start_time) time = String(ev.start_time);
+            const time = eventTimeText(ev);
             const badge = ev.is_wyxr_presents ? 'WYXR PRESENTS' : (ev.is_featured ? 'WYXR PICK' : '');
 
             const rows = [];
@@ -3066,10 +3203,8 @@
             if (ev.date) {
                 const dateObj = new Date(ev.date + 'T12:00:00');
                 const dateFmt = dateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
-                let timeStr = '';
-                if (ev.doors_time && ev.start_time) timeStr = ` · Doors ${ev.doors_time} / Show ${ev.start_time}`;
-                else if (ev.doors_time) timeStr = ` · Doors ${ev.doors_time}`;
-                else if (ev.start_time) timeStr = ` · ${ev.start_time}`;
+                const timeText = eventTimeText(ev);
+                const timeStr = timeText ? ` · ${timeText}` : '';
                 dtEl.textContent = dateFmt + timeStr;
                 dtEl.style.display = '';
             } else {
@@ -3974,7 +4109,7 @@
                     weekday: 'long', month: 'long', day: 'numeric'
                 });
                 const place = e.venue ? `<span class="row-place"><span class="row-place-in"><span class="venue">${esc(e.venue)}</span></span></span>` : '';
-                const dateLine = `<span class="date-line">${dateStr}${e.start_time ? ' &middot; ' + esc(e.start_time) : ''}</span>`;
+                const dateLine = `<span class="date-line">${dateStr}${eventTimeText(e) ? ' &middot; ' + esc(eventTimeText(e)) : ''}</span>`;
                 const thumb = e.image_url
                     ? `<img class="presents-thumb" src="${escAttr(safeUrl(cldImg(e.image_url, 112)))}" data-raw="${escAttr(safeUrl(e.image_url))}" alt="" loading="lazy" onerror="if(this.dataset.fellBack){this.style.display='none';}else{this.dataset.fellBack='1';this.src=this.dataset.raw;}">`
                     : '';
@@ -4064,17 +4199,35 @@
         // ---- Row building blocks ----
 
         // A start time typeset for the tabular column: "7:30 PM" becomes 7:30
-        // with a small pm, and ":00" is dropped. Presentation only. Anything
-        // that is not a plain clock time ("Doors 7, Show 8", "Late") is shown
-        // exactly as written; turning a time into a value still happens in
-        // one place, _parseEventStartTime.
-        function timeCell(t) {
-            const raw = (t == null ? '' : String(t)).trim();
-            if (!raw) return '<span class="row-time"></span>';
-            const m = raw.match(/^(\d{1,2})(?::(\d{2}))?\s*([ap])\.?m\.?$/i);
-            if (!m) return `<span class="row-time row-time--words">${esc(raw)}</span>`;
-            const mins = m[2] && m[2] !== '00' ? ':' + m[2] : '';
-            return `<span class="row-time">${m[1]}${mins}<span class="row-ampm">${m[3].toLowerCase()}m</span></span>`;
+        // with a small pm, and ":00" is dropped. Long text ("Doors 8:30 PM,
+        // music at 9 PM", "4-6pm") is read by _tidyStartTime first, so the
+        // column only ever holds one short time: the show time, else the
+        // doors time with a small "doors" under it, else a short word like
+        // "Late". Presentation only.
+        function timeCell(e) {
+            const t = eventTimes(e || {});
+            const clock = t.start || t.doors;
+            const m = clock && clock.match(/^(\d{1,2})(?::(\d{2}))? ([AP])M$/);
+            if (!m) {
+                return t.label
+                    ? `<span class="row-time row-time--words">${esc(t.label)}</span>`
+                    : '<span class="row-time"></span>';
+            }
+            const mins = m[2] ? ':' + m[2] : '';
+            const sub = t.start ? '' : '<span class="row-time-sub">doors</span>';
+            return `<span class="row-time">${m[1]}${mins}<span class="row-ampm">${m[3].toLowerCase()}m</span>${sub}</span>`;
+        }
+
+        // What the time column can't hold goes on a small line under the
+        // venue: the doors time when there is a show time too, when it ends,
+        // and anything else the listing said ("Sign-up 7:30 PM").
+        function rowExtras(e) {
+            const t = eventTimes(e);
+            const parts = [];
+            if (t.doors && t.start) parts.push(`Doors ${t.doors}`);
+            if (t.until) parts.push(t.until);
+            if (t.note) parts.push(t.note);
+            return parts.length ? `<span class="row-extra">${esc(parts.join(' \u00B7 '))}</span>` : '';
         }
 
         function startMinutes(e) {
@@ -4085,7 +4238,7 @@
         // What a screen reader hears for a row. role="button" replaces the
         // row's contents with its label, so the label has to carry them.
         function rowLabel(e, when) {
-            return [e.title, e.venue, when || e.start_time].filter(Boolean).join(', ');
+            return [e.title, e.venue, when || eventTimeText(e)].filter(Boolean).join(', ');
         }
 
         function placeLine(e) {
@@ -4097,13 +4250,15 @@
 
         // opts.cls: extra classes · opts.badge: markup shown under the place
         // line · opts.bare: leave the venue off · opts.noTime: leave the time
-        // column empty. A bill uses both: the time on its first act, the venue
-        // under its last.
+        // column empty · opts.noExtras: leave off the doors/ends line. A bill
+        // uses all three: the time and extras on its first act, the venue
+        // under its last. A run of shows at one time leaves the time off all
+        // but the first.
         function eventRow(e, thumb, opts) {
             const o = opts || {};
             return `<li class="event-row${o.cls ? ' ' + o.cls : ''}" data-event-id="${escAttr(e.id)}" tabindex="0" role="button" aria-label="${escAttr(rowLabel(e))}">`
-                + timeCell(o.noTime ? '' : e.start_time)
-                + `<span class="event-row-text"><span class="artist">${esc(e.title)}</span>${o.bare ? '' : placeLine(e)}${o.badge || ''}</span>`
+                + (o.noTime ? '<span class="row-time"></span>' : timeCell(e))
+                + `<span class="event-row-text"><span class="artist">${esc(e.title)}</span>${o.bare ? '' : placeLine(e)}${o.noExtras ? '' : rowExtras(e)}${o.badge || ''}</span>`
                 + thumb + rowStar(e) + '</li>';
         }
 
@@ -4256,21 +4411,40 @@
                     bills[key].push(e);
                 });
 
-                billOrder.forEach(key => {
-                    const acts = bills[key];
-                    if (acts.length === 1) {
-                        eventLines += eventRow(acts[0], rowThumb(acts[0]));
-                        return;
-                    }
+                // One bill, or one single show. hideTime: an earlier row in
+                // the same time group already shows the time.
+                function billHtml(acts, hideTime) {
+                    if (acts.length === 1) return eventRow(acts[0], rowThumb(acts[0]), { noTime: hideTime });
                     // A bill: the time once on the first act, the venue under
                     // the last act, where every other row carries it.
                     const last = acts.length - 1;
                     const artistItems = acts.map((e, i) => eventRow(e, rowThumb(e), {
-                        noTime: i > 0,
+                        noTime: hideTime || i > 0,
+                        noExtras: i > 0,
                         bare: i < last,
                     })).join('');
-                    eventLines += `<li class="venue-group"><ul class="venue-artists">${artistItems}</ul></li>`;
-                });
+                    return `<li class="venue-group"><ul class="venue-artists">${artistItems}</ul></li>`;
+                }
+
+                // Consecutive shows that start at the same time are one time
+                // group: the time once, on the first, and a thin rail beside
+                // the rest so it reads as "all at 8". Shows with no clock
+                // time are never grouped.
+                let gi = 0;
+                while (gi < billOrder.length) {
+                    const at = startMinutes(bills[billOrder[gi]][0]);
+                    let gj = gi + 1;
+                    if (Number.isFinite(at)) {
+                        while (gj < billOrder.length && startMinutes(bills[billOrder[gj]][0]) === at) gj++;
+                    }
+                    if (gj - gi === 1) {
+                        eventLines += billHtml(bills[billOrder[gi]], false);
+                    } else {
+                        const items = billOrder.slice(gi, gj).map((key, k) => billHtml(bills[key], k > 0)).join('');
+                        eventLines += `<li class="time-group"><ul class="time-group-list">${items}</ul></li>`;
+                    }
+                    gi = gj;
+                }
 
                 const tally = `${dayEvents.length} show${dayEvents.length !== 1 ? 's' : ''}`;
                 const weekday = d.toLocaleDateString('en-US', { weekday: 'long' });

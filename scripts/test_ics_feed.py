@@ -23,7 +23,9 @@ from zoneinfo import ZoneInfo
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from src.generate_ics import _esc, _fold, _http_url, generate_ics  # noqa: E402
-from src.time_format import DEFAULT_START_HOUR, parse_start_time  # noqa: E402
+from src.time_format import (  # noqa: E402
+    DEFAULT_START_HOUR, parse_start_time, split_start_time, tidy_start_time,
+)
 
 FAILURES = []
 CHECKS = [0]
@@ -85,9 +87,52 @@ def test_start_time_parsing():
         ("Doors at dusk", (DEFAULT_START_HOUR, 0)),
         # Out-of-range hour must not silently roll into the next day.
         ("29:00 PM", (DEFAULT_START_HOUR, 0)),
+        # A range starts at its first time, taking the end's am/pm.
+        ("4-6pm", (16, 0)),
+        ("11-2pm", (11, 0)),
+        # Doors and a show time: the show time. Doors alone: the doors time.
+        ("Doors 8:30 PM, Music at 9 PM", (21, 0)),
+        ("8 PM (Doors 7:30 PM)", (20, 0)),
+        ("Doors @ 7", (19, 0)),
     ]
     for value, expected in cases:
         check(f"parse_start_time({value!r})", parse_start_time(value), expected)
+
+
+def test_tidy_start_time():
+    # (raw, start, doors, until, label, note)
+    cases = [
+        ("Doors 8:30 PM, Music at 9 PM", "9 PM", "8:30 PM", None, None, None),
+        ("Doors 7, Show 8", "8 PM", "7 PM", None, None, None),
+        ("Doors 8 PM | Show 9 PM", "9 PM", "8 PM", None, None, None),
+        ("8 PM (Doors 7:30 PM)", "8 PM", "7:30 PM", None, None, None),
+        ("9 PM - Late (Doors 8:30)", "9 PM", "8:30 PM", "late", None, None),
+        ("7 PM (doors)", None, "7 PM", None, None, None),
+        ("6 PM doors", None, "6 PM", None, None, None),
+        ("4-6pm", "4 PM", None, "6 PM", None, None),
+        ("6:30 PM - 8:30 PM", "6:30 PM", None, "8:30 PM", None, None),
+        ("9pm-3am", "9 PM", None, "3 AM", None, None),
+        ("8 PM - Close", "8 PM", None, "close", None, None),
+        ("6:00 PM - 8:00 PM CDT", "6 PM", None, "8 PM", None, None),
+        ("Sign Up 7:30PM, Mic 8:00PM", "8 PM", None, None, None, "Sign-up 7:30 PM"),
+        ("13:00:00", "1 PM", None, None, None, None),
+        ("Late", None, None, None, "Late", None),
+        ("Doors at dusk", None, None, None, None, "Doors at dusk"),
+        ("7:30 PM", "7:30 PM", None, None, None, None),
+    ]
+    for raw, start, doors, until, label, note in cases:
+        t = tidy_start_time(raw)
+        check(f"tidy_start_time({raw!r})", (t.start, t.doors, t.until, t.label, t.note),
+              (start, doors, until, label, note))
+
+    # What gets stored: only doors+show and 24-hour clocks are rewritten.
+    check("split doors+show", split_start_time("Doors 8:30 PM, Music at 9 PM"), ("9 PM", "8:30 PM"))
+    check("split keeps existing doors", split_start_time("Doors 7 PM, Show 8 PM", "6:30 PM"), ("8 PM", "6:30 PM"))
+    check("split 24h", split_start_time("13:00:00"), ("1 PM", None))
+    check("split keeps range", split_start_time("4-6pm"), ("4-6pm", None))
+    check("split keeps words", split_start_time("Late"), ("Late", None))
+    check("split keeps plain", split_start_time("7:30 PM"), ("7:30 PM", None))
+    check("split empty", split_start_time(None), (None, None))
 
 
 # ---------------------------------------------------------------------------
@@ -282,6 +327,7 @@ def test_bad_dates_skipped():
 def main():
     print("Testing iCalendar feed generation...\n")
     test_start_time_parsing()
+    test_tidy_start_time()
     test_dst_offsets()
     test_default_time_and_day_boundary()
     test_escaping()
