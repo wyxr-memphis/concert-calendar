@@ -179,6 +179,10 @@ def _scrape_venue(venue_key: str, venue_info: dict) -> SourceResult:
     if scraper_type == "memphis_symphony":
         return _fetch_memphis_symphony(venue_info)
 
+    # The Country Club — homepage cards plus one detail page per event
+    if scraper_type == "country_club":
+        return _fetch_country_club(venue_info)
+
     # Elfsight widget — JSON API keyed by the widget id in config; the venue
     # page itself holds nothing we need
     if scraper_type == "elfsight":
@@ -2017,6 +2021,107 @@ def _parse_mosh(soup: BeautifulSoup, venue_info: dict) -> tuple:
         ))
 
     return events, non_music
+
+
+# The Country Club runs a custom WordPress events plugin ("tccev") with no JSON
+# API. The homepage server-renders every event as a card (a spotlight plus a
+# list) with title, link and <time datetime>; each event's own page adds a
+# Schema.org Event with the poster and the ticket link.
+#
+# The site stamps local time as UTC: an 8 PM show is "20:00:00+00:00". The
+# clock reading is already Central, so the offset is dropped, never converted.
+def _country_club_cards(soup: BeautifulSoup) -> list:
+    """(title, event page URL, local datetime) for each homepage event card."""
+    cards, seen = [], set()
+    for card in soup.select(".tccev--spotlight, .tccev__event"):
+        title_el = card.select_one(".tccev__name")
+        time_el = card.select_one("time[datetime]")
+        link_el = card.select_one('a[href*="/events/"]')
+        if not (title_el and time_el and link_el):
+            continue
+        title = title_el.get_text(" ", strip=True)
+        try:
+            start = datetime.fromisoformat(
+                time_el["datetime"].replace("Z", "+00:00")).replace(tzinfo=None)
+        except ValueError:
+            continue
+        url = urljoin("https://countryclub901.com/", link_el["href"])
+        # The spotlighted event may also be in the list.
+        if not title or (url, start) in seen:
+            continue
+        seen.add((url, start))
+        cards.append((title, url, start))
+    return cards
+
+
+def _country_club_detail(soup: BeautifulSoup) -> tuple:
+    """(ticket URL, image URL, cancelled) from an event page's JSON-LD."""
+    for script in soup.find_all("script", type="application/ld+json"):
+        try:
+            data = json.loads(script.string or "")
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(data, dict) or data.get("@type") not in ("Event", "MusicEvent"):
+            continue
+        offers = data.get("offers") or []
+        if isinstance(offers, dict):
+            offers = [offers]
+        ticket_url = next(
+            (o["url"] for o in offers if isinstance(o, dict)
+             and str(o.get("url") or "").startswith(("http://", "https://"))), None)
+        status = str(data.get("eventStatus") or "")
+        cancelled = status.endswith(("EventCancelled", "EventPostponed"))
+        return ticket_url, first_image_url(data.get("image")), cancelled
+    return None, None, False
+
+
+def _fetch_country_club(venue_info: dict) -> SourceResult:
+    """Fetch The Country Club's homepage cards, then each upcoming event's page."""
+    name = venue_info["name"]
+    result = SourceResult(source_name=f"Venue: {name}")
+
+    try:
+        resp = get_with_retry(venue_info["calendar_url"], headers=PLAIN_HEADERS, timeout=15)
+        resp.raise_for_status()
+        events = [
+            Event(
+                artist=title,
+                venue=name,
+                date=start.date(),
+                # Midnight is a date with no time set, not a midnight show.
+                time=format_event_time(start) if (start.hour or start.minute) else None,
+                source=_venue_source_tag(name),
+                url=url,
+            )
+            for title, url, start in _country_club_cards(BeautifulSoup(resp.text, "html.parser"))
+        ]
+        _collect_in_window(result, events, "0 events parsed — page structure may have changed")
+
+        kept = []
+        for event in result.events:
+            try:
+                detail = get_with_retry(event.url, headers=PLAIN_HEADERS, timeout=15)
+                detail.raise_for_status()
+                ticket_url, image_url, cancelled = _country_club_detail(
+                    BeautifulSoup(detail.text, "html.parser"))
+                if cancelled:
+                    result.events_filtered += 1
+                    continue
+                event.url = ticket_url or event.url
+                event.image_url = image_url
+            except requests.exceptions.RequestException:
+                pass  # keep the event with its card data
+            kept.append(event)
+        result.events = kept
+
+    except requests.exceptions.RequestException as e:
+        result.success = False
+        result.error_message = f"Request failed: {str(e)[:80]}"
+    except Exception as e:
+        result.success = False
+        result.error_message = f"Parse error: {str(e)[:80]}"
+
+    return result
 
 
 def _parse_society(soup: BeautifulSoup, venue_name: str) -> List[Event]:

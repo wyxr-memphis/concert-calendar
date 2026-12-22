@@ -278,6 +278,19 @@ VENUES = {
             r"dj", r"elvis", r"stax", r"soundtrack",
         ],
     },
+    "country_club": {
+        # Honky tonk at 535 S. Highland (opened late 2026). No bare "country
+        # club" alias here: is_music_event() treats any title containing an
+        # alias as music, and private country clubs host luncheons and galas.
+        "name": "The Country Club",
+        "aliases": [
+            "the country club", "the country club memphis", "the country club 901",
+            "country club 901", "countryclub901", "535 s. highland", "535 s highland",
+        ],
+        "neighborhood": "East Memphis",  # Highland Strip
+        "calendar_url": "https://countryclub901.com/",
+        "scraper": "country_club",
+    },
     "bside": {
         "name": "B-Side Memphis",
         "aliases": ["b-side", "bside", "b side", "b-side memphis"],
