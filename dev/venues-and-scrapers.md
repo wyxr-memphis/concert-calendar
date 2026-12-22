@@ -9,7 +9,7 @@ fetcher. **Counts below drift — regenerate rather than trusting them:**
 python3 -c "import sys;sys.path.insert(0,'.');from src.config import VENUES;print(len(VENUES))"
 ```
 
-## Configured venues (30 at last count)
+## Configured venues (32 at last count)
 
 **Ticketmaster by venue ID (7)** — `ticketmaster_venue`: BankPlus Amphitheater at Snowden
 Grove, Bluesville at Horseshoe, Cannon Center, FedExForum, Grind City Amphitheater, Radians
@@ -33,6 +33,8 @@ through the Cloudflare proxy fallback (`requires_proxy` — see below).
 
 **Homepage cards (1)** — `mosh`: Museum of Science & History, laser shows and music films only
 (`include_patterns` — see below).
+
+**Homepage cards + event pages (1)** — `country_club`: The Country Club (see below).
 
 Venue scrapers use the 6-month range (`SCRAPER_END_DATE`) for the interactive calendar.
 
@@ -350,6 +352,27 @@ giant screen; the rest of its calendar is science shows, camps and Lichterman/Co
   won't merge them.
 - **Music documentaries billed by title alone** match no keyword and are missed. Add a
   pattern, or they arrive via Slack flyers.
+
+### The Country Club — homepage cards plus event pages
+
+Added 2026-12-22. Honky tonk at 535 S. Highland, on the Highland Strip. The site is WordPress
+with a custom events plugin (`tccev` classes, `tcc_event` post type) that is **not** The Events
+Calendar and exposes no REST route; `/events/` is just a copy of the marketing page. The
+homepage renders the events as cards, and each event page carries a Schema.org `Event`.
+
+- ⚠️ **Its timestamps are Central time labelled UTC** — an 8 PM show is
+  `2027-03-06T20:00:00+00:00`. `_country_club_cards` drops the offset. Converting to
+  `America/Chicago` would list it at 2 PM.
+- **The generic JSON-LD scraper is no use here:** the homepage has no `Event` JSON-LD, and the
+  event pages give the location name as `countryclub901.com`.
+- **Ticket links** (`901tix.ticketsauce.com`) and posters come from the event page, one request
+  per upcoming event. If that request fails, the event keeps its card data and links to the
+  venue's page.
+- **Past events stay on the homepage** ("Coming up" still showed a Nov 20 show on Dec 22), so
+  `found=N, filtered=N` is normal here.
+- **The weekly dance lessons are plain page text, not event cards**, so they are not picked up.
+- **No bare `country club` alias** — Memphis Country Club is a different place, and
+  `is_music_event()` treats any title containing an alias as music.
 
 ### Society Memphis — Wix Events, filtered to music
 

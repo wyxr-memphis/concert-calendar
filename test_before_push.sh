@@ -247,6 +247,18 @@ else
 fi
 echo ""
 
+# Check 13e: The Country Club scraper (offline — no DB, no network)
+echo "1️⃣3️⃣e Running Country Club scraper tests..."
+if python3 scripts/test_country_club_scraper.py > /tmp/country_club_scraper_tests.log 2>&1; then
+    echo -e "${GREEN}   ✓ Country Club scraper tests passed${NC}"
+    PASSED=$((PASSED + 1))
+else
+    echo -e "${RED}   ✗ Country Club scraper tests failed${NC}"
+    tail -20 /tmp/country_club_scraper_tests.log | sed 's/^/     /'
+    FAILED=$((FAILED + 1))
+fi
+echo ""
+
 # Check 14: Browser XSS test (needs playwright + chromium; skips itself if absent)
 echo "1️⃣4️⃣  Running browser XSS test..."
 if python3 scripts/test_xss_browser.py > /tmp/xss_browser_tests.log 2>&1; then
