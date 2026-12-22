@@ -1,8 +1,8 @@
 {
-  "run_timestamp": "2026-12-21T23:22:41.615511+00:00",
+  "run_timestamp": "2026-12-22T12:28:40.581012+00:00",
   "date_range": {
-    "start": "2026-12-21",
-    "end": "2026-12-28"
+    "start": "2026-12-22",
+    "end": "2026-12-29"
   },
   "total_events_db": 4717,
   "total_active_display": 42,
@@ -33,35 +33,11 @@
       "error": null
     },
     {
-      "name": "Venue: Overton Park Shell",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
-      "name": "Venue: Lafayette's Music Room",
-      "success": true,
-      "events_found": 347,
-      "events_after_filter": 11,
-      "events_filtered": 336,
-      "error": null
-    },
-    {
       "name": "Venue: Hi Tone",
       "success": true,
       "events_found": 24,
       "events_after_filter": 24,
       "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Graceland Soundstage",
-      "success": true,
-      "events_found": 4,
-      "events_after_filter": 3,
-      "events_filtered": 1,
       "error": null
     },
     {
@@ -73,23 +49,23 @@
       "error": null
     },
     {
-      "name": "Venue: Bluesville at Horseshoe",
+      "name": "Venue: Lafayette's Music Room",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
+      "events_found": 347,
+      "events_after_filter": 11,
+      "events_filtered": 336,
+      "error": null
+    },
+    {
+      "name": "Venue: Graceland Soundstage",
+      "success": true,
+      "events_found": 4,
+      "events_after_filter": 3,
+      "events_filtered": 1,
+      "error": null
     },
     {
       "name": "Venue: Radians Amphitheater",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
-      "name": "Venue: Grind City Amphitheater",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -105,18 +81,34 @@
       "error": null
     },
     {
-      "name": "Venue: Satellite Music Hall",
+      "name": "Venue: Grind City Amphitheater",
       "success": true,
-      "events_found": 26,
-      "events_after_filter": 26,
+      "events_found": 0,
+      "events_after_filter": 0,
       "events_filtered": 0,
-      "error": null
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
+      "name": "Venue: Bluesville at Horseshoe",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
     },
     {
       "name": "Venue: BankPlus Amphitheater at Snowden Grove",
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Satellite Music Hall",
+      "success": true,
+      "events_found": 26,
+      "events_after_filter": 26,
       "events_filtered": 0,
       "error": null
     },
@@ -137,19 +129,19 @@
       "error": null
     },
     {
-      "name": "Venue: Hotel Pontotoc",
+      "name": "Venue: Overton Park Shell",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
       "events_filtered": 0,
-      "error": "0 events returned \u2014 Events Calendar API may have moved"
+      "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
       "name": "Venue: Nashoba",
       "success": true,
       "events_found": 290,
-      "events_after_filter": 4,
-      "events_filtered": 286,
+      "events_after_filter": 3,
+      "events_filtered": 287,
       "error": null
     },
     {
@@ -161,12 +153,28 @@
       "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
+      "name": "Venue: Orpheum Theatre",
+      "success": true,
+      "events_found": 20,
+      "events_after_filter": 20,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Venue: Memphis Listening Lab",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
       "events_filtered": 0,
       "error": "0 events returned \u2014 Events Calendar API may have moved"
+    },
+    {
+      "name": "Venue: Flyway Brewing",
+      "success": true,
+      "events_found": 26,
+      "events_after_filter": 11,
+      "events_filtered": 15,
+      "error": null
     },
     {
       "name": "Venue: Society Memphis Skatepark and Coffee",
@@ -185,22 +193,6 @@
       "error": null
     },
     {
-      "name": "Venue: Flyway Brewing",
-      "success": true,
-      "events_found": 26,
-      "events_after_filter": 11,
-      "events_filtered": 15,
-      "error": null
-    },
-    {
-      "name": "Venue: Orpheum Theatre",
-      "success": true,
-      "events_found": 20,
-      "events_after_filter": 20,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
       "name": "Venue: Huey's",
       "success": true,
       "events_found": 0,
@@ -209,19 +201,19 @@
       "error": "0 events from SiteWrench API"
     },
     {
-      "name": "Venue: Memphis Symphony Orchestra",
+      "name": "Venue: Hotel Pontotoc",
       "success": true,
-      "events_found": 15,
-      "events_after_filter": 15,
+      "events_found": 0,
+      "events_after_filter": 0,
       "events_filtered": 0,
-      "error": null
+      "error": "0 events returned \u2014 Events Calendar API may have moved"
     },
     {
-      "name": "Venue: Blues City Cafe",
+      "name": "Venue: Memphis Symphony Orchestra",
       "success": true,
-      "events_found": 31,
-      "events_after_filter": 11,
-      "events_filtered": 20,
+      "events_found": 14,
+      "events_after_filter": 14,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -230,6 +222,14 @@
       "events_found": 24,
       "events_after_filter": 22,
       "events_filtered": 2,
+      "error": null
+    },
+    {
+      "name": "Venue: Blues City Cafe",
+      "success": true,
+      "events_found": 31,
+      "events_after_filter": 10,
+      "events_filtered": 21,
       "error": null
     },
     {
@@ -243,8 +243,8 @@
     {
       "name": "Venue: Growlers",
       "success": true,
-      "events_found": 23,
-      "events_after_filter": 23,
+      "events_found": 22,
+      "events_after_filter": 22,
       "events_filtered": 0,
       "error": null
     },
@@ -258,27 +258,6 @@
     }
   ],
   "events": [
-    {
-      "artist": "Rockin 88's",
-      "venue": "Blues City Cafe",
-      "date": "2026-12-21",
-      "time": "7:00 pm",
-      "source": "scraper:blues_city_cafe"
-    },
-    {
-      "artist": "Will Ellis w/ Shorty and the Grooves and TV Planet",
-      "venue": "Growlers",
-      "date": "2026-12-21",
-      "time": "8 PM",
-      "source": "scraper:growlers"
-    },
-    {
-      "artist": "Handel\u2019s Messiah",
-      "venue": "Lindenwood Christian Church",
-      "date": "2026-12-21",
-      "time": "7:30 PM",
-      "source": "scraper:memphis_symphony_orchestra"
-    },
     {
       "artist": "Drew & Ellie Holcomb's Neighborly Christmas",
       "venue": "Orpheum Theatre",
@@ -551,6 +530,27 @@
       "date": "2026-12-28",
       "time": "7:00 pm",
       "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "Parallax",
+      "venue": "B-Side Memphis",
+      "date": "2026-12-29",
+      "time": "9:00 PM",
+      "source": "artifact"
+    },
+    {
+      "artist": "Kirk Smithhart",
+      "venue": "Blues City Cafe",
+      "date": "2026-12-29",
+      "time": "7:00 pm",
+      "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "Open Mic Comedy Night [Big Room-Upstairs]",
+      "venue": "Hi Tone",
+      "date": "2026-12-29",
+      "time": null,
+      "source": "scraper:hi_tone"
     }
   ]
 }
