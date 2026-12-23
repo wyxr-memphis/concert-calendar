@@ -2,7 +2,7 @@
 
 import re
 from datetime import datetime, date, timedelta
-from typing import Optional
+from typing import Optional, Tuple
 
 from .config import START_DATE
 
@@ -38,6 +38,69 @@ def resolve_yearless_date(
         if candidate >= cutoff:
             return candidate
     return None
+
+
+WEEKDAYS = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+
+# resolve_printed_date() issues
+ISSUE_LAST_YEAR = "last_year"            # weekday fits last year's date, not the coming one
+ISSUE_WEEKDAY_MISMATCH = "weekday_mismatch"  # weekday fits neither
+
+
+def parse_weekday(text: str) -> Optional[int]:
+    """Weekday number (Monday=0) named in `text`, or None if it names none or several."""
+    found = {
+        i
+        for word in re.findall(r"[a-z]+", (text or "").lower())
+        for i, name in enumerate(WEEKDAYS)
+        if len(word) >= 3 and name.lower().startswith(word.removesuffix("s") if len(word) > 4 else word)
+    }
+    return found.pop() if len(found) == 1 else None
+
+
+def resolve_printed_date(
+    date_text: str,
+    printed_year: str = "",
+    weekday_text: str = "",
+    reference: Optional[date] = None,
+) -> Tuple[Optional[date], Optional[str]]:
+    """Date a flyer's show from what is printed on it. Returns (date, issue).
+
+    With no printed year, any year in `date_text` is the reader's guess and is
+    discarded; the year comes from resolve_yearless_date(). The printed weekday
+    then cross-checks it. If it fits the year before instead, the flyer is most
+    likely an old one being reshared, so that past date is returned (and the
+    caller's range filter drops it) with ISSUE_LAST_YEAR. If it fits neither,
+    the date is kept and flagged ISSUE_WEEKDAY_MISMATCH.
+    """
+    ref = reference or START_DATE
+    parsed = parse_date_text(date_text, ref)
+    if parsed is None:
+        return None, None
+
+    year_match = re.search(r"\b(?:20)?(\d{2})\b", str(printed_year or ""))
+    if year_match:
+        try:
+            resolved = date(2000 + int(year_match.group(1)), parsed.month, parsed.day)
+        except ValueError:
+            return None, None
+    else:
+        resolved = resolve_yearless_date(parsed.month, parsed.day, ref)
+        if resolved is None:
+            return None, None
+
+    weekday = parse_weekday(weekday_text)
+    if weekday is None or resolved.weekday() == weekday:
+        return resolved, None
+
+    if not year_match:
+        try:
+            last_year = date(resolved.year - 1, resolved.month, resolved.day)
+        except ValueError:  # Feb 29
+            last_year = None
+        if last_year and last_year.weekday() == weekday:
+            return last_year, ISSUE_LAST_YEAR
+    return resolved, ISSUE_WEEKDAY_MISMATCH
 
 
 def parse_date_text(text: str, reference: Optional[date] = None) -> Optional[date]:

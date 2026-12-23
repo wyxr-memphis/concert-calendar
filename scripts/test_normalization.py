@@ -29,7 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 from src.config import normalize_venue_name, is_music_event  # noqa: E402
-from src.date_utils import parse_date_text, resolve_yearless_date  # noqa: E402
+from src.date_utils import parse_date_text, parse_weekday, resolve_printed_date, resolve_yearless_date  # noqa: E402
 from src.models import normalize_text  # noqa: E402
 from src.sources.artifacts import _parse_vision_event, compose_show_title  # noqa: E402
 from src.normalize import _artists_match  # noqa: E402
@@ -167,6 +167,27 @@ def test_multi_act_bill_becomes_one_title():
        compose_show_title("", [" A ", "", "a", None, "B"]), "A w/ B")
     eq("a string lineup is accepted", compose_show_title("", "Solo Act"), "Solo Act")
     eq("nothing in, nothing out", compose_show_title(None, None), "")
+
+
+def test_printed_date_uses_the_weekday():
+    dec = date(2026, 12, 22)
+    r = lambda *a: resolve_printed_date(*a, dec)  # noqa: E731
+    eq("no year, no weekday: next January", r("1/23", "", ""), (date(2027, 1, 23), None))
+    eq("weekday fits the coming date", r("1/23", "", "Saturday"), (date(2027, 1, 23), None))
+    eq("weekday fits last year: old flyer", r("JAN 23RD", "", "FRIDAY"), (date(2026, 1, 23), "last_year"))
+    eq("weekday fits neither", r("1/23", "", "Tue"), (date(2027, 1, 23), "weekday_mismatch"))
+    eq("a guessed year is discarded", r("1/23/2026", "", "Sat"), (date(2027, 1, 23), None))
+    eq("a printed year wins", r("1/23", "2027", "Friday"), (date(2027, 1, 23), "weekday_mismatch"))
+    eq("two-digit printed year", r("1/23", "'27", ""), (date(2027, 1, 23), None))
+    eq("this month still resolves", r("12/31", "", "Thursday"), (date(2026, 12, 31), None))
+    eq("unreadable date", r("soon", "", "Friday"), (None, None))
+    for text, want in (("Thurs", 3), ("Tues.", 1), ("Saturdays", 5), ("Wed", 2),
+                       ("Fri & Sat", None), ("Jan 23", None), ("March 3", None), ("", None)):
+        eq(f"weekday {text!r}", parse_weekday(text), want)
+
+    ev = _parse_vision_event({"artists": ["A"], "venue": "Hi Tone", "date": "10/17/2026",
+                              "weekday": "Saturday"}, Path("f.png"))
+    eq("reply without a year key keeps the date's own year", ev.date, date(2026, 10, 17))
 
 
 def test_vision_parser_builds_the_joined_title():
@@ -354,6 +375,7 @@ def main():
         test_noise_words_still_strip_when_standalone,
         test_noise_strip_never_empties_a_title,
         test_multi_act_bill_becomes_one_title,
+        test_printed_date_uses_the_weekday,
         test_vision_parser_builds_the_joined_title,
         test_joined_titles_survive_dedup_normalization,
         test_placeholder_titles_do_not_swallow_real_acts,

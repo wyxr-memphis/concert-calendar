@@ -107,6 +107,7 @@ from backend.db import (
     health_submissions,
     health_ticketmaster,
 )
+from src.date_utils import ISSUE_LAST_YEAR, ISSUE_WEEKDAY_MISMATCH
 from src.time_format import format_event_time, format_time_of_day, split_start_time, strftime_nopad
 from backend.auth import (
     ADMIN_PASSWORD,
@@ -2029,6 +2030,34 @@ def _slack_post_message(channel_id: str, text: str):
         pass
 
 
+_SLACK_MAX_DATE_LINES = 5
+
+
+def _slack_date_line(event, today: date) -> str:
+    """One reply line saying which date was read off a flyer and what is wrong with it."""
+    read_as = strftime_nopad(event.date, "%a, %b %-d, %Y")
+    line = f"• *{_slack_escape(event.artist)}* — I read this as {read_as}"
+    if event.date_issue == ISSUE_LAST_YEAR:
+        coming = event.date.replace(year=event.date.year + 1)
+        return (
+            f"{line}, which has passed. {strftime_nopad(coming, '%b %-d, %Y')} is a "
+            f"{strftime_nopad(coming, '%A')}, but the flyer says {event.printed_weekday}. "
+            "Is this an old flyer?"
+        )
+    if event.date_issue == ISSUE_WEEKDAY_MISMATCH:
+        line += f" (the flyer says {event.printed_weekday}, which doesn't match)"
+    if event.date < today:
+        return f"{line}, which has passed."
+    return f"{line}, which is more than 6 months out."
+
+
+def _slack_date_lines(events, today: date) -> list:
+    lines = [_slack_date_line(e, today) for e in events[:_SLACK_MAX_DATE_LINES]]
+    if len(events) > _SLACK_MAX_DATE_LINES:
+        lines.append(f"• …and {len(events) - _SLACK_MAX_DATE_LINES} more")
+    return lines
+
+
 def _process_slack_image(file_id: str, channel_id: str):
     """Background thread: download Slack image, extract events via Claude Vision, save, rebuild."""
     try:
@@ -2146,13 +2175,19 @@ def _process_slack_image(file_id: str, channel_id: str):
         # (the flyer image, a start time) and the reply reports them under
         # "existing events updated" instead of pretending they weren't seen.
         events_to_insert = []
+        out_of_range = []
         for event in events:
             if not (START_DATE <= event.date <= SCRAPER_END_DATE):
+                out_of_range.append(event)
                 continue
             events_to_insert.append(event)
 
         if not events_to_insert:
-            msg = "⚠️ No events in range — everything on that image is outside the calendar window."
+            msg = "\n".join(
+                ["⚠️ Nothing added — no upcoming dates on that image:"]
+                + _slack_date_lines(out_of_range, START_DATE)
+                + [f"If a date is wrong, add the show in the <{_SITE_BASE}/admin/edit|admin editor>."]
+            )
             if unknown_venue:
                 msg += (
                     f"\n({len(unknown_venue)} more had no identifiable venue — name the "
@@ -2339,6 +2374,19 @@ def _process_slack_image(file_id: str, channel_id: str):
                 f"⚠️ {names} may already be on the calendar for that night — "
                 "check for a duplicate."
             )
+        for e in events_to_insert:
+            if e.date_issue:
+                lines.append(
+                    f"⚠️ Check the date: the flyer says {e.printed_weekday} for "
+                    f"{_slack_escape(e.artist)}, but "
+                    f"{strftime_nopad(e.date, '%b %-d, %Y')} is a {strftime_nopad(e.date, '%A')}."
+                )
+        # Ordinary past dates on a month schedule are expected; only mention
+        # shows skipped because the weekday points at last year.
+        last_year = [e for e in out_of_range if e.date_issue == ISSUE_LAST_YEAR]
+        if last_year:
+            lines.append("⚠️ Not added:")
+            lines.extend(_slack_date_lines(last_year, START_DATE))
         if unknown_venue:
             lines.append(
                 f"⚠️ Skipped {len(unknown_venue)} event(s) with no identifiable venue. "
