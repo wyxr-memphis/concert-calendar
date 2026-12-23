@@ -23,6 +23,10 @@ class Event:
     # pipeline uses them to warn about a per-act duplicate.
     lineup: Optional[List[str]] = None
     event_name: Optional[str] = None
+    # Also Vision-only and not persisted: why the flyer's printed weekday did
+    # not fit the date (see date_utils.resolve_printed_date). None = no conflict.
+    printed_weekday: Optional[str] = None
+    date_issue: Optional[str] = None
 
     @property
     def sort_key(self):

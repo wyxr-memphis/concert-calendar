@@ -348,8 +348,9 @@ def _fake_http(posts):
     return types.SimpleNamespace(get=get, post=post)
 
 
-def _vision_event(title, venue="Bar DKDC", when=IN_RANGE, time=None):
-    return SimpleNamespace(artist=title, venue=venue, date=when, time=time, lineup=None, event_name=None)
+def _vision_event(title, venue="Bar DKDC", when=IN_RANGE, time=None, weekday=None, issue=None):
+    return SimpleNamespace(artist=title, venue=venue, date=when, time=time, lineup=None, event_name=None,
+                           printed_weekday=weekday, date_issue=issue)
 
 
 def _run_slack(events, existing_rows, enrich_calls, inserted_batches, posts, messages, uploaded_url):
@@ -560,7 +561,8 @@ def test_slack_passes_lineup_to_matcher():
 
     original_extract = artifacts_mod.extract_events_from_image_bytes
     ev = SimpleNamespace(artist=POSTER, venue="Bar DKDC", date=IN_RANGE, time="3 PM",
-                         lineup=["Mary Hatley", "Alexis Jade", "Kim Garmon"], event_name="Paws & Tunes")
+                         lineup=["Mary Hatley", "Alexis Jade", "Kim Garmon"], event_name="Paws & Tunes",
+                         printed_weekday=None, date_issue=None)
     artifacts_mod.extract_events_from_image_bytes = lambda *a, **k: [ev]
     inserted = []
     try:
@@ -580,6 +582,35 @@ def test_slack_passes_lineup_to_matcher():
     check("_lineup never reaches the insert allowlist",
           inserted and "_lineup" in inserted[0] and
           "_lineup" not in __import__("backend.db", fromlist=["bulk_insert_events"]).ENRICH_FIELDS)
+
+
+def test_slack_date_conflicts_are_explained():
+    """2026-12-22: a "Friday Jan 23rd" flyer got only "No events in range"."""
+    print("\nSlack: date problems are spelled out")
+    from datetime import date
+
+    def run(events):
+        inserted, messages = [], []
+        _run_slack(events, [], [], inserted, [], messages, uploaded_url=None)
+        return inserted, messages[-1]
+
+    old = _vision_event("Mary <Hatley>", when=date(2026, 1, 23), weekday="Friday", issue="last_year")
+    inserted, text = run([old])
+    check("old flyer not inserted", not inserted)
+    check("says the date it read", "Fri, Jan 23, 2026, which has passed" in text, text)
+    check("names the conflict", "Jan 23, 2027 is a Saturday, but the flyer says Friday" in text, text)
+    check("title is escaped", "Mary &lt;Hatley&gt;" in text, text)
+
+    far = _vision_event("Far Off", when=date.today() + timedelta(days=300))
+    _, text = run([far] * 7)
+    check("far-future date explained", "more than 6 months out" in text, text)
+    check("long lists are capped", "…and 2 more" in text, text)
+
+    odd = _vision_event("Odd Day", weekday="Funday", issue="weekday_mismatch")
+    inserted, text = run([odd, old])
+    check("mismatch still inserted, with a warning",
+          len(inserted) == 1 and "Check the date: the flyer says Funday for Odd Day" in text, text)
+    check("last year's show listed as not added", "Not added:" in text and "Jan 23, 2026" in text, text)
 
 
 def test_same_named_uploads_get_distinct_public_ids():
@@ -611,6 +642,7 @@ def main():
         test_slack_poster_enriches_existing_show,
         test_slack_month_schedule_mixed,
         test_slack_nothing_to_add,
+        test_slack_date_conflicts_are_explained,
         test_same_named_uploads_get_distinct_public_ids,
     ):
         fn()

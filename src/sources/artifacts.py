@@ -49,7 +49,7 @@ except ImportError:
 
 from ..models import Event, SourceResult, clean_venue_text
 from ..config import START_DATE, SCRAPER_END_DATE, normalize_venue_name
-from ..date_utils import parse_date_text
+from ..date_utils import WEEKDAYS, parse_date_text, parse_weekday, resolve_printed_date
 from ..time_format import format_event_time
 
 SOURCE_NAME = "artifact"
@@ -448,14 +448,12 @@ def _run_vision_api(image_bytes: bytes, media_type: str, filename: str) -> List[
 
     prompt = f"""Analyze this image and extract music/concert events.
 
-Today's date is {START_DATE}. The target date range is {START_DATE} to {SCRAPER_END_DATE}.
-
 For EACH visible show, extract:
 - event_name: the show's own name if the image gives it one (a showcase, fest, series
   night, release show, "An Evening With…"). Empty string if the show is just the acts.
 - artists: EVERY act on the bill, headliner first, then in billing order as printed
 - venue (venue name, Instagram handle, website, or "Bandsintown")
-- date (in any format visible)
+- date, year, weekday (see DATES below)
 - time (if visible)
 
 ONE SHOW = ONE ENTRY: A flyer for a single night is ONE entry, however many acts are on
@@ -471,11 +469,12 @@ If the image never names a venue (common for a venue's own monthly schedule),
 return an empty string for venue. Do not invent a placeholder like
 "Unknown Venue" and do not guess a venue from the acts or the artwork.
 
-IMPORTANT YEAR RULE: If no year is shown on the image, default to the CURRENT year ({START_DATE.year}).
-- Use the current year ({START_DATE.year}) for any date in the current month or future months.
-- A few dates in the current month may have already passed (e.g. today is the 4th but the schedule starts on the 3rd) — that's normal, still use {START_DATE.year}.
-- Only use next year ({START_DATE.year + 1}) if the entire month shown has clearly passed (e.g. seeing a January schedule when it's already March).
-- These are always upcoming event schedules, typically posted right before or at the start of the month shown.
+DATES: Report only what is printed; do not work anything out. The system picks the year.
+- date: month and day, like "1/23". Never add a year here.
+- year: the year ONLY if it is printed on the image, otherwise an empty string. Never guess it.
+- weekday: the day of the week printed for that show (including a calendar grid's column
+  heading), otherwise an empty string. Copy it even if it looks wrong for the date, and
+  never calculate it from the date.
 
 IMPORTANT: Extract ALL events visible in the image. Do not filter by date range yourself —
 include everything and let the system handle filtering.
@@ -486,7 +485,9 @@ Return ONLY a valid JSON array, no other text:
     "event_name": "MDR Showcase",
     "artists": ["Headliner Name", "Support Act", "Opener"],
     "venue": "Venue Name",
-    "date": "3/15/2026",
+    "date": "3/15",
+    "year": "",
+    "weekday": "Sunday",
     "time": "9 PM",
     "source_note": "Brief description - e.g. 'Instagram', 'flyer', 'schedule'"
   }}
@@ -620,9 +621,18 @@ def _parse_vision_event(data: dict, source_image: Path) -> Optional[Event]:
     if not title or not date_str:
         return None
 
-    event_date = parse_date_text(date_str)
+    year = str(data.get("year") or "").strip()
+    if "year" not in data:
+        # Off-spec reply: a year inside the date is all we have to go on.
+        in_date = re.search(r"\b20\d{2}\b", date_str)
+        year = in_date.group(0) if in_date else ""
+    weekday_str = str(data.get("weekday") or "").strip() or date_str
+    event_date, date_issue = resolve_printed_date(date_str, year, weekday_str)
     if not event_date:
         return None
+    if date_issue:
+        print(f"  Weekday conflict ({date_issue}): {date_str!r} / {weekday_str!r} -> {event_date}", flush=True)
+    weekday = parse_weekday(weekday_str)
 
     return Event(
         artist=title,
@@ -635,6 +645,8 @@ def _parse_vision_event(data: dict, source_image: Path) -> Optional[Event]:
         # against a lone act name already on the calendar.
         lineup=lineup or None,
         event_name=event_name or None,
+        printed_weekday=WEEKDAYS[weekday] if weekday is not None else None,
+        date_issue=date_issue,
     )
 
 

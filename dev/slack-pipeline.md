@@ -57,6 +57,24 @@ add." `bulk_insert_events` still uses `ON CONFLICT DO NOTHING` as a race backsto
 collides on a concurrent insert returns nothing and is left out of the ✅ list.
 `SITE_BASE_URL` overrides the site origin (defaults to `https://concert-calendar.wyxr.org`).
 
+## Dates and the missing year
+
+Vision reports only what is printed: `date` (month/day), `year` (empty unless printed) and
+`weekday`. **It never picks the year** (since 2026-12-23). Its guess was unreliable around New
+Year: a "Friday Jan 23rd" flyer posted on 2026-12-22 came back as `1/23/2026`.
+`resolve_printed_date()` in `src/date_utils.py` picks it with `resolve_yearless_date`, then
+checks the printed weekday:
+
+| Weekday fits | Result |
+|---|---|
+| the coming date, or none printed | used as-is |
+| last year's date instead | treated as an old flyer: **not added**, and the reply says why |
+| neither | added on the coming date, with a ⚠️ "check the date" line |
+
+When nothing on the image is in range, the reply lists the date read for each show (up to five)
+instead of a bare "no events in range". The daily build's artifacts scan uses the same rule but
+only logs the conflict (`Weekday conflict`), since it has no channel to reply in.
+
 ## Venue resolution
 
 A venue's own monthly schedule usually never prints the venue name on it — B-Side's August
@@ -112,9 +130,7 @@ Slack app config (api.slack.com):
 - All Slack activity logs with a `[slack]` prefix in the Render logs
 - No `[slack]` lines after an upload: bot not in channel, wrong event subscription, or the app
   needs a reinstall
-- "No events extracted": check the Vision response in the logs — year assumptions are a common
-  failure for handwritten schedules with no year shown (the prompt instructs Claude to assume
-  the current or next year)
+- "No events extracted": check the Vision response in the logs.
 - Reinstall after any scope change: api.slack.com → OAuth & Permissions → Reinstall to WYXR
 - Large images (>3 MB) must be resized before the Vision API (max ~1024x2048). Vision returns
   markdown-wrapped JSON — parse between `[` and `]`. Period-separated dates ("2.13") need
