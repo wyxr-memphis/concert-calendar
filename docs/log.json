@@ -1,10 +1,10 @@
 {
-  "run_timestamp": "2026-12-23T12:02:58.290072+00:00",
+  "run_timestamp": "2026-12-23T15:52:59.296439+00:00",
   "date_range": {
     "start": "2026-12-23",
     "end": "2026-12-30"
   },
-  "total_events_db": 4727,
+  "total_events_db": 4728,
   "total_active_display": 42,
   "data_store": "postgresql",
   "sources": [
@@ -33,27 +33,11 @@
       "error": null
     },
     {
-      "name": "Venue: Hi Tone",
+      "name": "Venue: Graceland Soundstage",
       "success": true,
-      "events_found": 26,
-      "events_after_filter": 26,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Overton Park Shell",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
-      "name": "Venue: FedExForum",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
-      "events_filtered": 0,
+      "events_found": 4,
+      "events_after_filter": 3,
+      "events_filtered": 1,
       "error": null
     },
     {
@@ -65,11 +49,19 @@
       "error": null
     },
     {
-      "name": "Venue: Graceland Soundstage",
+      "name": "Venue: Radians Amphitheater",
       "success": true,
-      "events_found": 4,
-      "events_after_filter": 3,
-      "events_filtered": 1,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
+      "name": "Venue: FedExForum",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -81,7 +73,7 @@
       "error": null
     },
     {
-      "name": "Venue: Radians Amphitheater",
+      "name": "Venue: Grind City Amphitheater",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -97,20 +89,12 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Grind City Amphitheater",
+      "name": "Venue: Overton Park Shell",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
       "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
-      "name": "Venue: BankPlus Amphitheater at Snowden Grove",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
-      "events_filtered": 0,
-      "error": null
+      "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
       "name": "Venue: Satellite Music Hall",
@@ -121,12 +105,12 @@
       "error": null
     },
     {
-      "name": "Venue: The Country Club",
+      "name": "Venue: BankPlus Amphitheater at Snowden Grove",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
+      "events_found": 2,
+      "events_after_filter": 2,
       "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
+      "error": null
     },
     {
       "name": "Venue: Germantown Performing Arts Center",
@@ -145,28 +129,28 @@
       "error": null
     },
     {
-      "name": "Venue: South Main Sounds",
+      "name": "Venue: The Country Club",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
+      "events_found": 1,
+      "events_after_filter": 1,
       "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
-      "name": "Venue: Landers Center",
-      "success": true,
-      "events_found": 12,
-      "events_after_filter": 0,
-      "events_filtered": 12,
       "error": null
     },
     {
-      "name": "Venue: Hotel Pontotoc",
-      "success": false,
+      "name": "Venue: Memphis Listening Lab",
+      "success": true,
       "events_found": 0,
       "events_after_filter": 0,
       "events_filtered": 0,
-      "error": "Events Calendar API error: Expecting value: line 1 column 1 (char 0)"
+      "error": "0 events returned \u2014 Events Calendar API may have moved"
+    },
+    {
+      "name": "Venue: Orpheum Theatre",
+      "success": true,
+      "events_found": 20,
+      "events_after_filter": 20,
+      "events_filtered": 0,
+      "error": null
     },
     {
       "name": "Venue: Nashoba",
@@ -177,12 +161,36 @@
       "error": null
     },
     {
+      "name": "Venue: Landers Center",
+      "success": true,
+      "events_found": 12,
+      "events_after_filter": 0,
+      "events_filtered": 12,
+      "error": null
+    },
+    {
+      "name": "Venue: South Main Sounds",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
       "name": "Venue: Flyway Brewing",
       "success": true,
       "events_found": 26,
       "events_after_filter": 11,
       "events_filtered": 15,
       "error": null
+    },
+    {
+      "name": "Venue: Hotel Pontotoc",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events returned \u2014 Events Calendar API may have moved"
     },
     {
       "name": "Venue: Society Memphis Skatepark and Coffee",
@@ -201,14 +209,6 @@
       "error": null
     },
     {
-      "name": "Venue: Memphis Listening Lab",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events returned \u2014 Events Calendar API may have moved"
-    },
-    {
       "name": "Venue: Huey's",
       "success": true,
       "events_found": 0,
@@ -217,10 +217,10 @@
       "error": "0 events from SiteWrench API"
     },
     {
-      "name": "Venue: Orpheum Theatre",
+      "name": "Venue: Hi Tone",
       "success": true,
-      "events_found": 20,
-      "events_after_filter": 20,
+      "events_found": 26,
+      "events_after_filter": 26,
       "events_filtered": 0,
       "error": null
     },
