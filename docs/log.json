@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-12-24T12:12:07.137835+00:00",
+  "run_timestamp": "2026-12-24T15:26:47.854063+00:00",
   "date_range": {
     "start": "2026-12-24",
     "end": "2026-12-31"
   },
-  "total_events_db": 4729,
-  "total_active_display": 45,
+  "total_events_db": 4730,
+  "total_active_display": 46,
   "data_store": "postgresql",
   "sources": [
     {
@@ -41,14 +41,6 @@
       "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
-      "name": "Venue: Hi Tone",
-      "success": true,
-      "events_found": 26,
-      "events_after_filter": 26,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
       "name": "Venue: Lafayette's Music Room",
       "success": true,
       "events_found": 347,
@@ -57,10 +49,10 @@
       "error": null
     },
     {
-      "name": "Venue: FedExForum",
+      "name": "Venue: Hi Tone",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
+      "events_found": 26,
+      "events_after_filter": 26,
       "events_filtered": 0,
       "error": null
     },
@@ -73,31 +65,7 @@
       "error": null
     },
     {
-      "name": "Venue: Grind City Amphitheater",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
-      "name": "Venue: Radians Amphitheater",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
-      "name": "Venue: BankPlus Amphitheater at Snowden Grove",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Cannon Center for the Performing Arts",
+      "name": "Venue: FedExForum",
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
@@ -113,11 +81,51 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
+      "name": "Venue: Radians Amphitheater",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
+      "name": "Venue: Cannon Center for the Performing Arts",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Grind City Amphitheater",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
       "name": "Venue: Satellite Music Hall",
       "success": true,
       "events_found": 26,
       "events_after_filter": 26,
       "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: BankPlus Amphitheater at Snowden Grove",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Germantown Performing Arts Center",
+      "success": true,
+      "events_found": 52,
+      "events_after_filter": 22,
+      "events_filtered": 30,
       "error": null
     },
     {
@@ -137,12 +145,12 @@
       "error": null
     },
     {
-      "name": "Venue: Nashoba",
+      "name": "Venue: Hotel Pontotoc",
       "success": true,
-      "events_found": 290,
-      "events_after_filter": 3,
-      "events_filtered": 287,
-      "error": null
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events returned \u2014 Events Calendar API may have moved"
     },
     {
       "name": "Venue: Memphis Listening Lab",
@@ -153,19 +161,19 @@
       "error": "0 events returned \u2014 Events Calendar API may have moved"
     },
     {
-      "name": "Venue: Hotel Pontotoc",
+      "name": "Venue: Nashoba",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events returned \u2014 Events Calendar API may have moved"
+      "events_found": 290,
+      "events_after_filter": 3,
+      "events_filtered": 287,
+      "error": null
     },
     {
-      "name": "Venue: Orpheum Theatre",
+      "name": "Venue: Flyway Brewing",
       "success": true,
-      "events_found": 20,
-      "events_after_filter": 19,
-      "events_filtered": 1,
+      "events_found": 26,
+      "events_after_filter": 10,
+      "events_filtered": 16,
       "error": null
     },
     {
@@ -177,27 +185,27 @@
       "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
-      "name": "Venue: Flyway Brewing",
-      "success": true,
-      "events_found": 26,
-      "events_after_filter": 10,
-      "events_filtered": 16,
-      "error": null
-    },
-    {
-      "name": "Venue: Landers Center",
-      "success": true,
-      "events_found": 12,
-      "events_after_filter": 0,
-      "events_filtered": 12,
-      "error": null
-    },
-    {
       "name": "Venue: Society Memphis Skatepark and Coffee",
       "success": true,
       "events_found": 10,
       "events_after_filter": 0,
       "events_filtered": 10,
+      "error": null
+    },
+    {
+      "name": "Venue: Orpheum Theatre",
+      "success": true,
+      "events_found": 20,
+      "events_after_filter": 19,
+      "events_filtered": 1,
+      "error": null
+    },
+    {
+      "name": "Venue: Memphis Symphony Orchestra",
+      "success": true,
+      "events_found": 12,
+      "events_after_filter": 12,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -209,19 +217,11 @@
       "error": "0 events from SiteWrench API"
     },
     {
-      "name": "Venue: Germantown Performing Arts Center",
-      "success": true,
-      "events_found": 52,
-      "events_after_filter": 22,
-      "events_filtered": 30,
-      "error": null
-    },
-    {
-      "name": "Venue: Memphis Symphony Orchestra",
+      "name": "Venue: Landers Center",
       "success": true,
       "events_found": 12,
-      "events_after_filter": 12,
-      "events_filtered": 0,
+      "events_after_filter": 0,
+      "events_filtered": 12,
       "error": null
     },
     {
@@ -259,8 +259,8 @@
     {
       "name": "Database",
       "success": true,
-      "events_found": 45,
-      "events_after_filter": 45,
+      "events_found": 46,
+      "events_after_filter": 46,
       "events_filtered": 0,
       "error": null
     }
@@ -335,6 +335,13 @@
       "date": "2026-12-26",
       "time": "8:00 pm",
       "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "DJ Loopy",
+      "venue": "Central Station Memphis",
+      "date": "2026-12-26",
+      "time": "9 PM - 1 AM",
+      "source": "artifact"
     },
     {
       "artist": "THIS IS MUSIC - Punk Rock SHOW!!!",
