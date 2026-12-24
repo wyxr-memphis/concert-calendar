@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-12-23T21:44:58.185161+00:00",
+  "run_timestamp": "2026-12-24T12:12:07.137835+00:00",
   "date_range": {
-    "start": "2026-12-23",
-    "end": "2026-12-30"
+    "start": "2026-12-24",
+    "end": "2026-12-31"
   },
-  "total_events_db": 4728,
-  "total_active_display": 42,
+  "total_events_db": 4729,
+  "total_active_display": 45,
   "data_store": "postgresql",
   "sources": [
     {
@@ -25,19 +25,27 @@
       "error": "No artifacts/ folder found"
     },
     {
-      "name": "Venue: Graceland Soundstage",
-      "success": true,
-      "events_found": 4,
-      "events_after_filter": 3,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
       "name": "Venue: Minglewood Hall",
       "success": true,
       "events_found": 34,
       "events_after_filter": 33,
       "events_filtered": 1,
+      "error": null
+    },
+    {
+      "name": "Venue: Overton Park Shell",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
+      "name": "Venue: Hi Tone",
+      "success": true,
+      "events_found": 26,
+      "events_after_filter": 26,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -49,14 +57,6 @@
       "error": null
     },
     {
-      "name": "Venue: Radians Amphitheater",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
       "name": "Venue: FedExForum",
       "success": true,
       "events_found": 2,
@@ -65,23 +65,23 @@
       "error": null
     },
     {
-      "name": "Venue: Cannon Center for the Performing Arts",
+      "name": "Venue: Graceland Soundstage",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
-      "events_filtered": 0,
+      "events_found": 4,
+      "events_after_filter": 3,
+      "events_filtered": 1,
       "error": null
     },
     {
-      "name": "Venue: Satellite Music Hall",
+      "name": "Venue: Grind City Amphitheater",
       "success": true,
-      "events_found": 26,
-      "events_after_filter": 26,
+      "events_found": 0,
+      "events_after_filter": 0,
       "events_filtered": 0,
-      "error": null
+      "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Bluesville at Horseshoe",
+      "name": "Venue: Radians Amphitheater",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -97,7 +97,15 @@
       "error": null
     },
     {
-      "name": "Venue: Grind City Amphitheater",
+      "name": "Venue: Cannon Center for the Performing Arts",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Bluesville at Horseshoe",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -105,11 +113,11 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Germantown Performing Arts Center",
+      "name": "Venue: Satellite Music Hall",
       "success": true,
-      "events_found": 52,
-      "events_after_filter": 22,
-      "events_filtered": 30,
+      "events_found": 26,
+      "events_after_filter": 26,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -121,26 +129,10 @@
       "error": null
     },
     {
-      "name": "Venue: Overton Park Shell",
+      "name": "Venue: The Country Club",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
-      "name": "Venue: Hotel Pontotoc",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events returned \u2014 Events Calendar API may have moved"
-    },
-    {
-      "name": "Venue: Orpheum Theatre",
-      "success": true,
-      "events_found": 20,
-      "events_after_filter": 20,
+      "events_found": 1,
+      "events_after_filter": 1,
       "events_filtered": 0,
       "error": null
     },
@@ -161,6 +153,22 @@
       "error": "0 events returned \u2014 Events Calendar API may have moved"
     },
     {
+      "name": "Venue: Hotel Pontotoc",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events returned \u2014 Events Calendar API may have moved"
+    },
+    {
+      "name": "Venue: Orpheum Theatre",
+      "success": true,
+      "events_found": 20,
+      "events_after_filter": 19,
+      "events_filtered": 1,
+      "error": null
+    },
+    {
       "name": "Venue: South Main Sounds",
       "success": true,
       "events_found": 0,
@@ -169,11 +177,11 @@
       "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
-      "name": "Venue: The Country Club",
+      "name": "Venue: Flyway Brewing",
       "success": true,
-      "events_found": 1,
-      "events_after_filter": 1,
-      "events_filtered": 0,
+      "events_found": 26,
+      "events_after_filter": 10,
+      "events_filtered": 16,
       "error": null
     },
     {
@@ -185,27 +193,11 @@
       "error": null
     },
     {
-      "name": "Venue: Flyway Brewing",
-      "success": true,
-      "events_found": 26,
-      "events_after_filter": 11,
-      "events_filtered": 15,
-      "error": null
-    },
-    {
       "name": "Venue: Society Memphis Skatepark and Coffee",
       "success": true,
       "events_found": 10,
       "events_after_filter": 0,
       "events_filtered": 10,
-      "error": null
-    },
-    {
-      "name": "Venue: Memphis Symphony Orchestra",
-      "success": true,
-      "events_found": 13,
-      "events_after_filter": 13,
-      "events_filtered": 0,
       "error": null
     },
     {
@@ -217,10 +209,18 @@
       "error": "0 events from SiteWrench API"
     },
     {
-      "name": "Venue: Hi Tone",
+      "name": "Venue: Germantown Performing Arts Center",
       "success": true,
-      "events_found": 26,
-      "events_after_filter": 26,
+      "events_found": 52,
+      "events_after_filter": 22,
+      "events_filtered": 30,
+      "error": null
+    },
+    {
+      "name": "Venue: Memphis Symphony Orchestra",
+      "success": true,
+      "events_found": 12,
+      "events_after_filter": 12,
       "events_filtered": 0,
       "error": null
     },
@@ -236,92 +236,36 @@
       "name": "Venue: Blues City Cafe",
       "success": true,
       "events_found": 31,
-      "events_after_filter": 9,
-      "events_filtered": 22,
+      "events_after_filter": 8,
+      "events_filtered": 23,
       "error": null
     },
     {
       "name": "Venue: Hernando's Hideaway",
       "success": true,
       "events_found": 21,
-      "events_after_filter": 20,
-      "events_filtered": 1,
+      "events_after_filter": 19,
+      "events_filtered": 2,
       "error": null
     },
     {
       "name": "Venue: Growlers",
       "success": true,
-      "events_found": 22,
-      "events_after_filter": 22,
+      "events_found": 21,
+      "events_after_filter": 21,
       "events_filtered": 0,
       "error": null
     },
     {
       "name": "Database",
       "success": true,
-      "events_found": 42,
-      "events_after_filter": 42,
+      "events_found": 45,
+      "events_after_filter": 45,
       "events_filtered": 0,
       "error": null
     }
   ],
   "events": [
-    {
-      "artist": "Happy Holidaze: Spaceman's Dead Friends, Willie G.'s Psychedelic Duo",
-      "venue": "B-Side Memphis",
-      "date": "2026-12-23",
-      "time": "7:30 PM - Late",
-      "source": "artifact"
-    },
-    {
-      "artist": "Ghost Town Blues Band",
-      "venue": "Blues City Cafe",
-      "date": "2026-12-23",
-      "time": "7:00 pm",
-      "source": "scraper:blues_city_cafe"
-    },
-    {
-      "artist": "WINTER PARADOX",
-      "venue": "Growlers",
-      "date": "2026-12-23",
-      "time": "8 PM",
-      "source": "scraper:growlers"
-    },
-    {
-      "artist": "Open Jam Night - NO COVER",
-      "venue": "Hernando's Hideaway",
-      "date": "2026-12-23",
-      "time": null,
-      "source": "scraper:hernando_s_hideaway"
-    },
-    {
-      "artist": "Things to do in Memphis when you\u2019re dead [Small Room-Downstairs]",
-      "venue": "Hi Tone",
-      "date": "2026-12-23",
-      "time": null,
-      "source": "scraper:hi_tone"
-    },
-    {
-      "artist": "As We Near the Exit: Outside Source, Ben Callicott, Old News, Digital Tech",
-      "venue": "Memphis Print Shop",
-      "date": "2026-12-23",
-      "time": "9 PM",
-      "source": "artifact"
-    },
-    {
-      "artist": "Merry Melodies on Main: A Wurlitzer Holiday Celebration",
-      "venue": "Orpheum Theatre",
-      "date": "2026-12-23",
-      "time": null,
-      "source": "scraper:orpheum_theatre"
-    },
-    {
-      "artist": "Handel\u2019s Messiah",
-      "venue": "St. Paul United Methodist Church",
-      "date": "2026-12-23",
-      "time": "7:30 PM",
-      "source": "scraper:memphis_symphony_orchestra"
-    },
     {
       "artist": "Devil Train",
       "venue": "B-Side Memphis",
@@ -559,6 +503,83 @@
       "date": "2026-12-30",
       "time": "7 PM",
       "source": "scraper:growlers"
+    },
+    {
+      "artist": "DJ Brilli w/ Jay Xavaire, DJ Rhinestonee",
+      "venue": "Bar DKDC",
+      "date": "2026-12-31",
+      "time": "10 PM",
+      "source": "artifact"
+    },
+    {
+      "artist": "NYE: Optic Sink, Aquarian Blood, Drop Ceiling, Zas Tou Pil, DJs JB Horrell, Damp Velour, Dark Allie, Alec & Meredith & Bennett",
+      "venue": "Print Shop",
+      "date": "2026-12-31",
+      "time": "8 PM",
+      "source": "manual"
+    },
+    {
+      "artist": "Devil Train",
+      "venue": "B-Side Memphis",
+      "date": "2026-12-31",
+      "time": "9:30 PM",
+      "source": "artifact"
+    },
+    {
+      "artist": "NEW YEAR, NEW BASS",
+      "venue": "Growlers",
+      "date": "2026-12-31",
+      "time": "8 PM",
+      "source": "scraper:growlers"
+    },
+    {
+      "artist": "Blue Suede Sisters Present: Dildo Fencing [Big Room-Upstairs]",
+      "venue": "Hi Tone",
+      "date": "2026-12-31",
+      "time": null,
+      "source": "scraper:hi_tone"
+    },
+    {
+      "artist": "HEELS / Wagoneer / Accept It! / Bog Boys / F!irst [Small Room-Downstairs]",
+      "venue": "Hi Tone",
+      "date": "2026-12-31",
+      "time": null,
+      "source": "scraper:hi_tone"
+    },
+    {
+      "artist": "Neon Noir [Big Room-Upstairs]",
+      "venue": "Hi Tone",
+      "date": "2026-12-31",
+      "time": null,
+      "source": "scraper:hi_tone"
+    },
+    {
+      "artist": "Landslide - A Tribute to the Music of Fleetwood Mac",
+      "venue": "Lafayette's Music Room",
+      "date": "2026-12-31",
+      "time": "6 PM",
+      "source": "scraper:lafayette_s_music_room"
+    },
+    {
+      "artist": "Midnight Masquerade: NYE 2027",
+      "venue": "Lafayette's Music Room",
+      "date": "2026-12-31",
+      "time": "5 PM",
+      "source": "scraper:lafayette_s_music_room"
+    },
+    {
+      "artist": "Midnight Masquerade: NYE 2027 feat. Landslide and Twin Soul",
+      "venue": "Lafayette's Music Room",
+      "date": "2026-12-31",
+      "time": "5 PM",
+      "source": "scraper:lafayette_s_music_room"
+    },
+    {
+      "artist": "Twin Soul",
+      "venue": "Lafayette's Music Room",
+      "date": "2026-12-31",
+      "time": "10 PM",
+      "source": "scraper:lafayette_s_music_room"
     }
   ]
 }
