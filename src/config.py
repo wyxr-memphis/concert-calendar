@@ -291,6 +291,19 @@ VENUES = {
         "calendar_url": "https://countryclub901.com/",
         "scraper": "country_club",
     },
+    "tin_roof": {
+        # The name matches the DB row Slack uploads already created.
+        "name": "Tin Roof Memphis",
+        "aliases": ["tin roof", "tin roof memphis", "tin roof beale", "tin roof beale street", "315 beale"],
+        "neighborhood": "Downtown/Beale Street",
+        "calendar_url": "https://tinroofmemphis.com/live-music-events/",
+        "scraper": "gigwell",
+        # The `agency` attribute of the page's <gigwell-gigstream> tag
+        "gigwell_agency_id": "315643",
+        # Whole-word regexes on the title: listings that are not shows. The
+        # feed misspells "Grizzlies".
+        "exclude_patterns": [r"home game", r"watch party", r"trivia", r"private (?:event|party)"],
+    },
     "bside": {
         "name": "B-Side Memphis",
         "aliases": ["b-side", "bside", "b side", "b-side memphis"],

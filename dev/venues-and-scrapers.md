@@ -9,7 +9,7 @@ fetcher. **Counts below drift — regenerate rather than trusting them:**
 python3 -c "import sys;sys.path.insert(0,'.');from src.config import VENUES;print(len(VENUES))"
 ```
 
-## Configured venues (32 at last count)
+## Configured venues (33 at last count)
 
 **Ticketmaster by venue ID (7)** — `ticketmaster_venue`: BankPlus Amphitheater at Snowden
 Grove, Bluesville at Horseshoe, Cannon Center, FedExForum, Grind City Amphitheater, Radians
@@ -35,6 +35,8 @@ through the Cloudflare proxy fallback (`requires_proxy` — see below).
 (`include_patterns` — see below).
 
 **Homepage cards + event pages (1)** — `country_club`: The Country Club (see below).
+
+**Gigwell widget API (1)** — `gigwell`: Tin Roof Memphis (see below).
 
 Venue scrapers use the 6-month range (`SCRAPER_END_DATE`) for the interactive calendar.
 
@@ -373,6 +375,27 @@ homepage renders the events as cards, and each event page carries a Schema.org `
 - **The weekly dance lessons are plain page text, not event cards**, so they are not picked up.
 - **No bare `country club` alias** — Memphis Country Club is a different place, and
   `is_music_event()` treats any title containing an alias as music.
+
+### Tin Roof Memphis — Gigwell API
+
+Added 2026-12-26. Beale Street bar (315 Beale) with live bands and DJs most nights. The
+calendar page only embeds a `<gigwell-gigstream agency="315643">` widget; `_fetch_gigwell`
+calls the public endpoint that widget reads, `api.gigwell.com/api/gigs?agencies=<id>`, and
+never fetches the venue page. No token: the embed carries none and the API asks for none.
+
+- **Reusable for any Gigwell venue:** look for `gigwell-gigstream` in the page source and put
+  its `agency` attribute in `gigwell_agency_id`.
+- **Times are real UTC** with `eventTimeZone` alongside, so they are converted (unlike The
+  Country Club's).
+- **It is a high-volume source:** ~130 listings over six months on the day it was added, up to
+  five a night, with house acts (DJ Bori, Rodell McCord, Computermane) on repeat.
+- **`exclude_patterns`** drops titles that are not shows ("Grizzles Home Game Mondays", their
+  spelling). It is a denylist for the reason Society's is: everything else is billed by act
+  name alone, so `is_music_event()` would drop real shows.
+- **Almost no listing has a ticket link** (1 of 140), so the rest link to the calendar page.
+- **No artwork:** the feed's images are 200px artist thumbnails, and Last Call Legend's
+  belongs to a profile under another name.
+- **The name is `Tin Roof Memphis`** because Slack uploads had already created that DB row.
 
 ### Society Memphis — Wix Events, filtered to music
 
