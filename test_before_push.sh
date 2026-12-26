@@ -259,6 +259,18 @@ else
 fi
 echo ""
 
+# Check 13f: Gigwell scraper, Tin Roof (offline — no DB, no network)
+echo "1️⃣3️⃣f Running Gigwell (Tin Roof) scraper tests..."
+if python3 scripts/test_gigwell_scraper.py > /tmp/gigwell_scraper_tests.log 2>&1; then
+    echo -e "${GREEN}   ✓ Gigwell scraper tests passed${NC}"
+    PASSED=$((PASSED + 1))
+else
+    echo -e "${RED}   ✗ Gigwell scraper tests failed${NC}"
+    tail -20 /tmp/gigwell_scraper_tests.log | sed 's/^/     /'
+    FAILED=$((FAILED + 1))
+fi
+echo ""
+
 # Check 14: Browser XSS test (needs playwright + chromium; skips itself if absent)
 echo "1️⃣4️⃣  Running browser XSS test..."
 if python3 scripts/test_xss_browser.py > /tmp/xss_browser_tests.log 2>&1; then

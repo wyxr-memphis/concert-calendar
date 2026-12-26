@@ -10,7 +10,7 @@ import html as _html
 import json
 import re
 import time
-from datetime import datetime, date
+from datetime import datetime, date, timedelta
 from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
 from bs4 import BeautifulSoup
@@ -182,6 +182,10 @@ def _scrape_venue(venue_key: str, venue_info: dict) -> SourceResult:
     # The Country Club — homepage cards plus one detail page per event
     if scraper_type == "country_club":
         return _fetch_country_club(venue_info)
+
+    # Gigwell "gigstream" widget — JSON API keyed by the agency id in config
+    if scraper_type == "gigwell":
+        return _fetch_gigwell(venue_info)
 
     # Elfsight widget — JSON API keyed by the widget id in config; the venue
     # page itself holds nothing we need
@@ -2117,6 +2121,79 @@ def _fetch_country_club(venue_info: dict) -> SourceResult:
     except requests.exceptions.RequestException as e:
         result.success = False
         result.error_message = f"Request failed: {str(e)[:80]}"
+    except Exception as e:
+        result.success = False
+        result.error_message = f"Parse error: {str(e)[:80]}"
+
+    return result
+
+
+# Gigwell is booking software; venues embed its "gigstream" widget, which reads
+# this public JSON endpoint with nothing but the agency id from the embed tag.
+_GIGWELL_API = "https://api.gigwell.com/api/gigs"
+
+
+def _fetch_gigwell(venue_info: dict) -> SourceResult:
+    """Fetch a venue's shows from the API behind its Gigwell widget."""
+    name = venue_info["name"]
+    result = SourceResult(source_name=f"Venue: {name}")
+    central = ZoneInfo("America/Chicago")
+    exclude = re.compile(
+        r"\b(?:" + "|".join(venue_info.get("exclude_patterns") or [r"(?!)"]) + r")\b", re.I)
+
+    try:
+        resp = get_with_retry(
+            _GIGWELL_API,
+            params={
+                "agencies": venue_info["gigwell_agency_id"],
+                "startDate": f"{START_DATE.isoformat()}T00:00:00.000Z",
+                # A late show on the last day is already the next day in UTC.
+                "endDate": f"{(SCRAPER_END_DATE + timedelta(days=1)).isoformat()}T12:00:00.000Z",
+                "limit": 1000,  # what the widget itself asks for
+                "direction": "ASC",
+            },
+            headers=PLAIN_HEADERS, timeout=20)
+        resp.raise_for_status()
+        data = resp.json()
+
+        # Gig titles lose some capitals ("Rodell Mccord"); the artist profile
+        # has them right.
+        spelling = {p["title"].strip().lower(): p["title"].strip()
+                    for p in data.get("profiles") or [] if p.get("title")}
+
+        events, non_music = [], 0
+        for gig in data.get("results") or []:
+            title = (gig.get("artistTitle") or ", ".join(gig.get("artists") or [])).strip()
+            try:
+                start = datetime.fromisoformat(
+                    gig["startDateTime"].replace("Z", "+00:00")).astimezone(central)
+            except (KeyError, AttributeError, ValueError):
+                continue
+            if not title:
+                continue
+            if exclude.search(title):
+                non_music += 1
+                continue
+            ticket_url = gig.get("ticketUrl") or ""
+            events.append(Event(
+                artist=spelling.get(title.lower(), title),
+                venue=name,
+                date=start.date(),
+                time=format_event_time(start),
+                source=_venue_source_tag(name),
+                url=ticket_url if ticket_url.startswith(("http://", "https://"))
+                else venue_info["calendar_url"],
+            ))
+
+        _collect_in_window(result, events, "")
+        result.events_found += non_music
+        result.events_filtered += non_music
+        result.error_message = (None if result.events_found else
+                                "0 events from the Gigwell API — agency id may have changed")
+
+    except requests.exceptions.RequestException as e:
+        result.success = False
+        result.error_message = f"Gigwell API error: {str(e)[:80]}"
     except Exception as e:
         result.success = False
         result.error_message = f"Parse error: {str(e)[:80]}"
