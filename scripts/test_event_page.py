@@ -162,8 +162,11 @@ def test_jsonld():
     # 8 PM on Nov 5 is CST (UTC-6) — the DST transition is Nov 1 in 2026.
     check("startDate carries the Central offset", data["startDate"],
           "2026-11-05T20:00:00-06:00")
-    check("endDate is three hours later", data["endDate"],
-          "2026-11-05T23:00:00-06:00")
+    # The listing gives no end time, so only the day is claimed.
+    check("endDate is the show's date", data["endDate"], "2026-11-05")
+    ranged = _jsonld(render_event_page(dict(GOOD_EVENT, start_time="9 PM - 1 AM"), BASE))
+    check("a listed end time is used, past midnight", ranged["endDate"],
+          "2026-11-06T01:00:00-06:00")
     check("location type", data["location"]["@type"], "MusicVenue")
     check("location name", data["location"]["name"], "Minglewood Hall")
     check("city", data["location"]["address"]["addressLocality"], "Memphis")

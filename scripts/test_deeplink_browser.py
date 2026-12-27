@@ -222,6 +222,9 @@ def main():
             check("startDate carries a Central offset",
                   str(first.get("startDate", "")).endswith(("-05:00", "-06:00")),
                   str(first.get("startDate")))
+            # The fixture lists no end time, so the page claims only the day.
+            check.equals("endDate is the show's date",
+                         first.get("endDate"), str(first.get("startDate", ""))[:10])
             check.equals("location is a venue",
                          first.get("location", {}).get("@type"), "MusicVenue")
 

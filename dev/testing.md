@@ -9,7 +9,7 @@ git push origin main
 ```
 
 Runs **18 numbered checks** (plus 13b, 13c and 16b): env vars, dependencies, DB connection, exposed-key scan, Python syntax,
-git status, and fifteen regression suites. There is no test framework — each suite is a standalone
+git status, and seventeen regression suites. There is no test framework — each suite is a standalone
 script following the `scripts/test_*.py` convention, offline except for the DB connection check.
 
 | Suite | Covers |
@@ -25,6 +25,7 @@ script following the `scripts/test_*.py` convention, offline except for the DB c
 | `scripts/test_import_merge.py` | update-on-duplicate imports: the fill-only `fields_to_fill` rule, Import → Confirm buckets, Submission Approve merge (no orphan upload), Slack 🔄/ℹ️ reply + rebuild trigger — every DB helper stubbed |
 | `scripts/test_escaping.mjs` | `escAttr`/`safeUrl` vs attack payloads |
 | `scripts/test_analytics_url.mjs` | `analyticsUrl`/`analyticsDomain`: the GA4 `destination_url` value stays ≤ 100 chars, Google redirects unwrapped, query/www dropped |
+| `scripts/test_event_end_times.mjs` | the calendar buttons' end time across midnight, month and year ends, and the page's structured-data `endDate` |
 | `scripts/test_ticketmaster_pagination.py` | paging, 1000-item ceiling, non-terminating API |
 | `scripts/test_ics_feed.py` | ICS DST offsets, RFC 5545 folding/escaping, UID stability |
 | `scripts/test_event_page.py` | `/e/<id>` escaping, JSON-LD, price parsing, 404/503 routes |
@@ -58,7 +59,7 @@ must stay that way:
 
 Anything new that mutates state needs the same treatment.
 
-## Expect 28/28, not "all checks passed"
+## Expect 29/29, not "all checks passed"
 
 The five browser suites need Chromium:
 
@@ -67,8 +68,8 @@ pip3 install playwright && python3 -m playwright install chromium
 ```
 
 They **skip cleanly when absent** — so a green run can hide them. Check the count: skipping all
-five shows as `23/23`. (The total exceeds the 19 numbered checks because check 1 counts two
-env vars and 13b, 13c, 13d, 13e, 13f, 16b and 16c are extra suites.) Override discovery with `CHROME_PATH` if needed.
+five shows as `24/24`. (The total exceeds the 19 numbered checks because check 1 counts two
+env vars and 8c, 13b, 13c, 13d, 13e, 13f, 16b and 16c are extra suites.) Override discovery with `CHROME_PATH` if needed.
 
 Chromium discovery and the static file server are shared in `scripts/browser_test_util.py`,
 whose `Checker.equals()` exists because a truthiness check silently passes any non-empty value

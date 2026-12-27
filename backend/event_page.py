@@ -23,14 +23,14 @@ the rest into markup.
 
 import json
 import re
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from html import escape as _html_escape
 from typing import Optional
 from zoneinfo import ZoneInfo
 
 from src.time_format import (
-    DEFAULT_DURATION_HOURS,
     parse_start_time,
+    schema_end_date,
     strftime_nopad,
 )
 
@@ -250,7 +250,7 @@ def _event_jsonld(
             tzinfo=CENTRAL,
         )
         data["startDate"] = start.isoformat()
-        data["endDate"] = (start + timedelta(hours=DEFAULT_DURATION_HOURS)).isoformat()
+        data["endDate"] = schema_end_date(event_date, event.get("start_time"), CENTRAL)
 
     if image_url:
         data["image"] = [image_url]

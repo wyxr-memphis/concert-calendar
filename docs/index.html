@@ -2585,7 +2585,9 @@
 
         function _chicagoISO(y, mo, d, h, min) {
             try {
-                const probe = new Date(Date.UTC(y, mo - 1, d, 12, 0, 0));
+                // Probed at the time itself (6 h behind UTC), not at noon: a show
+                // ending 1 AM the night the clocks change is still on the old offset.
+                const probe = new Date(Date.UTC(y, mo - 1, d, h + 6, min));
                 const fmt = new Intl.DateTimeFormat('en', { timeZone: 'America/Chicago', timeZoneName: 'shortOffset' });
                 const parts = fmt.formatToParts(probe);
                 const tzName = (parts.find(p => p.type === 'timeZoneName') || {}).value || 'GMT-6';
@@ -2621,9 +2623,13 @@
             const parsed = _parseEventStartTime(ev.start_time);
             const startH = parsed ? parsed.hour : 20;
             const startMin = parsed ? parsed.minute : 0;
-            let endH = startH + 3;
-            let endD = d;
-            if (endH >= 24) { endH -= 24; endD += 1; }
+            // Through Date, so a late show on the 31st ends in the next month
+            // (Dec 31 at 10 PM ends Jan 1, not "Dec 32").
+            const end = new Date(Date.UTC(y, mo - 1, d, startH + 3, startMin));
+            const endY = end.getUTCFullYear();
+            const endMo = end.getUTCMonth() + 1;
+            const endD = end.getUTCDate();
+            const endH = end.getUTCHours();
 
             const title = ev.title || '';
             const location = ev.venue ? `${ev.venue}, Memphis, TN` : 'Memphis, TN';
@@ -2645,7 +2651,7 @@
 
             const gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
                 '&text=' + encodeURIComponent(title) +
-                '&dates=' + fmtCal(y, mo, d, startH, startMin) + '/' + fmtCal(y, mo, endD, endH, startMin) +
+                '&dates=' + fmtCal(y, mo, d, startH, startMin) + '/' + fmtCal(endY, endMo, endD, endH, startMin) +
                 '&ctz=America%2FChicago' +
                 '&details=' + encodeURIComponent(plainDesc) +
                 '&location=' + encodeURIComponent(location);
@@ -2655,7 +2661,7 @@
                 '&rru=addevent' +
                 '&subject=' + encodeURIComponent(title) +
                 '&startdt=' + encodeURIComponent(_chicagoISO(y, mo, d, startH, startMin)) +
-                '&enddt=' + encodeURIComponent(_chicagoISO(y, mo, endD, endH, startMin)) +
+                '&enddt=' + encodeURIComponent(_chicagoISO(endY, endMo, endD, endH, startMin)) +
                 '&body=' + encodeURIComponent(plainDesc) +
                 '&location=' + encodeURIComponent(location);
 
@@ -2670,7 +2676,7 @@
                 'BEGIN:VEVENT',
                 'UID:' + uid,
                 'DTSTART;TZID=America/Chicago:' + fmtCal(y, mo, d, startH, startMin),
-                'DTEND;TZID=America/Chicago:' + fmtCal(y, mo, endD, endH, startMin),
+                'DTEND;TZID=America/Chicago:' + fmtCal(endY, endMo, endD, endH, startMin),
                 'SUMMARY:' + icsEsc(title),
                 'DESCRIPTION:' + icsEsc(plainDesc),
                 'LOCATION:' + icsEsc(location),
@@ -4147,6 +4153,7 @@
                     name: ev.title || 'Live Music',
                     url: url,
                     startDate: _jsonLdStartDate(ev),
+                    endDate: _jsonLdEndDate(ev),
                     eventStatus: 'https://schema.org/EventScheduled',
                     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
                     location: {
@@ -4194,6 +4201,25 @@
             const h = parsed ? parsed.hour : 20;
             const min = parsed ? parsed.minute : 0;
             return _chicagoISO(y, mo, d, h, min);
+        }
+
+        // The end time a listing gives ("9 PM - 1 AM"), on the next day when
+        // it runs past midnight; otherwise just the show's date, because most
+        // listings never say when a show ends and this is read as fact.
+        // Mirrors schema_end_date in src/time_format.py; change both or neither.
+        function _jsonLdEndDate(ev) {
+            const [y, mo, d] = (ev.date || '').split('-').map(Number);
+            if (!y || !mo || !d) return undefined;
+            const day = `${y}-${_padZ(mo)}-${_padZ(d)}`;
+            const t = _tidyStartTime(ev.start_time);
+            const start = t.startHM;
+            const end = _tidyStartTime(t.until).startHM;
+            if (!start || !end) return day;
+            const length = (end.hour * 60 + end.minute) - (start.hour * 60 + start.minute);
+            if (length === 0) return day;
+            // Through Date, so the night of the 31st rolls into the next month.
+            const on = new Date(Date.UTC(y, mo - 1, length < 0 ? d + 1 : d));
+            return _chicagoISO(on.getUTCFullYear(), on.getUTCMonth() + 1, on.getUTCDate(), end.hour, end.minute);
         }
 
         // ---- Row building blocks ----
