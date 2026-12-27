@@ -21,6 +21,7 @@ script following the `scripts/test_*.py` convention, offline except for the DB c
 | `scripts/test_society_scraper.py` | Society Memphis music filter vs. its live calendar titles, shared Wix Events reader (Flyway) |
 | `scripts/test_mosh_scraper.py` | MoSH homepage card parser against the live strip of 2026-10-30, and the shared `include_patterns` filter: laser shows and music films kept, planetarium/camp/exhibit listings dropped, whole-word matching |
 | `scripts/test_country_club_scraper.py` | The Country Club: homepage cards, local-time-stamped-as-UTC start times, ticket link and poster from the event page, detail-page failure keeps the event |
+| `scripts/test_gigwell_scraper.py` | Tin Roof (Gigwell API): UTC start times to Central dates, basketball nights filtered, profile capitalization, ticket-link fallback, empty/failed feed reported |
 | `scripts/test_import_merge.py` | update-on-duplicate imports: the fill-only `fields_to_fill` rule, Import → Confirm buckets, Submission Approve merge (no orphan upload), Slack 🔄/ℹ️ reply + rebuild trigger — every DB helper stubbed |
 | `scripts/test_escaping.mjs` | `escAttr`/`safeUrl` vs attack payloads |
 | `scripts/test_analytics_url.mjs` | `analyticsUrl`/`analyticsDomain`: the GA4 `destination_url` value stays ≤ 100 chars, Google redirects unwrapped, query/www dropped |
@@ -57,7 +58,7 @@ must stay that way:
 
 Anything new that mutates state needs the same treatment.
 
-## Expect 27/27, not "all checks passed"
+## Expect 28/28, not "all checks passed"
 
 The five browser suites need Chromium:
 
@@ -66,8 +67,8 @@ pip3 install playwright && python3 -m playwright install chromium
 ```
 
 They **skip cleanly when absent** — so a green run can hide them. Check the count: skipping all
-five shows as `22/22`. (The total exceeds the 19 numbered checks because check 1 counts two
-env vars and 13b, 13c, 13d, 13e, 16b and 16c are extra suites.) Override discovery with `CHROME_PATH` if needed.
+five shows as `23/23`. (The total exceeds the 19 numbered checks because check 1 counts two
+env vars and 13b, 13c, 13d, 13e, 13f, 16b and 16c are extra suites.) Override discovery with `CHROME_PATH` if needed.
 
 Chromium discovery and the static file server are shared in `scripts/browser_test_util.py`,
 whose `Checker.equals()` exists because a truthiness check silently passes any non-empty value
