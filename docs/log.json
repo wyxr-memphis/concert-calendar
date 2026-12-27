@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-12-27T21:12:31.866981+00:00",
+  "run_timestamp": "2026-12-27T22:38:29.798207+00:00",
   "date_range": {
     "start": "2026-12-27",
     "end": "2027-01-03"
   },
-  "total_events_db": 4863,
-  "total_active_display": 50,
+  "total_events_db": 4864,
+  "total_active_display": 60,
   "data_store": "postgresql",
   "sources": [
     {
@@ -33,20 +33,12 @@
       "error": null
     },
     {
-      "name": "Venue: Lafayette's Music Room",
+      "name": "Venue: Overton Park Shell",
       "success": true,
-      "events_found": 347,
-      "events_after_filter": 7,
-      "events_filtered": 340,
-      "error": null
-    },
-    {
-      "name": "Venue: Hi Tone",
-      "success": true,
-      "events_found": 25,
-      "events_after_filter": 25,
+      "events_found": 0,
+      "events_after_filter": 0,
       "events_filtered": 0,
-      "error": null
+      "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
       "name": "Venue: Graceland Soundstage",
@@ -54,6 +46,14 @@
       "events_found": 4,
       "events_after_filter": 3,
       "events_filtered": 1,
+      "error": null
+    },
+    {
+      "name": "Venue: Lafayette's Music Room",
+      "success": true,
+      "events_found": 347,
+      "events_after_filter": 7,
+      "events_filtered": 340,
       "error": null
     },
     {
@@ -73,20 +73,20 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Grind City Amphitheater",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
       "name": "Venue: Cannon Center for the Performing Arts",
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
       "events_filtered": 0,
       "error": null
+    },
+    {
+      "name": "Venue: Grind City Amphitheater",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
     },
     {
       "name": "Venue: Satellite Music Hall",
@@ -97,35 +97,11 @@
       "error": null
     },
     {
-      "name": "Venue: Bluesville at Horseshoe",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
-      "name": "Venue: Overton Park Shell",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
       "name": "Venue: BankPlus Amphitheater at Snowden Grove",
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
       "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Museum of Science & History (MoSH)",
-      "success": true,
-      "events_found": 8,
-      "events_after_filter": 0,
-      "events_filtered": 8,
       "error": null
     },
     {
@@ -137,35 +113,27 @@
       "error": null
     },
     {
+      "name": "Venue: Bluesville at Horseshoe",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
+      "name": "Venue: Museum of Science & History (MoSH)",
+      "success": true,
+      "events_found": 8,
+      "events_after_filter": 0,
+      "events_filtered": 8,
+      "error": null
+    },
+    {
       "name": "Venue: The Country Club",
       "success": true,
       "events_found": 1,
       "events_after_filter": 1,
       "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Hotel Pontotoc",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events returned \u2014 Events Calendar API may have moved"
-    },
-    {
-      "name": "Venue: Memphis Listening Lab",
-      "success": true,
-      "events_found": 4,
-      "events_after_filter": 4,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Nashoba",
-      "success": true,
-      "events_found": 290,
-      "events_after_filter": 2,
-      "events_filtered": 288,
       "error": null
     },
     {
@@ -177,11 +145,51 @@
       "error": null
     },
     {
-      "name": "Venue: Flyway Brewing",
+      "name": "Venue: Orpheum Theatre",
       "success": true,
-      "events_found": 26,
-      "events_after_filter": 8,
-      "events_filtered": 18,
+      "events_found": 20,
+      "events_after_filter": 18,
+      "events_filtered": 2,
+      "error": null
+    },
+    {
+      "name": "Venue: Hotel Pontotoc",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events returned \u2014 Events Calendar API may have moved"
+    },
+    {
+      "name": "Venue: South Main Sounds",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
+      "name": "Venue: Nashoba",
+      "success": true,
+      "events_found": 290,
+      "events_after_filter": 2,
+      "events_filtered": 288,
+      "error": null
+    },
+    {
+      "name": "Venue: Landers Center",
+      "success": true,
+      "events_found": 12,
+      "events_after_filter": 0,
+      "events_filtered": 12,
+      "error": null
+    },
+    {
+      "name": "Venue: Memphis Listening Lab",
+      "success": true,
+      "events_found": 4,
+      "events_after_filter": 4,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -193,27 +201,19 @@
       "error": null
     },
     {
-      "name": "Venue: Orpheum Theatre",
+      "name": "Venue: Flyway Brewing",
       "success": true,
-      "events_found": 20,
-      "events_after_filter": 18,
-      "events_filtered": 2,
+      "events_found": 26,
+      "events_after_filter": 8,
+      "events_filtered": 18,
       "error": null
     },
     {
-      "name": "Venue: South Main Sounds",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
-      "name": "Venue: Landers Center",
+      "name": "Venue: Memphis Symphony Orchestra",
       "success": true,
       "events_found": 12,
-      "events_after_filter": 0,
-      "events_filtered": 12,
+      "events_after_filter": 12,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -225,10 +225,10 @@
       "error": "0 events from SiteWrench API"
     },
     {
-      "name": "Venue: Memphis Symphony Orchestra",
+      "name": "Venue: Hi Tone",
       "success": true,
-      "events_found": 12,
-      "events_after_filter": 12,
+      "events_found": 25,
+      "events_after_filter": 25,
       "events_filtered": 0,
       "error": null
     },
@@ -238,6 +238,14 @@
       "events_found": 24,
       "events_after_filter": 22,
       "events_filtered": 2,
+      "error": null
+    },
+    {
+      "name": "Venue: Blues City Cafe",
+      "success": true,
+      "events_found": 31,
+      "events_after_filter": 5,
+      "events_filtered": 26,
       "error": null
     },
     {
@@ -257,18 +265,10 @@
       "error": null
     },
     {
-      "name": "Venue: Blues City Cafe",
-      "success": true,
-      "events_found": 31,
-      "events_after_filter": 5,
-      "events_filtered": 26,
-      "error": null
-    },
-    {
       "name": "Database",
       "success": true,
-      "events_found": 50,
-      "events_after_filter": 50,
+      "events_found": 60,
+      "events_after_filter": 60,
       "events_filtered": 0,
       "error": null
     }
@@ -408,11 +408,46 @@
       "source": "artifact"
     },
     {
+      "artist": "INTRO",
+      "venue": "Barware",
+      "date": "2026-12-31",
+      "time": "10PM-1AM",
+      "source": "artifact"
+    },
+    {
+      "artist": "New Year's Eve on Beale Street: Glorilla, 8Ball & MJG, Bobby Rush, Carla Thomas, Duke Deuce, The Bar-Kay's, Gawd, Southern Avenue, Da Mtown Band, Eric Gales, Al Kapone, ThankGod4Cody, Talibah Safiya, Black Cream, Lina Beach, Jerome Chism, Marcella Simien, Stax Music Academy, Uriah Mitchell, Unapologetic, Mac Mercury, A Weirdo From Memphis, Auldin Brothers, DJ Bizzle, Bluebland, DJ Ni",
+      "venue": "Beale Street",
+      "date": "2026-12-31",
+      "time": null,
+      "source": "artifact"
+    },
+    {
+      "artist": "NYE: Epik",
+      "venue": "Eight & Sand",
+      "date": "2026-12-31",
+      "time": "9 PM - 1 AM",
+      "source": "artifact"
+    },
+    {
+      "artist": "Studio 54 New Years Eve: Delyrius, Katie Loopz, DJ Ash, DJ Nikki V, DJ Kolonis",
+      "venue": "Flyway Brewing Co",
+      "date": "2026-12-31",
+      "time": "8 PM",
+      "source": "artifact"
+    },
+    {
       "artist": "NEW YEAR, NEW BASS",
       "venue": "Growlers",
       "date": "2026-12-31",
       "time": "8 PM",
       "source": "scraper:growlers"
+    },
+    {
+      "artist": "Encore! Havenhaus New Year's Eve/Farewell Party: Bbymutha, DJ Shai, DJ Mousetwat, Lady Shaun, Just.Josh, DJ Lunaci",
+      "venue": "Havenhaus",
+      "date": "2026-12-31",
+      "time": "9PM-Late",
+      "source": "artifact"
     },
     {
       "artist": "Blue Suede Sisters Present: Dildo Fencing [Big Room-Upstairs]",
@@ -434,6 +469,13 @@
       "date": "2026-12-31",
       "time": null,
       "source": "scraper:hi_tone"
+    },
+    {
+      "artist": "New Year's Eve Celebration 2026",
+      "venue": "Hi Tone",
+      "date": "2026-12-31",
+      "time": "10 PM",
+      "source": "artifact"
     },
     {
       "artist": "Landslide - A Tribute to the Music of Fleetwood Mac",
@@ -464,6 +506,13 @@
       "source": "scraper:lafayette_s_music_room"
     },
     {
+      "artist": "New Year's Eve: DJ Bizkit, DJ Groovy, DJ Larry",
+      "venue": "Swamp Bar",
+      "date": "2026-12-31",
+      "time": "7PM - 2AM",
+      "source": "artifact"
+    },
+    {
       "artist": "New Year's Eve 2027",
       "venue": "Tin Roof Memphis",
       "date": "2026-12-31",
@@ -476,6 +525,27 @@
       "date": "2027-01-01",
       "time": "7 PM",
       "source": "scraper:growlers"
+    },
+    {
+      "artist": "INTRO",
+      "venue": "Barware",
+      "date": "2027-01-01",
+      "time": "10PM-2AM",
+      "source": "artifact"
+    },
+    {
+      "artist": "New Year's Party at Canvas: Von G\u00f6gh, Rosamii, Nikki V",
+      "venue": "Canvas",
+      "date": "2027-01-01",
+      "time": "10:00 PM - 2:00 AM",
+      "source": "artifact"
+    },
+    {
+      "artist": "New Years Day Party: Student Driver, Above Jupiter, Lookdown",
+      "venue": "Growlers",
+      "date": "2027-01-01",
+      "time": "8 PM",
+      "source": "artifact"
     },
     {
       "artist": "Almost Elton John",
