@@ -2623,9 +2623,13 @@
             const parsed = _parseEventStartTime(ev.start_time);
             const startH = parsed ? parsed.hour : 20;
             const startMin = parsed ? parsed.minute : 0;
-            let endH = startH + 3;
-            let endD = d;
-            if (endH >= 24) { endH -= 24; endD += 1; }
+            // Through Date, so a late show on the 31st ends in the next month
+            // (Dec 31 at 10 PM ends Jan 1, not "Dec 32").
+            const end = new Date(Date.UTC(y, mo - 1, d, startH + 3, startMin));
+            const endY = end.getUTCFullYear();
+            const endMo = end.getUTCMonth() + 1;
+            const endD = end.getUTCDate();
+            const endH = end.getUTCHours();
 
             const title = ev.title || '';
             const location = ev.venue ? `${ev.venue}, Memphis, TN` : 'Memphis, TN';
@@ -2647,7 +2651,7 @@
 
             const gcalUrl = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
                 '&text=' + encodeURIComponent(title) +
-                '&dates=' + fmtCal(y, mo, d, startH, startMin) + '/' + fmtCal(y, mo, endD, endH, startMin) +
+                '&dates=' + fmtCal(y, mo, d, startH, startMin) + '/' + fmtCal(endY, endMo, endD, endH, startMin) +
                 '&ctz=America%2FChicago' +
                 '&details=' + encodeURIComponent(plainDesc) +
                 '&location=' + encodeURIComponent(location);
@@ -2657,7 +2661,7 @@
                 '&rru=addevent' +
                 '&subject=' + encodeURIComponent(title) +
                 '&startdt=' + encodeURIComponent(_chicagoISO(y, mo, d, startH, startMin)) +
-                '&enddt=' + encodeURIComponent(_chicagoISO(y, mo, endD, endH, startMin)) +
+                '&enddt=' + encodeURIComponent(_chicagoISO(endY, endMo, endD, endH, startMin)) +
                 '&body=' + encodeURIComponent(plainDesc) +
                 '&location=' + encodeURIComponent(location);
 
@@ -2672,7 +2676,7 @@
                 'BEGIN:VEVENT',
                 'UID:' + uid,
                 'DTSTART;TZID=America/Chicago:' + fmtCal(y, mo, d, startH, startMin),
-                'DTEND;TZID=America/Chicago:' + fmtCal(y, mo, endD, endH, startMin),
+                'DTEND;TZID=America/Chicago:' + fmtCal(endY, endMo, endD, endH, startMin),
                 'SUMMARY:' + icsEsc(title),
                 'DESCRIPTION:' + icsEsc(plainDesc),
                 'LOCATION:' + icsEsc(location),
