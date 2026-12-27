@@ -1,10 +1,10 @@
 {
-  "run_timestamp": "2026-12-27T13:26:19.426562+00:00",
+  "run_timestamp": "2026-12-27T21:12:31.866981+00:00",
   "date_range": {
     "start": "2026-12-27",
     "end": "2027-01-03"
   },
-  "total_events_db": 4859,
+  "total_events_db": 4863,
   "total_active_display": 50,
   "data_store": "postgresql",
   "sources": [
@@ -41,6 +41,14 @@
       "error": null
     },
     {
+      "name": "Venue: Hi Tone",
+      "success": true,
+      "events_found": 25,
+      "events_after_filter": 25,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Venue: Graceland Soundstage",
       "success": true,
       "events_found": 4,
@@ -57,28 +65,28 @@
       "error": null
     },
     {
-      "name": "Venue: Cannon Center for the Performing Arts",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Overton Park Shell",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
       "name": "Venue: Radians Amphitheater",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
       "events_filtered": 0,
       "error": "0 events from Ticketmaster for this venue"
+    },
+    {
+      "name": "Venue: Grind City Amphitheater",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
+      "name": "Venue: Cannon Center for the Performing Arts",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
+      "error": null
     },
     {
       "name": "Venue: Satellite Music Hall",
@@ -97,35 +105,19 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
+      "name": "Venue: Overton Park Shell",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
       "name": "Venue: BankPlus Amphitheater at Snowden Grove",
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
       "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Grind City Amphitheater",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
-      "name": "Venue: Memphis Listening Lab",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events returned \u2014 Events Calendar API may have moved"
-    },
-    {
-      "name": "Venue: Germantown Performing Arts Center",
-      "success": true,
-      "events_found": 52,
-      "events_after_filter": 22,
-      "events_filtered": 30,
       "error": null
     },
     {
@@ -137,11 +129,19 @@
       "error": null
     },
     {
-      "name": "Venue: Tin Roof Memphis",
+      "name": "Venue: Germantown Performing Arts Center",
       "success": true,
-      "events_found": 138,
-      "events_after_filter": 127,
-      "events_filtered": 11,
+      "events_found": 52,
+      "events_after_filter": 22,
+      "events_filtered": 30,
+      "error": null
+    },
+    {
+      "name": "Venue: The Country Club",
+      "success": true,
+      "events_found": 1,
+      "events_after_filter": 1,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -153,10 +153,10 @@
       "error": "0 events returned \u2014 Events Calendar API may have moved"
     },
     {
-      "name": "Venue: The Country Club",
+      "name": "Venue: Memphis Listening Lab",
       "success": true,
-      "events_found": 1,
-      "events_after_filter": 1,
+      "events_found": 4,
+      "events_after_filter": 4,
       "events_filtered": 0,
       "error": null
     },
@@ -169,12 +169,12 @@
       "error": null
     },
     {
-      "name": "Venue: South Main Sounds",
+      "name": "Venue: Tin Roof Memphis",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
+      "events_found": 138,
+      "events_after_filter": 127,
+      "events_filtered": 11,
+      "error": null
     },
     {
       "name": "Venue: Flyway Brewing",
@@ -193,14 +193,6 @@
       "error": null
     },
     {
-      "name": "Venue: Landers Center",
-      "success": true,
-      "events_found": 12,
-      "events_after_filter": 0,
-      "events_filtered": 12,
-      "error": null
-    },
-    {
       "name": "Venue: Orpheum Theatre",
       "success": true,
       "events_found": 20,
@@ -209,11 +201,19 @@
       "error": null
     },
     {
-      "name": "Venue: Memphis Symphony Orchestra",
+      "name": "Venue: South Main Sounds",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
+      "name": "Venue: Landers Center",
       "success": true,
       "events_found": 12,
-      "events_after_filter": 12,
-      "events_filtered": 0,
+      "events_after_filter": 0,
+      "events_filtered": 12,
       "error": null
     },
     {
@@ -225,10 +225,10 @@
       "error": "0 events from SiteWrench API"
     },
     {
-      "name": "Venue: Hi Tone",
+      "name": "Venue: Memphis Symphony Orchestra",
       "success": true,
-      "events_found": 25,
-      "events_after_filter": 25,
+      "events_found": 12,
+      "events_after_filter": 12,
       "events_filtered": 0,
       "error": null
     },
@@ -241,19 +241,19 @@
       "error": null
     },
     {
-      "name": "Venue: Growlers",
-      "success": true,
-      "events_found": 20,
-      "events_after_filter": 20,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
       "name": "Venue: Hernando's Hideaway",
       "success": true,
       "events_found": 21,
       "events_after_filter": 20,
       "events_filtered": 1,
+      "error": null
+    },
+    {
+      "name": "Venue: Growlers",
+      "success": true,
+      "events_found": 20,
+      "events_after_filter": 20,
+      "events_filtered": 0,
       "error": null
     },
     {
