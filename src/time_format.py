@@ -15,6 +15,7 @@ sites keep their original format strings.
 """
 
 import re
+from datetime import datetime, timedelta
 
 # Each entry renders the field with no padding. Values are always digits, so
 # substituting them into the format string cannot introduce a new directive.
@@ -77,7 +78,8 @@ def format_event_time(value) -> str:
 # Applied when an event has no parseable start time. These mirror the values
 # the event modal's calendar buttons use in docs/index.html — the iCalendar
 # feed, the event permalink page and the modal must never disagree about when a
-# show is.
+# show is. The duration is a drawing aid for calendar apps only; structured data
+# goes through ``schema_end_date``, which never estimates.
 DEFAULT_START_HOUR = 20
 DEFAULT_DURATION_HOURS = 3
 
@@ -292,6 +294,32 @@ def parse_start_time(value):
     if hm:
         return hm
     return DEFAULT_START_HOUR, 0
+
+
+def schema_end_date(day, value, tz) -> str:
+    """The schema.org ``endDate`` for a show on ``day`` listed as ``value``.
+
+    Listings almost never say when a show ends, and this is published to search
+    engines as fact, so nothing is estimated here:
+
+    - an end time written in the listing ("9 PM - 1 AM") is used exactly, with
+      its Central offset, on the next day when it runs past midnight;
+    - otherwise the value is the show's own date with no time. Google's event
+      docs ask for the date alone when a time is not known.
+
+    ``DEFAULT_DURATION_HOURS`` is deliberately not used: calendar apps need a
+    block of time to draw, a search result does not.
+
+    Mirrors ``_jsonLdEndDate`` in ``docs/index.html``; change both or neither.
+    """
+    t = tidy_start_time(value)
+    end_hm = tidy_start_time(t.until).start_hm
+    if not t.start_hm or not end_hm or end_hm == t.start_hm:
+        return day.isoformat()
+    end_day = day + timedelta(days=1) if end_hm < t.start_hm else day
+    return datetime(
+        end_day.year, end_day.month, end_day.day, *end_hm, tzinfo=tz
+    ).isoformat()
 
 
 def format_time_of_day(value) -> str:

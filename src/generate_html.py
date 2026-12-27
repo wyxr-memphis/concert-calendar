@@ -2,14 +2,14 @@
 
 import json
 import re
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
 from typing import Dict, List
 from collections import defaultdict
 from zoneinfo import ZoneInfo
 from .models import Event, SourceResult
 from .time_format import (
-    DEFAULT_DURATION_HOURS,
     parse_start_time,
+    schema_end_date,
     strftime_nopad,
     tidy_start_time,
 )
@@ -57,7 +57,7 @@ def _events_jsonld(events: List[Event]) -> str:
             tzinfo=CENTRAL,
         )
         item["startDate"] = start.isoformat()
-        item["endDate"] = (start + timedelta(hours=DEFAULT_DURATION_HOURS)).isoformat()
+        item["endDate"] = schema_end_date(event.date, event.time, CENTRAL)
 
         if event.event_id:
             item["url"] = f"{SITE_BASE}/e/{event.event_id}"

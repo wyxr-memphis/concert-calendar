@@ -103,6 +103,11 @@ admin edit is live with no build.
 | `docs/index.html` | static `WebSite` + `RadioStation`; `ItemList` injected by `renderEventsJsonLd()` | no (events arrive over the API) |
 | `/e/<id>` | per-event `MusicEvent` | **yes** |
 
+- **All three carry `endDate`, and none of them estimates it.** The end time a listing gives
+  ("9 PM - 1 AM") is used exactly; otherwise it is the show's date with no time, which is what
+  Google's event docs ask for when a time is not known. **Why (2026-12-27):** Search Console
+  warned `Missing field "endDate"` on the homepage's 50 injected events, while `/e/<id>` and
+  `/thisweek` were publishing a made-up "start + 3 hours".
 - `docs/sitemap.xml` lists the static pages plus one URL per event in the 180-day window. Past
   events are excluded on purpose — a sitemap advertising thousands of expired shows spends
   crawl budget on pages nobody wants.

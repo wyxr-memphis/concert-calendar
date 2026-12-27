@@ -15,16 +15,20 @@ What these protect:
     after downloading one show does not double-book it.
 """
 
+import json
 import sys
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
+from src.generate_html import _events_jsonld  # noqa: E402
+from src.models import Event  # noqa: E402
 from src.generate_ics import _esc, _fold, _http_url, generate_ics  # noqa: E402
 from src.time_format import (  # noqa: E402
-    DEFAULT_START_HOUR, parse_start_time, split_start_time, tidy_start_time,
+    DEFAULT_START_HOUR, parse_start_time, schema_end_date, split_start_time,
+    tidy_start_time,
 )
 
 FAILURES = []
@@ -133,6 +137,44 @@ def test_tidy_start_time():
     check("split keeps words", split_start_time("Late"), ("Late", None))
     check("split keeps plain", split_start_time("7:30 PM"), ("7:30 PM", None))
     check("split empty", split_start_time(None), (None, None))
+
+
+def test_schema_end_date():
+    central = ZoneInfo("America/Chicago")
+    cases = [
+        # A listed end time is used as written.
+        ("2026-12-28", "6:30 PM - 8:30 PM", "2026-12-28T20:30:00-06:00"),
+        ("2026-07-15", "4-6pm", "2026-07-15T18:00:00-05:00"),
+        ("2026-12-28", "8-12", "2026-12-29T00:00:00-06:00"),
+        # Past midnight is the next day, across a month and a year end.
+        ("2026-12-31", "9 PM - 1 AM", "2027-01-01T01:00:00-06:00"),
+        # The night the clocks change: 1 AM is still the old offset.
+        ("2027-03-13", "9 PM - 1 AM", "2027-03-14T01:00:00-06:00"),
+        ("2027-03-13", "9pm-3am", "2027-03-14T03:00:00-05:00"),
+        # No usable end time: the date, never an estimate.
+        ("2026-12-31", "10 PM", "2026-12-31"),
+        ("2026-12-28", "9 PM - Late", "2026-12-28"),
+        ("2026-12-28", "8 PM - Close", "2026-12-28"),
+        ("2026-12-28", "Doors 8:30 PM, Music at 9 PM", "2026-12-28"),
+        ("2026-12-28", "Doors @ 7", "2026-12-28"),
+        ("2026-12-28", "9 PM - 9 PM", "2026-12-28"),
+        ("2026-12-28", "TBA", "2026-12-28"),
+        ("2026-12-28", None, "2026-12-28"),
+    ]
+    for day, value, expected in cases:
+        check(f"schema_end_date({day}, {value!r})",
+              schema_end_date(date.fromisoformat(day), value, central), expected)
+
+
+def test_thisweek_end_dates():
+    """thisweek.html carries the same endDate as /e/<id>."""
+    event = Event(artist="Range", venue="Hi Tone", date=date(2026, 12, 31),
+                  time="9 PM - 1 AM", source="t")
+    plain = Event(artist="Plain", venue="Hi Tone", date=date(2026, 12, 31),
+                  time="9 PM", source="t")
+    items = [i["item"] for i in json.loads(_events_jsonld([event, plain]))["itemListElement"]]
+    check("thisweek listed end", items[0]["endDate"], "2027-01-01T01:00:00-06:00")
+    check("thisweek unlisted end", items[1]["endDate"], "2026-12-31")
 
 
 # ---------------------------------------------------------------------------
@@ -328,6 +370,8 @@ def main():
     print("Testing iCalendar feed generation...\n")
     test_start_time_parsing()
     test_tidy_start_time()
+    test_schema_end_date()
+    test_thisweek_end_dates()
     test_dst_offsets()
     test_default_time_and_day_boundary()
     test_escaping()

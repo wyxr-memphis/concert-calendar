@@ -197,6 +197,9 @@ python scripts/backfill_dedup_key.py --create-index
   show — an iCalendar `DTSTART`, a schema.org `startDate`, and the modal's calendar buttons.
   If they disagree, a subscriber and a search result show different times for the same gig,
   and nothing surfaces the contradiction.
+- **Structured-data end times go through `time_format.schema_end_date`** (mirrored by
+  `_jsonLdEndDate` in `docs/index.html`): the end the listing gives, else the date with no time.
+  Never `DEFAULT_DURATION_HOURS` — that three-hour block is for calendar apps only.
 
 ## Transient Postgres connection timeouts
 
