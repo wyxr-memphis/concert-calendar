@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-12-27T22:59:13.479380+00:00",
+  "run_timestamp": "2026-12-28T13:58:43.708271+00:00",
   "date_range": {
-    "start": "2026-12-27",
-    "end": "2027-01-03"
+    "start": "2026-12-28",
+    "end": "2027-01-04"
   },
-  "total_events_db": 4873,
-  "total_active_display": 60,
+  "total_events_db": 4874,
+  "total_active_display": 54,
   "data_store": "postgresql",
   "sources": [
     {
@@ -41,11 +41,11 @@
       "error": null
     },
     {
-      "name": "Venue: Overton Park Shell",
+      "name": "Venue: Lafayette's Music Room",
       "success": true,
       "events_found": 347,
-      "events_after_filter": 7,
-      "events_filtered": 340,
+      "events_after_filter": 5,
+      "events_filtered": 342,
       "error": null
     },
     {
@@ -57,31 +57,7 @@
       "error": null
     },
     {
-      "name": "Venue: Overton Park Shell",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
       "name": "Venue: FedExForum",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Satellite Music Hall",
-      "success": true,
-      "events_found": 26,
-      "events_after_filter": 26,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Cannon Center for the Performing Arts",
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
@@ -97,14 +73,6 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Bluesville at Horseshoe",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
       "name": "Venue: Grind City Amphitheater",
       "success": true,
       "events_found": 0,
@@ -113,12 +81,52 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
+      "name": "Venue: Bluesville at Horseshoe",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
+      "name": "Venue: Cannon Center for the Performing Arts",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Satellite Music Hall",
+      "success": true,
+      "events_found": 26,
+      "events_after_filter": 26,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Venue: BankPlus Amphitheater at Snowden Grove",
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
       "events_filtered": 0,
       "error": null
+    },
+    {
+      "name": "Venue: Germantown Performing Arts Center",
+      "success": true,
+      "events_found": 52,
+      "events_after_filter": 22,
+      "events_filtered": 30,
+      "error": null
+    },
+    {
+      "name": "Venue: Overton Park Shell",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
       "name": "Venue: Museum of Science & History (MoSH)",
@@ -137,18 +145,10 @@
       "error": null
     },
     {
-      "name": "Venue: Bluesville at Horseshoe",
+      "name": "Venue: Tin Roof Memphis",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
-      "name": "Venue: Museum of Science & History (MoSH)",
-      "success": true,
-      "events_found": 8,
-      "events_after_filter": 0,
+      "events_found": 135,
+      "events_after_filter": 127,
       "events_filtered": 8,
       "error": null
     },
@@ -161,44 +161,12 @@
       "error": null
     },
     {
-      "name": "Venue: Hotel Pontotoc",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events returned \u2014 Events Calendar API may have moved"
-    },
-    {
-      "name": "Venue: Tin Roof Memphis",
-      "success": true,
-      "events_found": 138,
-      "events_after_filter": 127,
-      "events_filtered": 11,
-      "error": null
-    },
-    {
-      "name": "Venue: Germantown Performing Arts Center",
-      "success": true,
-      "events_found": 52,
-      "events_after_filter": 22,
-      "events_filtered": 30,
-      "error": null
-    },
-    {
       "name": "Venue: Nashoba",
       "success": true,
       "events_found": 290,
       "events_after_filter": 2,
       "events_filtered": 288,
       "error": null
-    },
-    {
-      "name": "Venue: South Main Sounds",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
       "name": "Venue: Orpheum Theatre",
@@ -209,14 +177,6 @@
       "error": null
     },
     {
-      "name": "Venue: Hotel Pontotoc",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events returned \u2014 Events Calendar API may have moved"
-    },
-    {
       "name": "Venue: South Main Sounds",
       "success": true,
       "events_found": 0,
@@ -225,43 +185,11 @@
       "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
-      "name": "Venue: Nashoba",
-      "success": true,
-      "events_found": 290,
-      "events_after_filter": 2,
-      "events_filtered": 288,
-      "error": null
-    },
-    {
-      "name": "Venue: Landers Center",
-      "success": true,
-      "events_found": 12,
-      "events_after_filter": 0,
-      "events_filtered": 12,
-      "error": null
-    },
-    {
-      "name": "Venue: Memphis Listening Lab",
-      "success": true,
-      "events_found": 4,
-      "events_after_filter": 4,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Orpheum Theatre",
+      "name": "Venue: Flyway Brewing",
       "success": true,
       "events_found": 26,
-      "events_after_filter": 8,
-      "events_filtered": 18,
-      "error": null
-    },
-    {
-      "name": "Venue: Landers Center",
-      "success": true,
-      "events_found": 12,
-      "events_after_filter": 12,
-      "events_filtered": 0,
+      "events_after_filter": 7,
+      "events_filtered": 19,
       "error": null
     },
     {
@@ -273,12 +201,20 @@
       "error": null
     },
     {
-      "name": "Venue: Memphis Symphony Orchestra",
+      "name": "Venue: Landers Center",
       "success": true,
       "events_found": 12,
-      "events_after_filter": 12,
-      "events_filtered": 0,
+      "events_after_filter": 0,
+      "events_filtered": 12,
       "error": null
+    },
+    {
+      "name": "Venue: Hotel Pontotoc",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events returned \u2014 Events Calendar API may have moved"
     },
     {
       "name": "Venue: Huey's",
@@ -289,6 +225,22 @@
       "error": "0 events from SiteWrench API"
     },
     {
+      "name": "Venue: Memphis Symphony Orchestra",
+      "success": true,
+      "events_found": 12,
+      "events_after_filter": 12,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Blues City Cafe",
+      "success": true,
+      "events_found": 31,
+      "events_after_filter": 4,
+      "events_filtered": 27,
+      "error": null
+    },
+    {
       "name": "Venue: Crosstown Arts",
       "success": true,
       "events_found": 24,
@@ -297,18 +249,10 @@
       "error": null
     },
     {
-      "name": "Venue: Blues City Cafe",
-      "success": true,
-      "events_found": 31,
-      "events_after_filter": 5,
-      "events_filtered": 26,
-      "error": null
-    },
-    {
       "name": "Venue: Growlers",
       "success": true,
-      "events_found": 20,
-      "events_after_filter": 20,
+      "events_found": 19,
+      "events_after_filter": 19,
       "events_filtered": 0,
       "error": null
     },
@@ -323,55 +267,13 @@
     {
       "name": "Database",
       "success": true,
-      "events_found": 60,
-      "events_after_filter": 60,
+      "events_found": 54,
+      "events_after_filter": 54,
       "events_filtered": 0,
       "error": null
     }
   ],
   "events": [
-    {
-      "artist": "FreeWorld",
-      "venue": "Blues City Cafe",
-      "date": "2026-12-27",
-      "time": "8:00 pm",
-      "source": "scraper:blues_city_cafe"
-    },
-    {
-      "artist": "Flo\u00eb's Whimsical Tea Dance DJ Set",
-      "venue": "Flyway Brewing",
-      "date": "2026-12-27",
-      "time": "4 PM",
-      "source": "scraper:flyway_brewing"
-    },
-    {
-      "artist": "Cocktails & Karaoke",
-      "venue": "Growlers",
-      "date": "2026-12-27",
-      "time": "7 PM",
-      "source": "scraper:growlers"
-    },
-    {
-      "artist": "Duane Cleveland Acoustic",
-      "venue": "Lafayette's Music Room",
-      "date": "2026-12-27",
-      "time": "12 PM",
-      "source": "scraper:lafayette_s_music_room"
-    },
-    {
-      "artist": "Elevation Memphis: Tina Turner Experience",
-      "venue": "Lafayette's Music Room",
-      "date": "2026-12-27",
-      "time": "5 PM",
-      "source": "scraper:lafayette_s_music_room"
-    },
-    {
-      "artist": "Rodell McCord",
-      "venue": "Tin Roof Memphis",
-      "date": "2026-12-27",
-      "time": "7 PM",
-      "source": "scraper:tin_roof_memphis"
-    },
     {
       "artist": "JD Westmoreland Band",
       "venue": "B-Side Memphis",
