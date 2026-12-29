@@ -1,5 +1,5 @@
 {
-  "run_timestamp": "2026-12-29T00:50:22.009644+00:00",
+  "run_timestamp": "2026-12-29T13:22:33.553396+00:00",
   "date_range": {
     "start": "2026-12-29",
     "end": "2027-01-05"
@@ -57,6 +57,14 @@
       "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
+      "name": "Venue: Radians Amphitheater",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
       "name": "Venue: FedExForum",
       "success": true,
       "events_found": 2,
@@ -65,7 +73,7 @@
       "error": null
     },
     {
-      "name": "Venue: Radians Amphitheater",
+      "name": "Venue: Bluesville at Horseshoe",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -87,14 +95,6 @@
       "events_after_filter": 2,
       "events_filtered": 0,
       "error": null
-    },
-    {
-      "name": "Venue: Bluesville at Horseshoe",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
     },
     {
       "name": "Venue: Satellite Music Hall",
@@ -137,6 +137,14 @@
       "error": null
     },
     {
+      "name": "Venue: Hotel Pontotoc",
+      "success": false,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "Events Calendar API error: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
       "name": "Venue: The Country Club",
       "success": true,
       "events_found": 0,
@@ -169,28 +177,20 @@
       "error": null
     },
     {
-      "name": "Venue: Landers Center",
-      "success": true,
-      "events_found": 12,
-      "events_after_filter": 0,
-      "events_filtered": 12,
-      "error": null
-    },
-    {
-      "name": "Venue: Hotel Pontotoc",
-      "success": false,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "Events Calendar API error: Expecting value: line 1 column 1 (char 0)"
-    },
-    {
       "name": "Venue: South Main Sounds",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
       "events_filtered": 0,
       "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
+      "name": "Venue: Flyway Brewing",
+      "success": true,
+      "events_found": 26,
+      "events_after_filter": 7,
+      "events_filtered": 19,
+      "error": null
     },
     {
       "name": "Venue: Society Memphis Skatepark and Coffee",
@@ -201,11 +201,11 @@
       "error": null
     },
     {
-      "name": "Venue: Flyway Brewing",
+      "name": "Venue: Landers Center",
       "success": true,
-      "events_found": 26,
-      "events_after_filter": 7,
-      "events_filtered": 19,
+      "events_found": 12,
+      "events_after_filter": 0,
+      "events_filtered": 12,
       "error": null
     },
     {
@@ -233,19 +233,19 @@
       "error": null
     },
     {
-      "name": "Venue: Blues City Cafe",
-      "success": true,
-      "events_found": 31,
-      "events_after_filter": 3,
-      "events_filtered": 28,
-      "error": null
-    },
-    {
       "name": "Venue: Crosstown Arts",
       "success": true,
       "events_found": 24,
       "events_after_filter": 22,
       "events_filtered": 2,
+      "error": null
+    },
+    {
+      "name": "Venue: Blues City Cafe",
+      "success": true,
+      "events_found": 31,
+      "events_after_filter": 3,
+      "events_filtered": 28,
       "error": null
     },
     {
