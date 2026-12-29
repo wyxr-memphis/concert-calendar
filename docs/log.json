@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-12-29T13:32:31.858527+00:00",
+  "run_timestamp": "2026-12-29T22:32:53.370103+00:00",
   "date_range": {
     "start": "2026-12-29",
     "end": "2027-01-05"
   },
-  "total_events_db": 4910,
-  "total_active_display": 54,
+  "total_events_db": 4955,
+  "total_active_display": 63,
   "data_store": "postgresql",
   "sources": [
     {
@@ -25,14 +25,6 @@
       "error": "No artifacts/ folder found"
     },
     {
-      "name": "Venue: Graceland Soundstage",
-      "success": true,
-      "events_found": 4,
-      "events_after_filter": 3,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
       "name": "Venue: Minglewood Hall",
       "success": true,
       "events_found": 34,
@@ -41,11 +33,19 @@
       "error": null
     },
     {
-      "name": "Venue: FedExForum",
+      "name": "Venue: Lafayette's Music Room",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
-      "events_filtered": 0,
+      "events_found": 347,
+      "events_after_filter": 5,
+      "events_filtered": 342,
+      "error": null
+    },
+    {
+      "name": "Venue: Graceland Soundstage",
+      "success": true,
+      "events_found": 4,
+      "events_after_filter": 3,
+      "events_filtered": 1,
       "error": null
     },
     {
@@ -57,6 +57,14 @@
       "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
+      "name": "Venue: FedExForum",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Venue: Radians Amphitheater",
       "success": true,
       "events_found": 0,
@@ -65,10 +73,10 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Hi Tone",
+      "name": "Venue: Satellite Music Hall",
       "success": true,
-      "events_found": 25,
-      "events_after_filter": 25,
+      "events_found": 26,
+      "events_after_filter": 26,
       "events_filtered": 0,
       "error": null
     },
@@ -81,26 +89,10 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Lafayette's Music Room",
-      "success": true,
-      "events_found": 347,
-      "events_after_filter": 5,
-      "events_filtered": 342,
-      "error": null
-    },
-    {
       "name": "Venue: Cannon Center for the Performing Arts",
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Satellite Music Hall",
-      "success": true,
-      "events_found": 26,
-      "events_after_filter": 26,
       "events_filtered": 0,
       "error": null
     },
@@ -129,14 +121,6 @@
       "error": null
     },
     {
-      "name": "Venue: Memphis Listening Lab",
-      "success": true,
-      "events_found": 4,
-      "events_after_filter": 4,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
       "name": "Venue: Museum of Science & History (MoSH)",
       "success": true,
       "events_found": 8,
@@ -145,11 +129,11 @@
       "error": null
     },
     {
-      "name": "Venue: Nashoba",
+      "name": "Venue: Memphis Listening Lab",
       "success": true,
-      "events_found": 290,
-      "events_after_filter": 1,
-      "events_filtered": 289,
+      "events_found": 4,
+      "events_after_filter": 4,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -161,12 +145,28 @@
       "error": null
     },
     {
-      "name": "Venue: South Main Sounds",
+      "name": "Venue: The Country Club",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
       "events_filtered": 0,
       "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
+      "name": "Venue: Hotel Pontotoc",
+      "success": false,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "Events Calendar API error: Expecting value: line 1 column 1 (char 0)"
+    },
+    {
+      "name": "Venue: Nashoba",
+      "success": true,
+      "events_found": 290,
+      "events_after_filter": 1,
+      "events_filtered": 289,
+      "error": null
     },
     {
       "name": "Venue: Orpheum Theatre",
@@ -185,6 +185,14 @@
       "error": null
     },
     {
+      "name": "Venue: South Main Sounds",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
       "name": "Venue: Society Memphis Skatepark and Coffee",
       "success": true,
       "events_found": 10,
@@ -201,34 +209,26 @@
       "error": null
     },
     {
-      "name": "Venue: Memphis Symphony Orchestra",
-      "success": true,
-      "events_found": 12,
-      "events_after_filter": 12,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: The Country Club",
-      "success": true,
-      "events_found": 7,
-      "events_after_filter": 7,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Hotel Pontotoc",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events returned \u2014 Events Calendar API may have moved"
-    },
-    {
       "name": "Venue: Huey's",
       "success": true,
       "events_found": 28,
       "events_after_filter": 28,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Hi Tone",
+      "success": true,
+      "events_found": 29,
+      "events_after_filter": 29,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Memphis Symphony Orchestra",
+      "success": true,
+      "events_found": 12,
+      "events_after_filter": 12,
       "events_filtered": 0,
       "error": null
     },
@@ -243,9 +243,17 @@
     {
       "name": "Venue: Blues City Cafe",
       "success": true,
-      "events_found": 31,
-      "events_after_filter": 3,
+      "events_found": 69,
+      "events_after_filter": 41,
       "events_filtered": 28,
+      "error": null
+    },
+    {
+      "name": "Venue: Growlers",
+      "success": true,
+      "events_found": 20,
+      "events_after_filter": 20,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -257,18 +265,10 @@
       "error": null
     },
     {
-      "name": "Venue: Growlers",
-      "success": true,
-      "events_found": 19,
-      "events_after_filter": 19,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
       "name": "Database",
       "success": true,
-      "events_found": 54,
-      "events_after_filter": 54,
+      "events_found": 63,
+      "events_after_filter": 63,
       "events_filtered": 0,
       "error": null
     }
@@ -287,6 +287,20 @@
       "date": "2026-12-29",
       "time": "7:00 pm",
       "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "Will Tucker Band",
+      "venue": "Blues City Cafe",
+      "date": "2026-12-29",
+      "time": "7:00 pm",
+      "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "DIY Memphis Presents: [Small Room-Downstairs]",
+      "venue": "Hi Tone",
+      "date": "2026-12-29",
+      "time": null,
+      "source": "scraper:hi_tone"
     },
     {
       "artist": "Open Mic Comedy Night [Big Room-Upstairs]",
@@ -322,6 +336,13 @@
       "date": "2026-12-30",
       "time": "7 PM",
       "source": "scraper:growlers"
+    },
+    {
+      "artist": "Things to do in Memphis when you\u2019re dead [Small Room-Downstairs]",
+      "venue": "Hi Tone",
+      "date": "2026-12-30",
+      "time": null,
+      "source": "scraper:hi_tone"
     },
     {
       "artist": "Rodell McCord",
@@ -371,6 +392,13 @@
       "date": "2026-12-31",
       "time": null,
       "source": "artifact"
+    },
+    {
+      "artist": "Will Tucker Band",
+      "venue": "Blues City Cafe",
+      "date": "2026-12-31",
+      "time": "8:00 pm",
+      "source": "scraper:blues_city_cafe"
     },
     {
       "artist": "NYE: Epik",
@@ -485,6 +513,13 @@
       "source": "artifact"
     },
     {
+      "artist": "Big Don Valentine",
+      "venue": "Blues City Cafe",
+      "date": "2027-01-01",
+      "time": "3:30 pm",
+      "source": "scraper:blues_city_cafe"
+    },
+    {
       "artist": "New Year's Party at Canvas: Von G\u00f6gh, Rosamii, Nikki V",
       "venue": "Canvas",
       "date": "2027-01-01",
@@ -546,6 +581,13 @@
       "date": "2027-01-02",
       "time": "9 PM",
       "source": "manual"
+    },
+    {
+      "artist": "Blues Players Club",
+      "venue": "Blues City Cafe",
+      "date": "2027-01-02",
+      "time": "8:00 pm",
+      "source": "scraper:blues_city_cafe"
     },
     {
       "artist": "THIS IS MUSIC- Harris & Fitz",
@@ -632,6 +674,13 @@
       "source": "scraper:tin_roof_memphis"
     },
     {
+      "artist": "FreeWorld",
+      "venue": "Blues City Cafe",
+      "date": "2027-01-03",
+      "time": "8:00 pm",
+      "source": "scraper:blues_city_cafe"
+    },
+    {
       "artist": "Chicken Sh*t Bingo With Hillbilly Mojo Memphis - NO COVER",
       "venue": "Hernando's Hideaway",
       "date": "2027-01-03",
@@ -651,6 +700,20 @@
       "date": "2027-01-03",
       "time": "7 PM",
       "source": "scraper:tin_roof_memphis"
+    },
+    {
+      "artist": "Rockin 88's",
+      "venue": "Blues City Cafe",
+      "date": "2027-01-04",
+      "time": "7:00 pm",
+      "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "Jacob Huffman",
+      "venue": "Blues City Cafe",
+      "date": "2027-01-05",
+      "time": "7:00 pm",
+      "source": "scraper:blues_city_cafe"
     }
   ]
 }
