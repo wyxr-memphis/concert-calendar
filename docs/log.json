@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-12-28T13:58:43.708271+00:00",
+  "run_timestamp": "2026-12-29T00:50:22.009644+00:00",
   "date_range": {
-    "start": "2026-12-28",
-    "end": "2027-01-04"
+    "start": "2026-12-29",
+    "end": "2027-01-05"
   },
-  "total_events_db": 4874,
-  "total_active_display": 54,
+  "total_events_db": 4904,
+  "total_active_display": 52,
   "data_store": "postgresql",
   "sources": [
     {
@@ -25,18 +25,10 @@
       "error": "No artifacts/ folder found"
     },
     {
-      "name": "Venue: Hi Tone",
+      "name": "Venue: Graceland Soundstage",
       "success": true,
-      "events_found": 25,
-      "events_after_filter": 25,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Minglewood Hall",
-      "success": true,
-      "events_found": 34,
-      "events_after_filter": 33,
+      "events_found": 4,
+      "events_after_filter": 3,
       "events_filtered": 1,
       "error": null
     },
@@ -49,12 +41,20 @@
       "error": null
     },
     {
-      "name": "Venue: Graceland Soundstage",
+      "name": "Venue: Minglewood Hall",
       "success": true,
-      "events_found": 4,
-      "events_after_filter": 3,
+      "events_found": 34,
+      "events_after_filter": 33,
       "events_filtered": 1,
       "error": null
+    },
+    {
+      "name": "Venue: Overton Park Shell",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
       "name": "Venue: FedExForum",
@@ -81,20 +81,20 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Bluesville at Horseshoe",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
       "name": "Venue: Cannon Center for the Performing Arts",
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
       "events_filtered": 0,
       "error": null
+    },
+    {
+      "name": "Venue: Bluesville at Horseshoe",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
     },
     {
       "name": "Venue: Satellite Music Hall",
@@ -113,27 +113,19 @@
       "error": null
     },
     {
-      "name": "Venue: Germantown Performing Arts Center",
-      "success": true,
-      "events_found": 52,
-      "events_after_filter": 22,
-      "events_filtered": 30,
-      "error": null
-    },
-    {
-      "name": "Venue: Overton Park Shell",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
       "name": "Venue: Museum of Science & History (MoSH)",
       "success": true,
       "events_found": 8,
       "events_after_filter": 0,
       "events_filtered": 8,
+      "error": null
+    },
+    {
+      "name": "Venue: Germantown Performing Arts Center",
+      "success": true,
+      "events_found": 52,
+      "events_after_filter": 22,
+      "events_filtered": 30,
       "error": null
     },
     {
@@ -145,27 +137,27 @@
       "error": null
     },
     {
-      "name": "Venue: Tin Roof Memphis",
-      "success": true,
-      "events_found": 135,
-      "events_after_filter": 127,
-      "events_filtered": 8,
-      "error": null
-    },
-    {
       "name": "Venue: The Country Club",
       "success": true,
-      "events_found": 1,
-      "events_after_filter": 1,
+      "events_found": 0,
+      "events_after_filter": 0,
       "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
+      "name": "Venue: Tin Roof Memphis",
+      "success": true,
+      "events_found": 137,
+      "events_after_filter": 127,
+      "events_filtered": 10,
       "error": null
     },
     {
       "name": "Venue: Nashoba",
       "success": true,
       "events_found": 290,
-      "events_after_filter": 2,
-      "events_filtered": 288,
+      "events_after_filter": 1,
+      "events_filtered": 289,
       "error": null
     },
     {
@@ -174,30 +166,6 @@
       "events_found": 20,
       "events_after_filter": 18,
       "events_filtered": 2,
-      "error": null
-    },
-    {
-      "name": "Venue: South Main Sounds",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
-      "name": "Venue: Flyway Brewing",
-      "success": true,
-      "events_found": 26,
-      "events_after_filter": 7,
-      "events_filtered": 19,
-      "error": null
-    },
-    {
-      "name": "Venue: Society Memphis Skatepark and Coffee",
-      "success": true,
-      "events_found": 10,
-      "events_after_filter": 0,
-      "events_filtered": 10,
       "error": null
     },
     {
@@ -210,19 +178,35 @@
     },
     {
       "name": "Venue: Hotel Pontotoc",
-      "success": true,
+      "success": false,
       "events_found": 0,
       "events_after_filter": 0,
       "events_filtered": 0,
-      "error": "0 events returned \u2014 Events Calendar API may have moved"
+      "error": "Events Calendar API error: Expecting value: line 1 column 1 (char 0)"
     },
     {
-      "name": "Venue: Huey's",
+      "name": "Venue: South Main Sounds",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
       "events_filtered": 0,
-      "error": "0 events from SiteWrench API"
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
+      "name": "Venue: Society Memphis Skatepark and Coffee",
+      "success": true,
+      "events_found": 10,
+      "events_after_filter": 0,
+      "events_filtered": 10,
+      "error": null
+    },
+    {
+      "name": "Venue: Flyway Brewing",
+      "success": true,
+      "events_found": 26,
+      "events_after_filter": 7,
+      "events_filtered": 19,
+      "error": null
     },
     {
       "name": "Venue: Memphis Symphony Orchestra",
@@ -233,11 +217,27 @@
       "error": null
     },
     {
+      "name": "Venue: Huey's",
+      "success": true,
+      "events_found": 28,
+      "events_after_filter": 28,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Hi Tone",
+      "success": true,
+      "events_found": 25,
+      "events_after_filter": 25,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Venue: Blues City Cafe",
       "success": true,
       "events_found": 31,
-      "events_after_filter": 4,
-      "events_filtered": 27,
+      "events_after_filter": 3,
+      "events_filtered": 28,
       "error": null
     },
     {
@@ -259,35 +259,21 @@
     {
       "name": "Venue: Hernando's Hideaway",
       "success": true,
-      "events_found": 21,
-      "events_after_filter": 20,
+      "events_found": 22,
+      "events_after_filter": 21,
       "events_filtered": 1,
       "error": null
     },
     {
       "name": "Database",
       "success": true,
-      "events_found": 54,
-      "events_after_filter": 54,
+      "events_found": 52,
+      "events_after_filter": 52,
       "events_filtered": 0,
       "error": null
     }
   ],
   "events": [
-    {
-      "artist": "JD Westmoreland Band",
-      "venue": "B-Side Memphis",
-      "date": "2026-12-28",
-      "time": "10:00 PM",
-      "source": "artifact"
-    },
-    {
-      "artist": "Rockin 88's",
-      "venue": "Blues City Cafe",
-      "date": "2026-12-28",
-      "time": "7:00 pm",
-      "source": "scraper:blues_city_cafe"
-    },
     {
       "artist": "Parallax",
       "venue": "B-Side Memphis",
@@ -357,6 +343,13 @@
       "date": "2026-12-31",
       "time": "8 PM",
       "source": "manual"
+    },
+    {
+      "artist": "New Year's Eve: DJ Bizkit, DJ Groovy, DJ Larry",
+      "venue": "Swamp Bar",
+      "date": "2026-12-31",
+      "time": "7PM - 2AM",
+      "source": "artifact"
     },
     {
       "artist": "Devil Train",
@@ -462,13 +455,6 @@
       "date": "2026-12-31",
       "time": "10 PM",
       "source": "scraper:lafayette_s_music_room"
-    },
-    {
-      "artist": "New Year's Eve: DJ Bizkit, DJ Groovy, DJ Larry",
-      "venue": "Swamp Bar",
-      "date": "2026-12-31",
-      "time": "7PM - 2AM",
-      "source": "artifact"
     },
     {
       "artist": "New Year's Eve 2027",
