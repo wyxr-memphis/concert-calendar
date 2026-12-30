@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-12-29T22:32:53.370103+00:00",
+  "run_timestamp": "2026-12-30T12:37:34.732152+00:00",
   "date_range": {
-    "start": "2026-12-29",
-    "end": "2027-01-05"
+    "start": "2026-12-30",
+    "end": "2027-01-06"
   },
-  "total_events_db": 4955,
-  "total_active_display": 63,
+  "total_events_db": 4987,
+  "total_active_display": 64,
   "data_store": "postgresql",
   "sources": [
     {
@@ -33,11 +33,11 @@
       "error": null
     },
     {
-      "name": "Venue: Lafayette's Music Room",
+      "name": "Venue: Hi Tone",
       "success": true,
-      "events_found": 347,
-      "events_after_filter": 5,
-      "events_filtered": 342,
+      "events_found": 27,
+      "events_after_filter": 27,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -49,12 +49,12 @@
       "error": null
     },
     {
-      "name": "Venue: Overton Park Shell",
+      "name": "Venue: Lafayette's Music Room",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
+      "events_found": 378,
+      "events_after_filter": 36,
+      "events_filtered": 342,
+      "error": null
     },
     {
       "name": "Venue: FedExForum",
@@ -73,10 +73,10 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Satellite Music Hall",
+      "name": "Venue: Cannon Center for the Performing Arts",
       "success": true,
-      "events_found": 26,
-      "events_after_filter": 26,
+      "events_found": 2,
+      "events_after_filter": 2,
       "events_filtered": 0,
       "error": null
     },
@@ -89,10 +89,18 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Cannon Center for the Performing Arts",
+      "name": "Venue: Bluesville at Horseshoe",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
+      "name": "Venue: Satellite Music Hall",
+      "success": true,
+      "events_found": 26,
+      "events_after_filter": 26,
       "events_filtered": 0,
       "error": null
     },
@@ -103,14 +111,6 @@
       "events_after_filter": 2,
       "events_filtered": 0,
       "error": null
-    },
-    {
-      "name": "Venue: Bluesville at Horseshoe",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
     },
     {
       "name": "Venue: Germantown Performing Arts Center",
@@ -129,23 +129,7 @@
       "error": null
     },
     {
-      "name": "Venue: Memphis Listening Lab",
-      "success": true,
-      "events_found": 4,
-      "events_after_filter": 4,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Tin Roof Memphis",
-      "success": true,
-      "events_found": 137,
-      "events_after_filter": 127,
-      "events_filtered": 10,
-      "error": null
-    },
-    {
-      "name": "Venue: The Country Club",
+      "name": "Venue: Overton Park Shell",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -153,19 +137,11 @@
       "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
-      "name": "Venue: Hotel Pontotoc",
-      "success": false,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "Events Calendar API error: Expecting value: line 1 column 1 (char 0)"
-    },
-    {
-      "name": "Venue: Nashoba",
+      "name": "Venue: Tin Roof Memphis",
       "success": true,
-      "events_found": 290,
-      "events_after_filter": 1,
-      "events_filtered": 289,
+      "events_found": 137,
+      "events_after_filter": 127,
+      "events_filtered": 10,
       "error": null
     },
     {
@@ -177,11 +153,35 @@
       "error": null
     },
     {
+      "name": "Venue: Nashoba",
+      "success": true,
+      "events_found": 290,
+      "events_after_filter": 1,
+      "events_filtered": 289,
+      "error": null
+    },
+    {
+      "name": "Venue: Memphis Listening Lab",
+      "success": true,
+      "events_found": 4,
+      "events_after_filter": 4,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Venue: Flyway Brewing",
       "success": true,
       "events_found": 26,
       "events_after_filter": 7,
       "events_filtered": 19,
+      "error": null
+    },
+    {
+      "name": "Venue: The Country Club",
+      "success": true,
+      "events_found": 7,
+      "events_after_filter": 7,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -209,26 +209,26 @@
       "error": null
     },
     {
-      "name": "Venue: Huey's",
-      "success": true,
-      "events_found": 28,
-      "events_after_filter": 28,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Hi Tone",
-      "success": true,
-      "events_found": 29,
-      "events_after_filter": 29,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
       "name": "Venue: Memphis Symphony Orchestra",
       "success": true,
       "events_found": 12,
       "events_after_filter": 12,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Hotel Pontotoc",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events returned \u2014 Events Calendar API may have moved"
+    },
+    {
+      "name": "Venue: Huey's",
+      "success": true,
+      "events_found": 28,
+      "events_after_filter": 28,
       "events_filtered": 0,
       "error": null
     },
@@ -244,8 +244,8 @@
       "name": "Venue: Blues City Cafe",
       "success": true,
       "events_found": 69,
-      "events_after_filter": 41,
-      "events_filtered": 28,
+      "events_after_filter": 40,
+      "events_filtered": 29,
       "error": null
     },
     {
@@ -267,48 +267,13 @@
     {
       "name": "Database",
       "success": true,
-      "events_found": 63,
-      "events_after_filter": 63,
+      "events_found": 64,
+      "events_after_filter": 64,
       "events_filtered": 0,
       "error": null
     }
   ],
   "events": [
-    {
-      "artist": "Parallax",
-      "venue": "B-Side Memphis",
-      "date": "2026-12-29",
-      "time": "9:00 PM",
-      "source": "artifact"
-    },
-    {
-      "artist": "Kirk Smithhart",
-      "venue": "Blues City Cafe",
-      "date": "2026-12-29",
-      "time": "7:00 pm",
-      "source": "scraper:blues_city_cafe"
-    },
-    {
-      "artist": "Will Tucker Band",
-      "venue": "Blues City Cafe",
-      "date": "2026-12-29",
-      "time": "7:00 pm",
-      "source": "scraper:blues_city_cafe"
-    },
-    {
-      "artist": "DIY Memphis Presents: [Small Room-Downstairs]",
-      "venue": "Hi Tone",
-      "date": "2026-12-29",
-      "time": null,
-      "source": "scraper:hi_tone"
-    },
-    {
-      "artist": "Open Mic Comedy Night [Big Room-Upstairs]",
-      "venue": "Hi Tone",
-      "date": "2026-12-29",
-      "time": null,
-      "source": "scraper:hi_tone"
-    },
     {
       "artist": "Brad Birkedahl",
       "venue": "Blues City Cafe",
@@ -618,6 +583,13 @@
       "source": "scraper:hi_tone"
     },
     {
+      "artist": "Area 51",
+      "venue": "Lafayette's Music Room",
+      "date": "2027-01-02",
+      "time": "9 PM",
+      "source": "scraper:lafayette_s_music_room"
+    },
+    {
       "artist": "Rice Drewry Collective",
       "venue": "Lafayette's Music Room",
       "date": "2027-01-02",
@@ -695,6 +667,20 @@
       "source": "scraper:hi_tone"
     },
     {
+      "artist": "Deborah Swiney",
+      "venue": "Lafayette's Music Room",
+      "date": "2027-01-03",
+      "time": "5 PM",
+      "source": "scraper:lafayette_s_music_room"
+    },
+    {
+      "artist": "Wyly Bigger",
+      "venue": "Lafayette's Music Room",
+      "date": "2027-01-03",
+      "time": "12 PM",
+      "source": "scraper:lafayette_s_music_room"
+    },
+    {
       "artist": "Rodell McCord",
       "venue": "Tin Roof Memphis",
       "date": "2027-01-03",
@@ -714,6 +700,27 @@
       "date": "2027-01-05",
       "time": "7:00 pm",
       "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "Brad Birkedahl",
+      "venue": "Blues City Cafe",
+      "date": "2027-01-06",
+      "time": "7:00 pm",
+      "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "LISTEN UP: TAYY THEPRO \u2013 NOTHING TO SEE HERE",
+      "venue": "Memphis Listening Lab",
+      "date": "2027-01-06",
+      "time": "6 PM",
+      "source": "scraper:memphis_listening_lab"
+    },
+    {
+      "artist": "Rodell McCord",
+      "venue": "Tin Roof Memphis",
+      "date": "2027-01-06",
+      "time": "7 PM",
+      "source": "scraper:tin_roof_memphis"
     }
   ]
 }
