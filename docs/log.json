@@ -1,5 +1,5 @@
 {
-  "run_timestamp": "2026-12-31T12:55:11.284493+00:00",
+  "run_timestamp": "2026-12-31T22:26:33.124095+00:00",
   "date_range": {
     "start": "2026-12-31",
     "end": "2027-01-07"
@@ -25,11 +25,11 @@
       "error": "No artifacts/ folder found"
     },
     {
-      "name": "Venue: Hi Tone",
+      "name": "Venue: Minglewood Hall",
       "success": true,
-      "events_found": 27,
-      "events_after_filter": 27,
-      "events_filtered": 0,
+      "events_found": 34,
+      "events_after_filter": 33,
+      "events_filtered": 1,
       "error": null
     },
     {
@@ -41,20 +41,20 @@
       "error": null
     },
     {
-      "name": "Venue: Minglewood Hall",
-      "success": true,
-      "events_found": 34,
-      "events_after_filter": 33,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
       "name": "Venue: Graceland Soundstage",
       "success": true,
       "events_found": 4,
       "events_after_filter": 3,
       "events_filtered": 1,
       "error": null
+    },
+    {
+      "name": "Venue: Overton Park Shell",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
       "name": "Venue: FedExForum",
@@ -66,6 +66,22 @@
     },
     {
       "name": "Venue: Radians Amphitheater",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
+      "name": "Venue: Satellite Music Hall",
+      "success": true,
+      "events_found": 26,
+      "events_after_filter": 26,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Bluesville at Horseshoe",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -89,43 +105,11 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Bluesville at Horseshoe",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
-    },
-    {
-      "name": "Venue: Overton Park Shell",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
-      "name": "Venue: Satellite Music Hall",
-      "success": true,
-      "events_found": 26,
-      "events_after_filter": 26,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
       "name": "Venue: BankPlus Amphitheater at Snowden Grove",
       "success": true,
       "events_found": 2,
       "events_after_filter": 2,
       "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Germantown Performing Arts Center",
-      "success": true,
-      "events_found": 52,
-      "events_after_filter": 22,
-      "events_filtered": 30,
       "error": null
     },
     {
@@ -137,6 +121,14 @@
       "error": null
     },
     {
+      "name": "Venue: Germantown Performing Arts Center",
+      "success": true,
+      "events_found": 52,
+      "events_after_filter": 22,
+      "events_filtered": 30,
+      "error": null
+    },
+    {
       "name": "Venue: Memphis Listening Lab",
       "success": true,
       "events_found": 4,
@@ -145,11 +137,27 @@
       "error": null
     },
     {
+      "name": "Venue: Hotel Pontotoc",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events returned \u2014 Events Calendar API may have moved"
+    },
+    {
       "name": "Venue: Tin Roof Memphis",
       "success": true,
       "events_found": 137,
       "events_after_filter": 126,
       "events_filtered": 11,
+      "error": null
+    },
+    {
+      "name": "Venue: Nashoba",
+      "success": true,
+      "events_found": 290,
+      "events_after_filter": 1,
+      "events_filtered": 289,
       "error": null
     },
     {
@@ -169,11 +177,11 @@
       "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
-      "name": "Venue: Nashoba",
+      "name": "Venue: Flyway Brewing",
       "success": true,
-      "events_found": 290,
-      "events_after_filter": 1,
-      "events_filtered": 289,
+      "events_found": 26,
+      "events_after_filter": 4,
+      "events_filtered": 22,
       "error": null
     },
     {
@@ -185,14 +193,6 @@
       "error": null
     },
     {
-      "name": "Venue: Flyway Brewing",
-      "success": true,
-      "events_found": 26,
-      "events_after_filter": 4,
-      "events_filtered": 22,
-      "error": null
-    },
-    {
       "name": "Venue: The Country Club",
       "success": true,
       "events_found": 7,
@@ -201,12 +201,12 @@
       "error": null
     },
     {
-      "name": "Venue: Hotel Pontotoc",
+      "name": "Venue: Landers Center",
       "success": true,
-      "events_found": 0,
+      "events_found": 12,
       "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events returned \u2014 Events Calendar API may have moved"
+      "events_filtered": 12,
+      "error": null
     },
     {
       "name": "Venue: Memphis Symphony Orchestra",
@@ -225,11 +225,11 @@
       "error": null
     },
     {
-      "name": "Venue: Landers Center",
+      "name": "Venue: Hi Tone",
       "success": true,
-      "events_found": 12,
-      "events_after_filter": 0,
-      "events_filtered": 12,
+      "events_found": 27,
+      "events_after_filter": 27,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -705,7 +705,7 @@
       "artist": "Victor Trevino, Jr. For Elvis Week",
       "venue": "Hernando's Hideaway",
       "date": "2027-01-07",
-      "time": "8 PM",
+      "time": "7 PM",
       "source": "scraper:hernando_s_hideaway"
     },
     {
