@@ -1,10 +1,10 @@
 {
-  "run_timestamp": "2026-12-30T22:36:48.158630+00:00",
+  "run_timestamp": "2026-12-31T12:55:11.284493+00:00",
   "date_range": {
-    "start": "2026-12-30",
-    "end": "2027-01-06"
+    "start": "2026-12-31",
+    "end": "2027-01-07"
   },
-  "total_events_db": 5000,
+  "total_events_db": 5002,
   "total_active_display": 65,
   "data_store": "postgresql",
   "sources": [
@@ -25,42 +25,10 @@
       "error": "No artifacts/ folder found"
     },
     {
-      "name": "Venue: Graceland Soundstage",
-      "success": true,
-      "events_found": 4,
-      "events_after_filter": 3,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
       "name": "Venue: Hi Tone",
       "success": true,
       "events_found": 27,
       "events_after_filter": 27,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Minglewood Hall",
-      "success": true,
-      "events_found": 34,
-      "events_after_filter": 33,
-      "events_filtered": 1,
-      "error": null
-    },
-    {
-      "name": "Venue: Overton Park Shell",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
-      "name": "Venue: FedExForum",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
       "events_filtered": 0,
       "error": null
     },
@@ -73,12 +41,28 @@
       "error": null
     },
     {
-      "name": "Venue: Grind City Amphitheater",
+      "name": "Venue: Minglewood Hall",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
+      "events_found": 34,
+      "events_after_filter": 33,
+      "events_filtered": 1,
+      "error": null
+    },
+    {
+      "name": "Venue: Graceland Soundstage",
+      "success": true,
+      "events_found": 4,
+      "events_after_filter": 3,
+      "events_filtered": 1,
+      "error": null
+    },
+    {
+      "name": "Venue: FedExForum",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
       "events_filtered": 0,
-      "error": "0 events from Ticketmaster for this venue"
+      "error": null
     },
     {
       "name": "Venue: Radians Amphitheater",
@@ -97,6 +81,14 @@
       "error": null
     },
     {
+      "name": "Venue: Grind City Amphitheater",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events from Ticketmaster for this venue"
+    },
+    {
       "name": "Venue: Bluesville at Horseshoe",
       "success": true,
       "events_found": 0,
@@ -105,12 +97,12 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: BankPlus Amphitheater at Snowden Grove",
+      "name": "Venue: Overton Park Shell",
       "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
+      "events_found": 0,
+      "events_after_filter": 0,
       "events_filtered": 0,
-      "error": null
+      "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
       "name": "Venue: Satellite Music Hall",
@@ -121,11 +113,11 @@
       "error": null
     },
     {
-      "name": "Venue: Museum of Science & History (MoSH)",
+      "name": "Venue: BankPlus Amphitheater at Snowden Grove",
       "success": true,
-      "events_found": 8,
-      "events_after_filter": 0,
-      "events_filtered": 8,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -137,19 +129,27 @@
       "error": null
     },
     {
-      "name": "Venue: Tin Roof Memphis",
+      "name": "Venue: Museum of Science & History (MoSH)",
       "success": true,
-      "events_found": 137,
-      "events_after_filter": 127,
-      "events_filtered": 10,
+      "events_found": 8,
+      "events_after_filter": 0,
+      "events_filtered": 8,
       "error": null
     },
     {
-      "name": "Venue: Nashoba",
+      "name": "Venue: Memphis Listening Lab",
       "success": true,
-      "events_found": 290,
-      "events_after_filter": 1,
-      "events_filtered": 289,
+      "events_found": 4,
+      "events_after_filter": 4,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Tin Roof Memphis",
+      "success": true,
+      "events_found": 137,
+      "events_after_filter": 126,
+      "events_filtered": 11,
       "error": null
     },
     {
@@ -169,12 +169,28 @@
       "error": "0 events parsed \u2014 page structure may have changed"
     },
     {
-      "name": "Venue: Hotel Pontotoc",
+      "name": "Venue: Nashoba",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events returned \u2014 Events Calendar API may have moved"
+      "events_found": 290,
+      "events_after_filter": 1,
+      "events_filtered": 289,
+      "error": null
+    },
+    {
+      "name": "Venue: Society Memphis Skatepark and Coffee",
+      "success": true,
+      "events_found": 11,
+      "events_after_filter": 1,
+      "events_filtered": 10,
+      "error": null
+    },
+    {
+      "name": "Venue: Flyway Brewing",
+      "success": true,
+      "events_found": 26,
+      "events_after_filter": 4,
+      "events_filtered": 22,
+      "error": null
     },
     {
       "name": "Venue: The Country Club",
@@ -185,27 +201,19 @@
       "error": null
     },
     {
-      "name": "Venue: Flyway Brewing",
+      "name": "Venue: Hotel Pontotoc",
       "success": true,
-      "events_found": 26,
-      "events_after_filter": 7,
-      "events_filtered": 19,
-      "error": null
-    },
-    {
-      "name": "Venue: Society Memphis Skatepark and Coffee",
-      "success": true,
-      "events_found": 10,
+      "events_found": 0,
       "events_after_filter": 0,
-      "events_filtered": 10,
-      "error": null
+      "events_filtered": 0,
+      "error": "0 events returned \u2014 Events Calendar API may have moved"
     },
     {
-      "name": "Venue: Landers Center",
+      "name": "Venue: Memphis Symphony Orchestra",
       "success": true,
       "events_found": 12,
-      "events_after_filter": 0,
-      "events_filtered": 12,
+      "events_after_filter": 12,
+      "events_filtered": 0,
       "error": null
     },
     {
@@ -217,19 +225,11 @@
       "error": null
     },
     {
-      "name": "Venue: Memphis Symphony Orchestra",
+      "name": "Venue: Landers Center",
       "success": true,
       "events_found": 12,
-      "events_after_filter": 12,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Blues City Cafe",
-      "success": true,
-      "events_found": 69,
-      "events_after_filter": 40,
-      "events_filtered": 29,
+      "events_after_filter": 0,
+      "events_filtered": 12,
       "error": null
     },
     {
@@ -241,10 +241,18 @@
       "error": null
     },
     {
-      "name": "Venue: Memphis Listening Lab",
+      "name": "Venue: Blues City Cafe",
       "success": true,
-      "events_found": 4,
-      "events_after_filter": 4,
+      "events_found": 69,
+      "events_after_filter": 39,
+      "events_filtered": 30,
+      "error": null
+    },
+    {
+      "name": "Venue: Growlers",
+      "success": true,
+      "events_found": 19,
+      "events_after_filter": 19,
       "events_filtered": 0,
       "error": null
     },
@@ -252,16 +260,8 @@
       "name": "Venue: Hernando's Hideaway",
       "success": true,
       "events_found": 22,
-      "events_after_filter": 22,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Growlers",
-      "success": true,
-      "events_found": 20,
-      "events_after_filter": 20,
-      "events_filtered": 0,
+      "events_after_filter": 21,
+      "events_filtered": 1,
       "error": null
     },
     {
@@ -274,55 +274,6 @@
     }
   ],
   "events": [
-    {
-      "artist": "Brad Birkedahl",
-      "venue": "Blues City Cafe",
-      "date": "2026-12-30",
-      "time": "7:00 pm",
-      "source": "scraper:blues_city_cafe"
-    },
-    {
-      "artist": "Bluegrass Jam Session",
-      "venue": "Flyway Brewing",
-      "date": "2026-12-30",
-      "time": "7 PM",
-      "source": "scraper:flyway_brewing"
-    },
-    {
-      "artist": "THIS IS MUSIC - Zoe Johnson",
-      "venue": "Flyway Brewing",
-      "date": "2026-12-30",
-      "time": "5 PM",
-      "source": "scraper:flyway_brewing"
-    },
-    {
-      "artist": "The Owen Gooch Band w/ Luke Anthony",
-      "venue": "Growlers",
-      "date": "2026-12-30",
-      "time": "7 PM",
-      "source": "scraper:growlers"
-    },
-    {
-      "artist": "Open Jam Night - NO COVER",
-      "venue": "Hernando's Hideaway",
-      "date": "2026-12-30",
-      "time": null,
-      "source": "scraper:hernando_s_hideaway"
-    },
-    {
-      "artist": "Things to do in Memphis when you\u2019re dead [Small Room-Downstairs]",
-      "venue": "Hi Tone",
-      "date": "2026-12-30",
-      "time": null,
-      "source": "scraper:hi_tone"
-    },
-    {
-      "artist": "Rodell McCord",
-      "venue": "Tin Roof Memphis",
-      "date": "2026-12-30",
-      "time": "7 PM",
-      "source": "scraper:tin_roof_memphis"
-    },
     {
       "artist": "DJ Brilli w/ Jay Xavaire, DJ Rhinestonee",
       "venue": "Bar DKDC",
@@ -518,6 +469,13 @@
       "date": "2027-01-01",
       "time": "9:30 PM",
       "source": "scraper:lafayette_s_music_room"
+    },
+    {
+      "artist": "New Year\u2019s Eve!",
+      "venue": "Society Memphis Skatepark and Coffee",
+      "date": "2027-01-01",
+      "time": "3 PM",
+      "source": "scraper:society_memphis_skatepark_and_coffee"
     },
     {
       "artist": "Broseph Tucker Band",
@@ -727,6 +685,48 @@
       "venue": "Tin Roof Memphis",
       "date": "2027-01-06",
       "time": "7 PM",
+      "source": "scraper:tin_roof_memphis"
+    },
+    {
+      "artist": "Jacob Huffman",
+      "venue": "Blues City Cafe",
+      "date": "2027-01-07",
+      "time": "7:00 pm",
+      "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "Dusk to Dawn",
+      "venue": "Growlers",
+      "date": "2027-01-07",
+      "time": "8 PM",
+      "source": "scraper:growlers"
+    },
+    {
+      "artist": "Victor Trevino, Jr. For Elvis Week",
+      "venue": "Hernando's Hideaway",
+      "date": "2027-01-07",
+      "time": "8 PM",
+      "source": "scraper:hernando_s_hideaway"
+    },
+    {
+      "artist": "Bob And Angela",
+      "venue": "Lafayette's Music Room",
+      "date": "2027-01-07",
+      "time": "6 PM",
+      "source": "scraper:lafayette_s_music_room"
+    },
+    {
+      "artist": "Computermane",
+      "venue": "Tin Roof Memphis",
+      "date": "2027-01-07",
+      "time": "9 PM",
+      "source": "scraper:tin_roof_memphis"
+    },
+    {
+      "artist": "Heartbreak Hill",
+      "venue": "Tin Roof Memphis",
+      "date": "2027-01-07",
+      "time": "6 PM",
       "source": "scraper:tin_roof_memphis"
     }
   ]
