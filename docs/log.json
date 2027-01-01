@@ -1,11 +1,11 @@
 {
-  "run_timestamp": "2026-12-31T22:26:33.124095+00:00",
+  "run_timestamp": "2027-01-01T13:28:01.153429+00:00",
   "date_range": {
-    "start": "2026-12-31",
-    "end": "2027-01-07"
+    "start": "2027-01-01",
+    "end": "2027-01-08"
   },
-  "total_events_db": 5002,
-  "total_active_display": 65,
+  "total_events_db": 5015,
+  "total_active_display": 57,
   "data_store": "postgresql",
   "sources": [
     {
@@ -33,11 +33,27 @@
       "error": null
     },
     {
+      "name": "Venue: Hi Tone",
+      "success": true,
+      "events_found": 24,
+      "events_after_filter": 24,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: FedExForum",
+      "success": true,
+      "events_found": 2,
+      "events_after_filter": 2,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
       "name": "Venue: Lafayette's Music Room",
       "success": true,
       "events_found": 378,
-      "events_after_filter": 36,
-      "events_filtered": 342,
+      "events_after_filter": 35,
+      "events_filtered": 343,
       "error": null
     },
     {
@@ -49,22 +65,6 @@
       "error": null
     },
     {
-      "name": "Venue: Overton Park Shell",
-      "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
-      "name": "Venue: FedExForum",
-      "success": true,
-      "events_found": 2,
-      "events_after_filter": 2,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
       "name": "Venue: Radians Amphitheater",
       "success": true,
       "events_found": 0,
@@ -73,15 +73,7 @@
       "error": "0 events from Ticketmaster for this venue"
     },
     {
-      "name": "Venue: Satellite Music Hall",
-      "success": true,
-      "events_found": 26,
-      "events_after_filter": 26,
-      "events_filtered": 0,
-      "error": null
-    },
-    {
-      "name": "Venue: Bluesville at Horseshoe",
+      "name": "Venue: Grind City Amphitheater",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -97,7 +89,7 @@
       "error": null
     },
     {
-      "name": "Venue: Grind City Amphitheater",
+      "name": "Venue: Bluesville at Horseshoe",
       "success": true,
       "events_found": 0,
       "events_after_filter": 0,
@@ -113,19 +105,43 @@
       "error": null
     },
     {
-      "name": "Venue: Museum of Science & History (MoSH)",
-      "success": true,
-      "events_found": 8,
-      "events_after_filter": 0,
-      "events_filtered": 8,
-      "error": null
-    },
-    {
       "name": "Venue: Germantown Performing Arts Center",
       "success": true,
       "events_found": 52,
       "events_after_filter": 22,
       "events_filtered": 30,
+      "error": null
+    },
+    {
+      "name": "Venue: Satellite Music Hall",
+      "success": true,
+      "events_found": 26,
+      "events_after_filter": 26,
+      "events_filtered": 0,
+      "error": null
+    },
+    {
+      "name": "Venue: Overton Park Shell",
+      "success": true,
+      "events_found": 0,
+      "events_after_filter": 0,
+      "events_filtered": 0,
+      "error": "0 events parsed \u2014 page structure may have changed"
+    },
+    {
+      "name": "Venue: Museum of Science & History (MoSH)",
+      "success": true,
+      "events_found": 3,
+      "events_after_filter": 0,
+      "events_filtered": 3,
+      "error": null
+    },
+    {
+      "name": "Venue: Tin Roof Memphis",
+      "success": true,
+      "events_found": 135,
+      "events_after_filter": 125,
+      "events_filtered": 10,
       "error": null
     },
     {
@@ -137,19 +153,11 @@
       "error": null
     },
     {
-      "name": "Venue: Hotel Pontotoc",
+      "name": "Venue: Orpheum Theatre",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events returned \u2014 Events Calendar API may have moved"
-    },
-    {
-      "name": "Venue: Tin Roof Memphis",
-      "success": true,
-      "events_found": 137,
-      "events_after_filter": 126,
-      "events_filtered": 11,
+      "events_found": 20,
+      "events_after_filter": 18,
+      "events_filtered": 2,
       "error": null
     },
     {
@@ -161,42 +169,10 @@
       "error": null
     },
     {
-      "name": "Venue: Orpheum Theatre",
-      "success": true,
-      "events_found": 20,
-      "events_after_filter": 18,
-      "events_filtered": 2,
-      "error": null
-    },
-    {
       "name": "Venue: South Main Sounds",
       "success": true,
-      "events_found": 0,
-      "events_after_filter": 0,
-      "events_filtered": 0,
-      "error": "0 events parsed \u2014 page structure may have changed"
-    },
-    {
-      "name": "Venue: Flyway Brewing",
-      "success": true,
-      "events_found": 26,
-      "events_after_filter": 4,
-      "events_filtered": 22,
-      "error": null
-    },
-    {
-      "name": "Venue: Society Memphis Skatepark and Coffee",
-      "success": true,
-      "events_found": 11,
-      "events_after_filter": 1,
-      "events_filtered": 10,
-      "error": null
-    },
-    {
-      "name": "Venue: The Country Club",
-      "success": true,
-      "events_found": 7,
-      "events_after_filter": 7,
+      "events_found": 5,
+      "events_after_filter": 5,
       "events_filtered": 0,
       "error": null
     },
@@ -209,6 +185,30 @@
       "error": null
     },
     {
+      "name": "Venue: Flyway Brewing",
+      "success": true,
+      "events_found": 26,
+      "events_after_filter": 4,
+      "events_filtered": 22,
+      "error": null
+    },
+    {
+      "name": "Venue: The Country Club",
+      "success": true,
+      "events_found": 7,
+      "events_after_filter": 6,
+      "events_filtered": 1,
+      "error": null
+    },
+    {
+      "name": "Venue: Society Memphis Skatepark and Coffee",
+      "success": true,
+      "events_found": 11,
+      "events_after_filter": 1,
+      "events_filtered": 10,
+      "error": null
+    },
+    {
       "name": "Venue: Memphis Symphony Orchestra",
       "success": true,
       "events_found": 12,
@@ -217,18 +217,18 @@
       "error": null
     },
     {
-      "name": "Venue: Huey's",
+      "name": "Venue: Hotel Pontotoc",
       "success": true,
-      "events_found": 28,
-      "events_after_filter": 28,
+      "events_found": 0,
+      "events_after_filter": 0,
       "events_filtered": 0,
-      "error": null
+      "error": "0 events returned \u2014 Events Calendar API may have moved"
     },
     {
-      "name": "Venue: Hi Tone",
+      "name": "Venue: Huey's",
       "success": true,
-      "events_found": 27,
-      "events_after_filter": 27,
+      "events_found": 36,
+      "events_after_filter": 36,
       "events_filtered": 0,
       "error": null
     },
@@ -243,16 +243,16 @@
     {
       "name": "Venue: Blues City Cafe",
       "success": true,
-      "events_found": 69,
-      "events_after_filter": 39,
-      "events_filtered": 30,
+      "events_found": 38,
+      "events_after_filter": 38,
+      "events_filtered": 0,
       "error": null
     },
     {
       "name": "Venue: Growlers",
       "success": true,
-      "events_found": 19,
-      "events_after_filter": 19,
+      "events_found": 18,
+      "events_after_filter": 18,
       "events_filtered": 0,
       "error": null
     },
@@ -267,160 +267,13 @@
     {
       "name": "Database",
       "success": true,
-      "events_found": 65,
-      "events_after_filter": 65,
+      "events_found": 57,
+      "events_after_filter": 57,
       "events_filtered": 0,
       "error": null
     }
   ],
   "events": [
-    {
-      "artist": "DJ Brilli w/ Jay Xavaire, DJ Rhinestonee",
-      "venue": "Bar DKDC",
-      "date": "2026-12-31",
-      "time": "10 PM",
-      "source": "artifact"
-    },
-    {
-      "artist": "NYE: Optic Sink, Aquarian Blood, Drop Ceiling, Zas Tou Pil, DJs JB Horrell, Damp Velour, Dark Allie, Alec & Meredith & Bennett",
-      "venue": "Print Shop",
-      "date": "2026-12-31",
-      "time": "8 PM",
-      "source": "manual"
-    },
-    {
-      "artist": "New Year's Eve: DJ Bizkit, DJ Groovy, DJ Larry",
-      "venue": "Swamp Bar",
-      "date": "2026-12-31",
-      "time": "7PM - 2AM",
-      "source": "artifact"
-    },
-    {
-      "artist": "Devil Train",
-      "venue": "B-Side Memphis",
-      "date": "2026-12-31",
-      "time": "9:30 PM",
-      "source": "artifact"
-    },
-    {
-      "artist": "INTRO",
-      "venue": "Barware",
-      "date": "2026-12-31",
-      "time": "10PM-1AM",
-      "source": "artifact"
-    },
-    {
-      "artist": "New Year's Eve on Beale Street: Glorilla, 8Ball & MJG, Bobby Rush, Carla Thomas, Duke Deuce, The Bar-Kay's, Gawd, Southern Avenue, Da Mtown Band, Eric Gales, Al Kapone, ThankGod4Cody, Talibah Safiya, Black Cream, Lina Beach, Jerome Chism, Marcella Simien, Stax Music Academy, Uriah Mitchell, Unapologetic, Mac Mercury, A Weirdo From Memphis, Auldin Brothers, DJ Bizzle, Bluebland, DJ Ni",
-      "venue": "Beale Street",
-      "date": "2026-12-31",
-      "time": null,
-      "source": "artifact"
-    },
-    {
-      "artist": "Will Tucker Band",
-      "venue": "Blues City Cafe",
-      "date": "2026-12-31",
-      "time": "8:00 pm",
-      "source": "scraper:blues_city_cafe"
-    },
-    {
-      "artist": "NYE: Epik",
-      "venue": "Eight & Sand",
-      "date": "2026-12-31",
-      "time": "9 PM - 1 AM",
-      "source": "artifact"
-    },
-    {
-      "artist": "Studio 54 New Years Eve: Delyrius, Katie Loopz, DJ Ash, DJ Nikki V, DJ Kolonis",
-      "venue": "Flyway Brewing Co",
-      "date": "2026-12-31",
-      "time": "8 PM",
-      "source": "artifact"
-    },
-    {
-      "artist": "NEW YEAR, NEW BASS",
-      "venue": "Growlers",
-      "date": "2026-12-31",
-      "time": "8 PM",
-      "source": "scraper:growlers"
-    },
-    {
-      "artist": "Encore! Havenhaus New Year's Eve/Farewell Party: Bbymutha, DJ Shai, DJ Mousetwat, Lady Shaun, Just.Josh, DJ Lunaci",
-      "venue": "Havenhaus",
-      "date": "2026-12-31",
-      "time": "9PM-Late",
-      "source": "artifact"
-    },
-    {
-      "artist": "Blue Suede Sisters Present: Dildo Fencing [Big Room-Upstairs]",
-      "venue": "Hi Tone",
-      "date": "2026-12-31",
-      "time": null,
-      "source": "scraper:hi_tone"
-    },
-    {
-      "artist": "HEELS / Wagoneer / Accept It! / Bog Boys / F!irst [Small Room-Downstairs]",
-      "venue": "Hi Tone",
-      "date": "2026-12-31",
-      "time": null,
-      "source": "scraper:hi_tone"
-    },
-    {
-      "artist": "Neon Noir [Big Room-Upstairs]",
-      "venue": "Hi Tone",
-      "date": "2026-12-31",
-      "time": null,
-      "source": "scraper:hi_tone"
-    },
-    {
-      "artist": "New Year's Eve Celebration 2026",
-      "venue": "Hi Tone",
-      "date": "2026-12-31",
-      "time": "10 PM",
-      "source": "artifact"
-    },
-    {
-      "artist": "Landslide - A Tribute to the Music of Fleetwood Mac",
-      "venue": "Lafayette's Music Room",
-      "date": "2026-12-31",
-      "time": "6 PM",
-      "source": "scraper:lafayette_s_music_room"
-    },
-    {
-      "artist": "Midnight Masquerade: NYE 2027",
-      "venue": "Lafayette's Music Room",
-      "date": "2026-12-31",
-      "time": "6 PM",
-      "source": "scraper:ticketmaster"
-    },
-    {
-      "artist": "Midnight Masquerade: NYE 2027 feat. Landslide and Twin Soul",
-      "venue": "Lafayette's Music Room",
-      "date": "2026-12-31",
-      "time": "5 PM",
-      "source": "scraper:lafayette_s_music_room"
-    },
-    {
-      "artist": "Twin Soul",
-      "venue": "Lafayette's Music Room",
-      "date": "2026-12-31",
-      "time": "10 PM",
-      "source": "scraper:lafayette_s_music_room"
-    },
-    {
-      "artist": "Eric Stone",
-      "venue": "The Country Club",
-      "date": "2026-12-31",
-      "time": "10 PM",
-      "source": "scraper:the_country_club"
-    },
-    {
-      "artist": "New Year's Eve 2027",
-      "venue": "Tin Roof Memphis",
-      "date": "2026-12-31",
-      "time": "6 PM",
-      "source": "scraper:tin_roof_memphis"
-    },
     {
       "artist": "NEW YEARS DAY PARTY",
       "venue": "Growlers",
@@ -460,7 +313,7 @@
       "artist": "Almost Elton John",
       "venue": "Lafayette's Music Room",
       "date": "2027-01-01",
-      "time": "6 PM",
+      "time": "7 PM",
       "source": "scraper:lafayette_s_music_room"
     },
     {
@@ -727,6 +580,97 @@
       "venue": "Tin Roof Memphis",
       "date": "2027-01-07",
       "time": "6 PM",
+      "source": "scraper:tin_roof_memphis"
+    },
+    {
+      "artist": "Morris Day & The Time + The S.O.S. Band The Ultimate Funk & Soul Experience",
+      "venue": "Orpheum Theatre",
+      "date": "2027-01-08",
+      "time": null,
+      "source": "scraper:orpheum_theatre"
+    },
+    {
+      "artist": "K-Pop Night: DJ Ash, Nikki V",
+      "venue": "Bar DKDC",
+      "date": "2027-01-08",
+      "time": null,
+      "source": "artifact"
+    },
+    {
+      "artist": "Brad Birkedahl",
+      "venue": "Blues City Cafe",
+      "date": "2027-01-08",
+      "time": "8:00 pm",
+      "source": "scraper:blues_city_cafe"
+    },
+    {
+      "artist": "A Bobby Nsenga Experience @ Growlers",
+      "venue": "Growlers",
+      "date": "2027-01-08",
+      "time": "9 PM",
+      "source": "scraper:growlers"
+    },
+    {
+      "artist": "Ronnie McDowell For Elvis Week",
+      "venue": "Hernando's Hideaway",
+      "date": "2027-01-08",
+      "time": "8 PM",
+      "source": "scraper:hernando_s_hideaway"
+    },
+    {
+      "artist": "Gillyum & more [Small Room-Downstairs]",
+      "venue": "Hi Tone",
+      "date": "2027-01-08",
+      "time": null,
+      "source": "scraper:hi_tone"
+    },
+    {
+      "artist": "Boneyard",
+      "venue": "Lafayette's Music Room",
+      "date": "2027-01-08",
+      "time": "9 PM",
+      "source": "scraper:lafayette_s_music_room"
+    },
+    {
+      "artist": "Facelift",
+      "venue": "Lafayette's Music Room",
+      "date": "2027-01-08",
+      "time": "6 PM",
+      "source": "scraper:lafayette_s_music_room"
+    },
+    {
+      "artist": "Sophie Chertow and Nora Goodman-Bryan",
+      "venue": "South Main Sounds",
+      "date": "2027-01-08",
+      "time": "7:00PM",
+      "source": "scraper:south_main_sounds"
+    },
+    {
+      "artist": "Alexis Jade and The Gemstones",
+      "venue": "The Country Club",
+      "date": "2027-01-08",
+      "time": "8 PM",
+      "source": "scraper:the_country_club"
+    },
+    {
+      "artist": "Computermane",
+      "venue": "Tin Roof Memphis",
+      "date": "2027-01-08",
+      "time": "8 PM",
+      "source": "scraper:tin_roof_memphis"
+    },
+    {
+      "artist": "Denver Massey",
+      "venue": "Tin Roof Memphis",
+      "date": "2027-01-08",
+      "time": "10:30 PM",
+      "source": "scraper:tin_roof_memphis"
+    },
+    {
+      "artist": "DJ Bori",
+      "venue": "Tin Roof Memphis",
+      "date": "2027-01-08",
+      "time": "10:30 PM",
       "source": "scraper:tin_roof_memphis"
     }
   ]
